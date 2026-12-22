@@ -14,6 +14,7 @@ import re
 
 ROOT = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 DIST = os.path.join(ROOT, 'dist')
+BASE_PATH = '/7MUNTJU/'
 
 SLUGS = [
     'serrat-llobater',
@@ -37,7 +38,7 @@ def inline_assets(html, out_file):
         href = m.group(1)
         if href.startswith('http://') or href.startswith('https://') or href.startswith('//'):
             return m.group(0)
-        css_path = os.path.join(DIST, href.lstrip('/'))
+        css_path = os.path.join(DIST, href.removeprefix(BASE_PATH).lstrip('/'))
         if os.path.exists(css_path):
             css = read_text(css_path)
             return f'<style>\n{css}\n</style>'
@@ -49,7 +50,7 @@ def inline_assets(html, out_file):
         src = m.group(1)
         if src.startswith('http') or src.startswith('data:'):
             return m.group(0)
-        img_path = os.path.join(DIST, src.lstrip('/'))
+        img_path = os.path.join(DIST, src.removeprefix(BASE_PATH).lstrip('/'))
         if os.path.exists(img_path):
             mime, _ = mimetypes.guess_type(img_path)
             mime = mime or 'image/jpeg'
