@@ -1,0 +1,16 @@
+{
+  "name": "projecte-pica-destats",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "export:html": "astro build && python scripts/export_standalone_html.py",
+    "preview": "astro preview",
+    "topo": "python scripts/generate_topo_svgs.py"
+  },
+  "dependencies": {
+    "astro": "^5.17.1"
+  }
+}

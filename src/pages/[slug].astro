@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MountainTemplate from '../components/MountainTemplate.astro';
+import { publishedMountains } from '../data/mountains';
+
+export function getStaticPaths() {
+  return publishedMountains.map((mountain) => ({
+    params: { slug: mountain.slug },
+    props: { mountain },
+  }));
+}
+
+const { mountain } = Astro.props;
+---
+
+<BaseLayout
+  title={`${mountain.nom} — Projecte Pica d'Estats`}
+  description={mountain.metaDescription}
+  ogImage={mountain.fotografiaPrincipal.src}
+>
+  <MountainTemplate mountain={mountain} />
+</BaseLayout>

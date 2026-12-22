@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { publishedMountains, plannedMountains } from '../data/mountains';
+---
+
+<BaseLayout
+  title="Projecte Pica d'Estats — Guia digital de muntanyes"
+  description="Guia alpina digital vinculada a peces físiques impreses en 3D amb tecnologia NFC."
+>
+  <section class="editorial-section">
+    <div class="container">
+      <div class="peak-meta-strip">
+        <span class="peak-massif">Col·lecció alpina · NFC</span>
+        <span class="peak-coords">Catalunya · Pirineus</span>
+      </div>
+
+      <h1 class="peak-title" style="max-width: 14ch;">Guia digital de muntanyes</h1>
+
+      <div class="reading-col body-copy" style="margin-top: 1.5rem;">
+        <p class="lead-paragraph">
+          Cada peça impresa en 3D obre una petita guia editorial del seu cim: història, relleu topogràfic real, cartografia i camins.
+        </p>
+      </div>
+
+      <div class="peak-list">
+        {publishedMountains.map((m) => (
+          <a href={`/${m.slug}`} class="peak-list__row peak-list__row--active">
+            <div>
+              <span style="display:block; font-family:var(--font-serif); font-size:clamp(1.85rem, 4vw, 2.6rem); color:var(--green); line-height:1.08;">
+                {m.nom}
+              </span>
+              <span style="display:block; font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--earth); margin-top:0.35rem;">
+                {m.massis}
+              </span>
+            </div>
+            <div class="peak-list__aside">
+              <span style="display:block; font-family:var(--font-serif); font-size:1.5rem; color:var(--green-mid); font-variant-numeric:tabular-nums;">
+                {m.altitud}
+              </span>
+              <span style="display:block; font-family:var(--font-mono); font-size:0.64rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone); margin-top:0.2rem;">
+                Prototip disponible →
+              </span>
+            </div>
+          </a>
+        ))}
+
+        {plannedMountains.map((m) => (
+          <div class="peak-list__row peak-list__row--planned">
+            <div>
+              <span style="display:block; font-family:var(--font-serif); font-size:clamp(1.35rem, 2.8vw, 1.75rem); color:var(--ink-muted); line-height:1.15;">
+                {m.nom}
+              </span>
+              <span style="display:block; font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--stone); margin-top:0.2rem;">
+                {m.zona}
+              </span>
+            </div>
+            <span class="peak-list__aside" style="font-family:var(--font-mono); font-size:0.63rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone);">
+              Properament
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

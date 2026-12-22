@@ -1,0 +1,139 @@
+---
+import type { RouteWaypoint } from '../types/mountain';
+
+interface Props {
+  mapId: string;
+  center: [number, number];
+  zoom: number;
+  waypoints: RouteWaypoint[];
+  peakName: string;
+  defaultLayer?: 'icgc-topo' | 'opentopo';
+}
+
+const { mapId, center, zoom, waypoints, peakName, defaultLayer = 'icgc-topo' } = Astro.props;
+const markersData = waypoints
+  .filter((w) => typeof w.lat === 'number' && typeof w.lon === 'number')
+  .map((w) => ({
+    name: w.name,
+    kind: w.kind,
+    lat: w.lat,
+    lon: w.lon,
+    altM: w.altM,
+    description: w.description,
+  }));
+const isFrench = defaultLayer === 'opentopo';
+---
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div
+  id={mapId}
+  class="route-map-frame"
+  data-center={JSON.stringify(center)}
+  data-zoom={zoom}
+  data-markers={JSON.stringify(markersData)}
+  data-default-layer={defaultLayer}
+  role="region"
+  aria-label={`Mapa topogràfic de l'entorn i punts de pas de ${peakName}`}
+></div>
+<div class="plate-caption">
+  <span>
+    {isFrench
+      ? `Punts de referència verificats sobre cartografia topogràfica OpenTopoMap (amb capes alternatives de l’ICGC). No es mostra cap traçat GPX fictici fins a disposar del track definitiu.`
+      : `Punts de referència verificats sobre la cartografia oficial de l'Institut Cartogràfic i Geològic de Catalunya (ICGC). No es mostra cap traçat GPX fictici fins a disposar del track definitiu.`}
+  </span>
+  <span class="plate-caption__credit">
+    {isFrench ? 'Base: OpenTopoMap / OSM' : 'Base: ICGC Topo / Ortofoto'}
+  </span>
+</div>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script is:inline define:vars={{ mapId }}>
+  (function initMountainMap() {
+    const el = document.getElementById(mapId);
+    if (!el || typeof L === 'undefined') return;
+
+    const center = JSON.parse(el.dataset.center || '[41.953, 2.005]');
+    const zoom = Number(el.dataset.zoom || 13);
+    const markers = JSON.parse(el.dataset.markers || '[]');
+    const defaultLayer = el.dataset.defaultLayer || 'icgc-topo';
+
+    const bounds = markers.map((m) => [m.lat, m.lon]);
+
+    const map = L.map(el, {
+      center,
+      zoom,
+      scrollWheelZoom: false,
+    });
+
+    if (bounds.length > 1) {
+      map.fitBounds(bounds, { padding: [36, 36], animate: false });
+    }
+
+    const icgcTopo = L.tileLayer(
+      'https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/topo/GRID3857/{z}/{x}/{y}.jpeg',
+      {
+        maxZoom: 18,
+        attribution: '© ICGC',
+      }
+    );
+
+    const icgcOrto = L.tileLayer(
+      'https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/orto/GRID3857/{z}/{x}/{y}.jpeg',
+      {
+        maxZoom: 18,
+        attribution: '© ICGC',
+      }
+    );
+
+    const openTopo = L.tileLayer(
+      'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+      {
+        maxZoom: 17,
+        attribution: '© OpenTopoMap (CC-BY-SA)',
+      }
+    );
+
+    if (defaultLayer === 'opentopo') {
+      openTopo.addTo(map);
+      L.control.layers(
+        { 'OpenTopoMap': openTopo, 'Topogràfic ICGC': icgcTopo, 'Ortofoto ICGC': icgcOrto },
+        {},
+        { position: 'topright', collapsed: true }
+      ).addTo(map);
+    } else {
+      icgcTopo.addTo(map);
+      L.control.layers(
+        { 'Topogràfic ICGC': icgcTopo, 'Ortofoto ICGC': icgcOrto, 'OpenTopoMap': openTopo },
+        {},
+        { position: 'topright', collapsed: true }
+      ).addTo(map);
+    }
+
+    markers.forEach((m) => {
+      const isPeak = m.kind === 'cim';
+      const isNature = m.kind === 'natura' || m.kind === 'aigua';
+      const color = isPeak ? '#1e3227' : isNature ? '#7b583d' : '#365041';
+
+      const icon = L.divIcon({
+        className: 'editorial-map-pin',
+        html: isPeak
+          ? `<div style="width:14px;height:14px;background:${color};border:2px solid #f6f2ea;transform:rotate(45deg);box-shadow:0 1px 4px rgba(0,0,0,.35);"></div>`
+          : `<div style="width:11px;height:11px;background:#f6f2ea;border:2.2px solid ${color};border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.28);"></div>`,
+        iconSize: isPeak ? [14, 14] : [11, 11],
+        iconAnchor: isPeak ? [7, 7] : [5.5, 5.5],
+      });
+
+      const altLine = m.altM ? `<div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5c625c;margin-top:2px;">${m.altM} m</div>` : '';
+      const popupHtml = `
+        <div style="min-width:170px;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;color:#1e3227;line-height:1.15;">${m.name}</div>
+          ${altLine}
+          <div style="font-size:12px;line-height:1.45;color:#4c524d;margin-top:6px;">${m.description}</div>
+        </div>
+      `;
+
+      L.marker([m.lat, m.lon], { icon }).addTo(map).bindPopup(popupHtml);
+    });
+  })();
+</script>

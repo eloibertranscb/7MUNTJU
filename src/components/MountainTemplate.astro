@@ -1,0 +1,444 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import type { MountainData } from '../types/mountain';
+import RouteMap from './RouteMap.astro';
+
+interface Props {
+  mountain: MountainData;
+}
+
+const { mountain } = Astro.props;
+
+function readInlineSvg(relPath?: string): string | null {
+  if (!relPath) return null;
+  const fullPath = path.resolve(process.cwd(), relPath);
+  if (!fs.existsSync(fullPath)) return null;
+  return fs.readFileSync(fullPath, 'utf-8');
+}
+
+const profileSvg = readInlineSvg(mountain.perfilSvgFile);
+const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
+---
+
+<article class="peak-article">
+  <!-- Capçalera editorial -->
+  <header class="peak-header">
+    <div class="container">
+      <div class="peak-meta-strip">
+        <span class="peak-massif">{mountain.massis}</span>
+        <span class="peak-coords">{mountain.coordenades.dms}</span>
+      </div>
+
+      <div class="peak-title-grid">
+        <div class="peak-title-block">
+          <h1 class="peak-title">{mountain.nom}</h1>
+          <div class="peak-altitude-row">
+            <span class="peak-altitude">{mountain.altitud}</span>
+            {mountain.altitudNote && <span class="peak-altitude-note">{mountain.altitudNote}</span>}
+          </div>
+        </div>
+
+        {profileSvg && (
+          <figure class="peak-profile">
+            <div class="peak-profile__canvas" set:html={profileSvg} />
+            <figcaption>{mountain.perfilCaption}</figcaption>
+          </figure>
+        )}
+      </div>
+
+      <figure class="hero-plate">
+        <div class="hero-plate__frame">
+          <img
+            src={mountain.fotografiaPrincipal.src}
+            alt={mountain.fotografiaPrincipal.alt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="plate-caption">
+          <span>{mountain.fotografiaPrincipal.caption}</span>
+          <span class="plate-caption__credit">
+            {mountain.fotografiaPrincipal.creditUrl ? (
+              <a href={mountain.fotografiaPrincipal.creditUrl} target="_blank" rel="noopener noreferrer">
+                {mountain.fotografiaPrincipal.credit}
+              </a>
+            ) : (
+              mountain.fotografiaPrincipal.credit
+            )}
+            {mountain.fotografiaPrincipal.license ? ` · ${mountain.fotografiaPrincipal.license}` : ''}
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Navegació discreta entre capítols -->
+  <nav class="chapter-nav" aria-label="Continguts de la guia">
+    <div class="container">
+      <ul class="chapter-nav__list">
+        <li><a href="#introduccio">Presentació</a></li>
+        <li><a href="#historia">Història</a></li>
+        <li><a href="#cartografia">Topografia</a></li>
+        <li><a href="#ruta">Ruta</a></li>
+        <li><a href="#entorn">Entorn</a></li>
+        <li><a href="#curiositats">Curiositats</a></li>
+        <li><a href="#fonts">Fonts</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Introducció i Fitxa tècnica -->
+  <section id="introduccio" class="editorial-section">
+    <div class="container intro-grid">
+      <div class="body-copy reading-col">
+        <p class="lead-paragraph">{mountain.introduccio.lead}</p>
+        {mountain.introduccio.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+
+      <aside class="spec-card" aria-labelledby="fitxa-heading">
+        <h2 id="fitxa-heading" class="spec-card__title">Fitxa tècnica</h2>
+        <dl class="spec-list">
+          <div class="spec-row spec-row--mono">
+            <dt>Altitud</dt>
+            <dd>{mountain.altitud}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Massís o zona</dt>
+            <dd>{mountain.massis}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Comarca / territori</dt>
+            <dd>{mountain.comarca}</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Municipis</dt>
+            <dd>{mountain.municipis}</dd>
+          </div>
+          <div class="spec-row spec-row--mono">
+            <dt>Coordenades</dt>
+            <dd>{mountain.coordenades.dms}</dd>
+          </div>
+          {mountain.coordenades.utm && (
+            <div class="spec-row spec-row--mono">
+              <dt>UTM ({mountain.coordenades.datum ?? 'ETRS89'})</dt>
+              <dd>{mountain.coordenades.utm}</dd>
+            </div>
+          )}
+          {mountain.prominencia && (
+            <div class="spec-row">
+              <dt>Prominència</dt>
+              <dd>{mountain.prominencia}</dd>
+            </div>
+          )}
+          <div class="spec-row">
+            <dt>Caràcter</dt>
+            <dd>{mountain.caracteristiques}</dd>
+          </div>
+        </dl>
+        {mountain.fitxaNota && <p class="spec-card__note">{mountain.fitxaNota}</p>}
+      </aside>
+    </div>
+  </section>
+
+  <!-- Història -->
+  <section id="historia" class="editorial-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Memòria i territori</span>
+        <h2 class="section-title">Història</h2>
+      </div>
+
+      <div class="history-grid">
+        <div class="body-copy reading-col">
+          <h3 class="subhead">Origen del nom</h3>
+          <p>{mountain.historia.origenNom}</p>
+
+          <h3 class="subhead">Context històric</h3>
+          {mountain.historia.relat.map((p) => (
+            <p>{p}</p>
+          ))}
+
+          {mountain.historia.tradicions.length > 0 && (
+            <>
+              <h3 class="subhead">Tradicions i memòria popular</h3>
+              {mountain.historia.tradicions.map((p) => (
+                <p>{p}</p>
+              ))}
+            </>
+          )}
+
+          {mountain.historia.ascensions && (
+            <>
+              <h3 class="subhead">Vida al cim i ascensions</h3>
+              <p>{mountain.historia.ascensions}</p>
+            </>
+          )}
+        </div>
+
+        {mountain.historia.plaques.length > 0 && (
+          <div class="archive-stack">
+            {mountain.historia.plaques.map((plaque) => (
+              <figure class="archive-plate">
+                <div class="archive-plate__imgwrap">
+                  <img src={plaque.src} alt={plaque.alt} loading="lazy" decoding="async" />
+                </div>
+                <figcaption>
+                  {plaque.caption}
+                  <span class="archive-plate__meta">
+                    {plaque.creditUrl ? (
+                      <a href={plaque.creditUrl} target="_blank" rel="noopener noreferrer">
+                        {plaque.credit}
+                      </a>
+                    ) : (
+                      plaque.credit
+                    )}
+                    {plaque.year ? ` · ${plaque.year}` : ''}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cartografia topogràfica (corbes de nivell reals) -->
+  {contoursSvg && (
+    <section id="cartografia" class="editorial-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Cartografia del relleu</span>
+          <h2 class="section-title">Corbes de nivell</h2>
+        </div>
+
+        <div class="topo-plate-grid">
+          <figure class="topo-figure">
+            <div set:html={contoursSvg} />
+          </figure>
+
+          <div class="topo-note">
+            <h3 class="topo-note__title">Lectura del relleu</h3>
+            <p>{mountain.contornsCaption}</p>
+            <div class="topo-legend" aria-label="Llegenda del fragment topogràfic">
+              <div class="topo-legend__item">
+                <span class="topo-swatch-major" aria-hidden="true"></span>
+                <span>Corba mestra (cada 50 m)</span>
+              </div>
+              <div class="topo-legend__item">
+                <span class="topo-swatch-minor" aria-hidden="true"></span>
+                <span>Corba auxiliar (cada 10 m)</span>
+              </div>
+              <div class="topo-legend__item">
+                <span class="topo-swatch-peak" aria-hidden="true"></span>
+                <span>Cim ({mountain.altitud})</span>
+              </div>
+              <div class="topo-legend__item">
+                <span class="topo-swatch-poi" aria-hidden="true"></span>
+                <span>Punts de referència de l’entorn</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Ruta d'ascensió -->
+  <section id="ruta" class="editorial-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Itinerari a peu</span>
+        <h2 class="section-title">Ruta d’ascensió</h2>
+      </div>
+
+      <div class="route-notice">
+        <strong>{mountain.ruta.statusLabel}</strong>
+        <span>{mountain.ruta.statusNote}</span>
+      </div>
+
+      <div class="route-stats">
+        <div class="route-stat">
+          <span class="route-stat__label">Punt d’inici</span>
+          <span class="route-stat__value" style="font-size:1.05rem;">{mountain.ruta.startPoint}</span>
+        </div>
+        <div class="route-stat">
+          <span class="route-stat__label">Distància</span>
+          <span class="route-stat__value">{mountain.ruta.distance}</span>
+        </div>
+        <div class="route-stat">
+          <span class="route-stat__label">Desnivell positiu</span>
+          <span class="route-stat__value">{mountain.ruta.elevationGain}</span>
+        </div>
+        <div class="route-stat">
+          <span class="route-stat__label">Desnivell negatiu</span>
+          <span class="route-stat__value">{mountain.ruta.elevationLoss ?? '—'}</span>
+        </div>
+        <div class="route-stat">
+          <span class="route-stat__label">Durada</span>
+          <span class="route-stat__value">{mountain.ruta.duration}</span>
+        </div>
+        <div class="route-stat">
+          <span class="route-stat__label">Dificultat</span>
+          <span class="route-stat__value">{mountain.ruta.difficulty}</span>
+        </div>
+      </div>
+
+      <div class="route-body-grid">
+        <div class="body-copy reading-col">
+          <p style="font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.45; color: var(--green);">
+            {mountain.ruta.summary}
+          </p>
+          {mountain.ruta.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {mountain.ruta.refugesAndLakes && (
+            <>
+              <h3 class="subhead">Refugis i aigua</h3>
+              <p>{mountain.ruta.refugesAndLakes}</p>
+            </>
+          )}
+
+          <div class="gpx-box">
+            <span class="gpx-box__label">Track GPX</span>
+            {mountain.ruta.gpxUrl ? (
+              <a href={mountain.ruta.gpxUrl} download>Descarrega el track verificat</a>
+            ) : (
+              <span class="gpx-box__text">{mountain.ruta.gpxStatusNote}</span>
+            )}
+          </div>
+        </div>
+
+        <aside class="waypoint-panel">
+          <h3 class="waypoint-panel__title">Punts de pas principals</h3>
+          <ul class="waypoints">
+            {mountain.ruta.waypoints.map((wp) => (
+              <li class={`waypoint waypoint--${wp.kind}`}>
+                <div class="waypoint__header">
+                  <span class="waypoint__name">{wp.name}</span>
+                  {wp.altM && <span class="waypoint__alt">{wp.altM} m</span>}
+                </div>
+                <p class="waypoint__desc">{wp.description}</p>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+
+      <div class="route-map-section">
+        <RouteMap
+          mapId={`map-${mountain.slug}`}
+          center={mountain.ruta.mapCenter}
+          zoom={mountain.ruta.mapZoom}
+          waypoints={mountain.ruta.waypoints}
+          peakName={mountain.nom}
+          defaultLayer={mountain.ruta.mapDefaultLayer}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Entorn -->
+  <section id="entorn" class="editorial-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Paisatge i horitzó</span>
+        <h2 class="section-title">Entorn</h2>
+      </div>
+
+      <div class="env-grid">
+        <div class="body-copy reading-col">
+          <p style="font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.44; color: var(--green);">
+            {mountain.entorn.lead}
+          </p>
+          {mountain.entorn.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+
+          <div class="panorama-strip">
+            <div class="panorama-strip__label">Horitzó visible des del cim</div>
+            <ul class="panorama-list">
+              {mountain.entorn.panoramica.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {mountain.entorn.fotografia && (
+          <figure class="env-photo">
+            <img
+              src={mountain.entorn.fotografia.src}
+              alt={mountain.entorn.fotografia.alt}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="plate-caption">
+              <span>{mountain.entorn.fotografia.caption}</span>
+              <span class="plate-caption__credit">
+                {mountain.entorn.fotografia.creditUrl ? (
+                  <a href={mountain.entorn.fotografia.creditUrl} target="_blank" rel="noopener noreferrer">
+                    {mountain.entorn.fotografia.credit}
+                  </a>
+                ) : (
+                  mountain.entorn.fotografia.credit
+                )}
+                {mountain.entorn.fotografia.license ? ` · ${mountain.entorn.fotografia.license}` : ''}
+              </span>
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Curiositats -->
+  <section id="curiositats" class="editorial-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Notes de camp</span>
+        <h2 class="section-title">Curiositats</h2>
+      </div>
+
+      <div class="curiosities-grid">
+        {mountain.curiositats.map((item) => (
+          <article class="curiosity">
+            <span class="curiosity__label">{item.label}</span>
+            <h3 class="curiosity__title">{item.title}</h3>
+            <p class="curiosity__text">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Fonts i referències -->
+  <section id="fonts" class="editorial-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Documentació consultada</span>
+        <h2 class="section-title">Fonts i referències</h2>
+      </div>
+
+      <ul class="sources-list">
+        {mountain.fonts.map((src) => (
+          <li class="source-item">
+            <span class="source-item__pub">{src.publisher}</span>
+            {src.url ? (
+              <a href={src.url} target="_blank" rel="noopener noreferrer">
+                {src.title}
+              </a>
+            ) : (
+              <span>{src.title}</span>
+            )}
+            {src.note && <span class="source-item__note">{src.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</article>
