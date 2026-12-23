@@ -4,6 +4,7 @@ import path from 'node:path';
 import type { MountainData } from '../types/mountain';
 import RouteMap from './RouteMap.astro';
 import WeatherWidget from './WeatherWidget.astro';
+import SpeciesModal from './SpeciesModal.astro';
 
 interface Props {
   mountain: MountainData;
@@ -501,10 +502,15 @@ const isFrenchPeak = mountain.ruta.mapDefaultLayer === 'opentopo';
             ))}
           </div>
           <div class="species-block">
-            <span class="species-block__label">Espècies característiques</span>
+            <span class="species-block__label">Espècies característiques <span class="species-block__hint">(toca per veure fitxa i foto)</span></span>
             <ul class="species-list">
               {mountain.faunaIFlora.flora.species.map((sp) => (
-                <li>{sp}</li>
+                <li>
+                  <button type="button" class="species-chip" data-species={sp} data-kind="flora">
+                    <span>{sp}</span>
+                    <span class="species-chip__plus" aria-hidden="true">+</span>
+                  </button>
+                </li>
               ))}
             </ul>
           </div>
@@ -519,10 +525,15 @@ const isFrenchPeak = mountain.ruta.mapDefaultLayer === 'opentopo';
             ))}
           </div>
           <div class="species-block">
-            <span class="species-block__label">Espècies característiques</span>
+            <span class="species-block__label">Espècies característiques <span class="species-block__hint">(toca per veure fitxa i foto)</span></span>
             <ul class="species-list">
               {mountain.faunaIFlora.fauna.species.map((sp) => (
-                <li>{sp}</li>
+                <li>
+                  <button type="button" class="species-chip" data-species={sp} data-kind="fauna">
+                    <span>{sp}</span>
+                    <span class="species-chip__plus" aria-hidden="true">+</span>
+                  </button>
+                </li>
               ))}
             </ul>
           </div>
@@ -583,4 +594,5 @@ const isFrenchPeak = mountain.ruta.mapDefaultLayer === 'opentopo';
       </ul>
     </div>
   </section>
+  <SpeciesModal />
 </article>

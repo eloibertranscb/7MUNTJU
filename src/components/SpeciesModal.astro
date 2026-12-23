@@ -1,0 +1,243 @@
+---
+// Modal interactiu per mostrar foto i fitxa breu de cada espècie de flora o fauna
+---
+
+<dialog class="species-modal" id="species-modal" aria-labelledby="species-modal-title">
+  <div class="species-modal__inner">
+    <div class="species-modal__head">
+      <div>
+        <span class="species-modal__kicker" id="species-modal-kicker">Espècie</span>
+        <h3 class="species-modal__title" id="species-modal-title">—</h3>
+        <div class="species-modal__sci" id="species-modal-sci"></div>
+      </div>
+      <button type="button" class="species-modal__close" id="species-modal-close" aria-label="Tanca la fitxa">
+        ✕
+      </button>
+    </div>
+
+    <div class="species-modal__media" id="species-modal-media">
+      <img id="species-modal-img" alt="" loading="lazy" />
+      <div class="species-modal__placeholder" id="species-modal-placeholder">Carregant imatge…</div>
+    </div>
+
+    <p class="species-modal__desc" id="species-modal-desc">Consultant la Viquipèdia en català…</p>
+
+    <div class="species-modal__foot">
+      <a id="species-modal-link" href="https://ca.wikipedia.org" target="_blank" rel="noopener noreferrer">
+        Llegir més a la Viquipèdia →
+      </a>
+      <span class="species-modal__source">Font: Viquipèdia / Wikimedia</span>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function initSpeciesModal() {
+    const dialog = document.getElementById('species-modal');
+    if (!dialog) return;
+
+    const kickerEl = document.getElementById('species-modal-kicker');
+    const titleEl = document.getElementById('species-modal-title');
+    const sciEl = document.getElementById('species-modal-sci');
+    const mediaEl = document.getElementById('species-modal-media');
+    const imgEl = document.getElementById('species-modal-img');
+    const placeholderEl = document.getElementById('species-modal-placeholder');
+    const descEl = document.getElementById('species-modal-desc');
+    const linkEl = document.getElementById('species-modal-link');
+    const closeBtn = document.getElementById('species-modal-close');
+
+    const SPECIES_MAP = {
+      'Aligot comú': { wiki: 'Aligot_comú', sci: 'Buteo buteo' },
+      'Alzina': { wiki: 'Alzina', sci: 'Quercus ilex' },
+      'Alzina i castanyer (fondals)': { wiki: 'Alzina', sci: 'Quercus ilex / Castanea sativa' },
+      'Avet (vessant nord)': { wiki: 'Avet_blanc', sci: 'Abies alba' },
+      'Avet i faig (cara nord)': { wiki: 'Avet_blanc', sci: 'Abies alba / Fagus sylvatica' },
+      'Boix': { wiki: 'Boix_comú', sci: 'Buxus sempervirens' },
+      'Boix i ginebró nan': { wiki: 'Boix_comú', sci: 'Buxus sempervirens' },
+      'Boixerola i ginebró nan': { wiki: 'Boixerola', sci: 'Arctostaphylos uva-ursi' },
+      'Cabirol': { wiki: 'Cabirol', sci: 'Capreolus capreolus' },
+      'Corona de rei': { wiki: 'Saxifraga_longifolia', sci: 'Saxifraga longifolia' },
+      'Corona de rei (Saxifraga longifolia)': { wiki: 'Saxifraga_longifolia', sci: 'Saxifraga longifolia' },
+      'Còlit gris': { wiki: 'Còlit_gris', sci: 'Oenanthe oenanthe' },
+      'Drosera (planta carnívora)': { wiki: 'Drosera', sci: 'Drosera rotundifolia' },
+      'Esquirol': { wiki: 'Esquirol_comú', sci: 'Sciurus vulgaris' },
+      'Faig (Fagus sylvatica)': { wiki: 'Faig', sci: 'Fagus sylvatica' },
+      'Faig i avet': { wiki: 'Faig', sci: 'Fagus sylvatica / Abies alba' },
+      'Falcó pelegrí': { wiki: 'Falcó_pelegrí', sci: 'Falco peregrinus' },
+      'Festuca de prat alpí': { wiki: 'Festuca', sci: 'Festuca' },
+      'Flor de neu (Edelweiss)': { wiki: 'Flor_de_neu', sci: 'Leontopodium nivale' },
+      'Gall fer': { wiki: 'Gall_fer', sci: 'Tetrao urogallus' },
+      'Gall fer (boscos tranquils)': { wiki: 'Gall_fer', sci: 'Tetrao urogallus' },
+      'Genciana alpina': { wiki: 'Gentiana_acaulis', sci: 'Gentiana acaulis' },
+      'Genciana de primavera': { wiki: 'Gentiana_verna', sci: 'Gentiana verna' },
+      'Genciana groga i alpina': { wiki: 'Gentiana_lutea', sci: 'Gentiana lutea' },
+      'Ginebró nan': { wiki: 'Ginebró_nan', sci: 'Juniperus communis' },
+      'Gralla de bec groc': { wiki: 'Gralla_de_bec_groc', sci: 'Pyrrhocorax graculus' },
+      'Gralla de bec groc i roig': { wiki: 'Gralla_de_bec_groc', sci: 'Pyrrhocorax graculus' },
+      'Guineu roja': { wiki: 'Guineu_roja', sci: 'Vulpes vulpes' },
+      'Isard pirinenc': { wiki: 'Isard', sci: 'Rupicapra pyrenaica' },
+      'Lli de prat (Eriophorum)': { wiki: 'Eriophorum', sci: 'Eriophorum' },
+      'Lliri dels Pirineus': { wiki: 'Lilium_pyrenaicum', sci: 'Lilium pyrenaicum' },
+      'Líquens rupícoles': { wiki: 'Liquen', sci: 'Lichenes' },
+      'Marmota alpina': { wiki: 'Marmota_alpina', sci: 'Marmota marmota' },
+      'Mufló': { wiki: 'Mufló', sci: 'Ovis orientalis musimon' },
+      'Mussol pirinenc': { wiki: 'Mussol_pirinenc', sci: 'Aegolius funereus' },
+      'Nabiu': { wiki: 'Nabiu', sci: 'Vaccinium myrtillus' },
+      'Neret': { wiki: 'Rhododendron_ferrugineum', sci: 'Rhododendron ferrugineum' },
+      'Neret (Rhododendron ferrugineum)': { wiki: 'Rhododendron_ferrugineum', sci: 'Rhododendron ferrugineum' },
+      'Neret i nabiu': { wiki: 'Rhododendron_ferrugineum', sci: 'Rhododendron ferrugineum' },
+      'Pela-roques': { wiki: 'Pela-roques', sci: 'Tichodroma muraria' },
+      'Perdiu blanca': { wiki: 'Perdiu_blanca', sci: 'Lagopus muta' },
+      'Perdiu blanca (Lagopus muta)': { wiki: 'Perdiu_blanca', sci: 'Lagopus muta' },
+      'Pi blanc (Pinus halepensis)': { wiki: 'Pi_blanc', sci: 'Pinus halepensis' },
+      'Pi negre (Pinus uncinata)': { wiki: 'Pi_negre', sci: 'Pinus uncinata' },
+      'Pi roig (Pinus sylvestris)': { wiki: 'Pi_roig', sci: 'Pinus sylvestris' },
+      'Pi roig (cotes mitjanes)': { wiki: 'Pi_roig', sci: 'Pinus sylvestris' },
+      'Pi roig i pi negre': { wiki: 'Pi_roig', sci: 'Pinus sylvestris / Pinus uncinata' },
+      'Picot negre': { wiki: 'Picot_negre', sci: 'Dryocopus martius' },
+      'Ranuncle glacial': { wiki: 'Ranunculus_glacialis', sci: 'Ranunculus glacialis' },
+      'Regalèssia de muntanya': { wiki: 'Trifolium_alpinum', sci: 'Trifolium alpinum' },
+      'Romaní i farigola': { wiki: 'Romaní', sci: 'Salvia rosmarinus / Thymus' },
+      'Roure martinenc': { wiki: 'Roure_martinenc', sci: 'Quercus pubescens' },
+      'Salamandra comuna': { wiki: 'Salamandra_comuna', sci: 'Salamandra salamandra' },
+      'Salze i àlber': { wiki: 'Salze', sci: 'Salix / Populus alba' },
+      'Saxífraga de roca': { wiki: 'Saxifraga', sci: 'Saxifraga' },
+      'Saxífraga pirinenca': { wiki: 'Saxifraga', sci: 'Saxifraga' },
+      'Senglar': { wiki: 'Senglar', sci: 'Sus scrofa' },
+      'Te de roca': { wiki: 'Jasonia_glutinosa', sci: 'Jasonia glutinosa' },
+      'Timó de muntanya': { wiki: 'Farigola', sci: 'Thymus vulgaris' },
+      'Trencalòs': { wiki: 'Trencalòs', sci: 'Gypaetus barbatus' },
+      'Trencapinyes': { wiki: 'Trencapinyes', sci: 'Loxia curvirostra' },
+      'Tritó pirinenc': { wiki: 'Tritó_pirinenc', sci: 'Calotriton asper' },
+      'Truita comuna': { wiki: 'Truita_comuna', sci: 'Salmo trutta' },
+      'Voltor comú': { wiki: 'Voltor_comú', sci: 'Gyps fulvus' },
+      'Àguila daurada': { wiki: 'Àguila_daurada', sci: 'Aquila chrysaetos' },
+      'Àguila marcenca': { wiki: 'Àguila_marcenca', sci: 'Circaetus gallicus' },
+      'Àrnica': { wiki: 'Arnica_montana', sci: 'Arnica montana' },
+    };
+
+    const cache = new Map();
+
+    function closeModal() {
+      if (dialog.open) dialog.close();
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeModal();
+    });
+
+    async function fetchWikiAction(lang, title) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      try {
+        const url =
+          `https://${lang}.wikipedia.org/w/api.php` +
+          `?action=query&titles=${encodeURIComponent(title)}` +
+          `&prop=pageimages|extracts&exintro=1&explaintext=1&exsentences=4` +
+          `&pithumbsize=640&redirects=1&format=json&origin=*`;
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const pages = json?.query?.pages || {};
+        const page = Object.values(pages)[0];
+        if (!page || page.missing !== undefined) return null;
+        return {
+          title: page.title || title,
+          extract: page.extract || '',
+          thumb: page.thumbnail?.source || null,
+          pageUrl: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent((page.title || title).replace(/\s+/g, '_'))}`,
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function openSpecies(name, kind) {
+      const info = SPECIES_MAP[name] || { wiki: name.replace(/\s*\(.*?\)\s*/g, '').trim().replace(/\s+/g, '_'), sci: '' };
+
+      if (kickerEl) kickerEl.textContent = kind === 'fauna' ? 'Fauna salvatge' : 'Flora i vegetació';
+      if (titleEl) titleEl.textContent = name;
+      if (sciEl) {
+        sciEl.textContent = info.sci || '';
+        sciEl.style.display = info.sci ? 'block' : 'none';
+      }
+      if (linkEl) linkEl.href = `https://ca.wikipedia.org/wiki/${encodeURIComponent(info.wiki)}`;
+
+      if (imgEl) {
+        imgEl.style.display = 'none';
+        imgEl.removeAttribute('src');
+        imgEl.alt = name;
+      }
+      if (placeholderEl) {
+        placeholderEl.textContent = 'Carregant imatge i descripció…';
+        placeholderEl.style.display = 'flex';
+      }
+      if (descEl) descEl.textContent = 'Consultant la Viquipèdia en català…';
+      if (mediaEl) mediaEl.classList.remove('is-loaded');
+
+      if (!dialog.open) dialog.showModal();
+
+      const cacheKey = info.wiki + '|' + (info.sci || '');
+      let data = cache.get(cacheKey);
+
+      if (!data) {
+        try {
+          const ca = await fetchWikiAction('ca', info.wiki);
+          let thumb = ca?.thumb || null;
+          let extract = ca?.extract || '';
+          let pageUrl = ca?.pageUrl || `https://ca.wikipedia.org/wiki/${encodeURIComponent(info.wiki)}`;
+
+          if ((!thumb || !extract) && info.sci) {
+            const sciTitle = info.sci.split('/')[0].trim().replace(/\s+/g, '_');
+            try {
+              const en = await fetchWikiAction('en', sciTitle);
+              if (!thumb && en?.thumb) thumb = en.thumb;
+              if (!extract && en?.extract) extract = en.extract;
+            } catch (_) {}
+          }
+
+          data = {
+            extract: extract || 'Sense descripció disponible.',
+            thumb,
+            pageUrl,
+          };
+          cache.set(cacheKey, data);
+        } catch (_) {
+          data = {
+            extract: 'No s’ha pogut carregar la fitxa (sense connexió o temps exhaurit).',
+            thumb: null,
+            pageUrl: `https://ca.wikipedia.org/wiki/${encodeURIComponent(info.wiki)}`,
+          };
+        }
+      }
+
+      if (titleEl && titleEl.textContent !== name) return;
+
+      if (descEl) descEl.textContent = data.extract;
+      if (linkEl) linkEl.href = data.pageUrl;
+
+      if (data.thumb && imgEl && placeholderEl) {
+        imgEl.onload = () => {
+          placeholderEl.style.display = 'none';
+          imgEl.style.display = 'block';
+          if (mediaEl) mediaEl.classList.add('is-loaded');
+        };
+        imgEl.onerror = () => {
+          placeholderEl.textContent = 'Imatge no disponible';
+        };
+        imgEl.src = data.thumb;
+      } else if (placeholderEl) {
+        placeholderEl.textContent = 'Imatge no disponible per a aquesta espècie';
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.species-chip');
+      if (!btn) return;
+      const name = btn.getAttribute('data-species');
+      const kind = btn.getAttribute('data-kind') || 'flora';
+      if (name) openSpecies(name, kind);
+    });
+  })();
+</script>

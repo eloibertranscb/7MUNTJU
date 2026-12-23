@@ -1,0 +1,2394 @@
+---
+import { publishedMountains } from '../data/mountains';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const trainingSlugs = [
+  'serrat-llobater',
+  'penyes-altes-del-moixero',
+  'pedro-dels-quatre-batlles-port-del-comte',
+  'tosa-dalp',
+  'vulturo',
+  'canigo',
+  'carlit',
+];
+
+const trainingPeaks = trainingSlugs
+  .map((s) => publishedMountains.find((m) => m.slug === s))
+  .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
+const finalPeak = publishedMountains.find((m) => m.slug === 'pica-destats');
+---
+
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Projecte Pica</title>
+    <meta
+      name="description"
+      content="Projecte Pica: 6 cims d'entrenament i el repte final de la Pica d'Estats, amb guies NFC i relleus per muntar a la base."
+    />
+    <meta name="theme-color" content="#202448" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23202448'/%3E%3Cpath d='M5 24L13.5 9.5L18.5 17.5L21.5 13L27 24H5Z' fill='%23eceef6'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="gift-stage" id="gift-stage">
+      <!-- FASE 1: Paper de regal nadalenc que s'estripa d'un costat a l'altre -->
+      <section class="wrap-screen" id="wrap-screen" aria-label="Embolcall del regal">
+        <canvas id="rip-canvas" class="rip-canvas"></canvas>
+
+        <div class="wrap-overlay" id="wrap-overlay">
+          <div class="swipe-cue" id="swipe-cue">
+            <span class="swipe-cue__arrow">✂</span>
+            <span>Llisca d’un costat a l’altre per estripar</span>
+            <span class="swipe-cue__arrow">→</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FASE 2: Pissarra de guix (Chalk Peaks) + PROJECTE PICA en guix -->
+      <section class="board" id="chalk-board" aria-label="Dibuix de guix de muntanyes i rutes">
+        <canvas class="chalk" aria-hidden="true"></canvas>
+
+        <svg class="routes" viewBox="0 0 1458 830" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <filter id="chalk-text-filter" x="-25%" y="-25%" width="150%" height="150%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+          <g class="routes__all"></g>
+        </svg>
+
+        <!-- Títol PROJECTE PICA en estil guix fet a mà que apareix d'esquerra a dreta -->
+        <div class="chalk-hero" id="chalk-hero" aria-hidden="true">
+          <div class="chalk-wipe">
+            <h1 class="chalk-title">Projecte Pica</h1>
+            <svg class="chalk-underline" viewBox="0 0 340 24" fill="none" aria-hidden="true">
+              <path
+                d="M10 14 C 85 7, 195 19, 328 10"
+                stroke="#eceef6"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                opacity="0.72"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Botó a sota de tot -->
+        <div class="chalk-bottom" id="chalk-bottom" aria-hidden="true">
+          <button type="button" class="chalk-cta" id="open-guide-btn">
+            Obrir la guia del repte →
+          </button>
+        </div>
+      </section>
+
+      <!-- FASE 3: Llibre que puja tancat a poc a poc des de baix i un cop al mig s'obre -->
+      <dialog class="guide-modal" id="guide-modal" data-phase="idle" aria-labelledby="guide-title">
+        <div class="rising-stage">
+          <!-- Llibre tancat + tapa 3D + fulls -->
+          <div class="rising-book" id="rising-book" aria-hidden="true">
+            <div class="rising-book__cover">
+              <div class="rising-book__front">
+                <span class="rising-book__spine"></span>
+                <span class="rising-book__inner">
+                  <div class="rising-book__logo">
+                    <canvas id="cover-chalk-canvas" class="rising-book__canvas"></canvas>
+                    <svg class="rising-book__routes" viewBox="120 80 1200 660" preserveAspectRatio="xMidYMid meet">
+                      <path d="M222 471C273.4 449.3 289.7 475.5 301 513C352.3 474.7 356.7 483 413 503C418 460 497 456 500 487C493 440 512 418 555 420C551 383 561 352 593 355" fill="none" stroke="#e92e6f" stroke-width="5" stroke-dasharray="12 10" />
+                      <path d="M222 471C290.3 309.9 449.9 267.6 601 336" fill="none" stroke="#88ca70" stroke-width="5" stroke-dasharray="12 9.5" />
+                      <path d="M630 352C679.5 154.6 818.4 65.1 1013 151" fill="none" stroke="#f6b109" stroke-width="5" stroke-dasharray="10 8" />
+                      <path d="M222 471C383.6 177.5 701.6 163.4 985 268" fill="none" stroke="#3abfdf" stroke-width="5" stroke-dasharray="13 10" />
+                      <path d="M222 471L1083 177" fill="none" stroke="#88ca70" stroke-width="4.5" stroke-dasharray="12 9.5" />
+                      <path d="M222 471L1100 275.5" fill="none" stroke="#e92e6f" stroke-width="4.5" stroke-dasharray="12 10" />
+                      <path d="M222 471L1010.5 391" fill="none" stroke="#f6b109" stroke-width="4.5" stroke-dasharray="10 8" />
+                    </svg>
+                  </div>
+                  <span class="rising-book__title">Projecte Pica</span>
+                </span>
+              </div>
+              <div class="rising-book__back"></div>
+            </div>
+
+            <div class="rising-book__base"></div>
+            <span class="rising-book__flip rising-book__flip--1"></span>
+            <span class="rising-book__flip rising-book__flip--2"></span>
+            <span class="rising-book__flip rising-book__flip--3"></span>
+          </div>
+
+          <div class="open-book">
+          <div class="open-book__header">
+            <span class="open-book__kicker">Projecte Pica · Guia del repte</span>
+            <button type="button" class="open-book__close" id="close-guide-btn" title="Tancar">✕ Tancar</button>
+          </div>
+
+          <div class="open-book__pages">
+            <div class="book-page book-page--left">
+              <h2 class="book-page__title" id="guide-title">El camí cap a la Pica</h2>
+              <p class="book-page__lead">
+                Això és una aventura pensada per anar fent sense presses, gaudint de cada sortida: <strong>6 cims d’entrenament</strong> per agafar ritme, cames i confiança abans d’encarar el nostre gran repte final, la <strong>Pica d’Estats (3.143 m)</strong>.
+              </p>
+
+              <div class="book-steps">
+                <div class="book-step">
+                  <span class="book-step__num">01</span>
+                  <div>
+                    <h3>Cada cim té la seva base</h3>
+                    <p>
+                      Cada muntanya té la seva pròpia base. Quan hi acostis el mòbil, s’obrirà directament la seva guia amb tot el que necessitem saber per preparar la ruta: el mapa, el track, el temps que fa allà dalt en aquell moment, la història del lloc i la fauna i flora que hi trobarem.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="book-step">
+                  <span class="book-step__num">02</span>
+                  <div>
+                    <h3>Cim fet, peça muntada</h3>
+                    <p>
+                      Un cop coronat cada cim, tindràs <strong>el relleu d’aquella muntanya</strong> per col·locar-lo al seu lloc dins la base principal.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="book-step">
+                  <span class="book-step__num">03</span>
+                  <div>
+                    <h3>Una col·lecció que continua</h3>
+                    <p>
+                      Quan s’hagin superat tots els cims del projecte, es podrà seguir ampliant la col·lecció amb les noves muntanyes que es vagin fent.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="book-page book-page--right">
+              <h2 class="book-page__title">Els cims del projecte</h2>
+              <p class="book-page__sub">Toca qualsevol cim per obrir la seva fitxa completa:</p>
+
+              <ul class="peak-index">
+                {trainingPeaks.map((m, i) => (
+                  <li class="peak-index__item">
+                    <a href={`${base}${m.slug}.html`} class="peak-index__link">
+                      <span class="peak-index__num">{String(i + 1).padStart(2, '0')}</span>
+                      <span class="peak-index__info">
+                        <span class="peak-index__name">{m.nom}</span>
+                        <span class="peak-index__meta">{m.massis}</span>
+                      </span>
+                      <span class="peak-index__alt">{m.altitud}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              {finalPeak && (
+                <div class="peak-final">
+                  <span class="peak-final__kicker">Cim final del projecte</span>
+                  <a href={`${base}${finalPeak.slug}.html`} class="peak-final__link">
+                    <div>
+                      <div class="peak-final__name">{finalPeak.nom}</div>
+                      <div class="peak-final__meta">{finalPeak.massis}</div>
+                    </div>
+                    <span class="peak-final__alt">{finalPeak.altitud} →</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <style is:global>
+      :root {
+        --night: #202448;
+        --yellow: #f6b109;
+        --green-chalk: #88ca70;
+        --blue: #3abfdf;
+        --pink: #e92e6f;
+        --chalk: #eceef6;
+
+        --paper: #f6f2ea;
+        --paper-deep: #ede7da;
+        --paper-card: #fbf8f2;
+        --ink: #1e2420;
+        --ink-muted: #4b534d;
+        --stone: #6e756f;
+        --green: #1e3227;
+        --earth: #7b583d;
+        --gold: #c6a15b;
+        --rule: rgba(30, 36, 32, 0.14);
+        --font-chalk: 'Reenie Beanie', cursive, sans-serif;
+        --font-serif: 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Source Sans 3', system-ui, sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: var(--night);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      /* ========== FASE 1: PAPER NADALENC PER ESTRIPAR ========== */
+      .wrap-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        touch-action: none;
+        user-select: none;
+        cursor: grab;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+
+      .wrap-screen:active {
+        cursor: grabbing;
+      }
+
+      .wrap-screen.is-unwrapped {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .rip-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .wrap-overlay {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+
+      .wrap-overlay.is-hidden {
+        opacity: 0;
+      }
+
+      .swipe-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.6rem 1.15rem;
+        border-radius: 999px;
+        background-color: rgba(20, 14, 15, 0.78);
+        border: 1px solid rgba(246, 242, 234, 0.32);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--paper);
+        animation: nudgeRight 1.6s ease-in-out infinite;
+      }
+
+      .swipe-cue__arrow {
+        color: var(--gold);
+      }
+
+      @keyframes nudgeRight {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(6px);
+        }
+      }
+
+      /* ========== FASE 2: PISSARRA DE GUIX (CHALK PEAKS) ========== */
+      .board {
+        position: fixed;
+        inset: 0;
+        background: var(--night);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .chalk,
+      .routes {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .routes {
+        overflow: visible;
+      }
+
+      .route {
+        cursor: pointer;
+        outline: none;
+        transition: opacity 320ms ease;
+      }
+
+      .route__dash {
+        fill: none;
+        stroke-linecap: butt;
+      }
+
+      .route__head {
+        transform-box: view-box;
+        transform: scale(0);
+        transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .route.is-drawn .route__head {
+        transform: scale(1);
+      }
+
+      .route__hit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 22;
+        stroke-linecap: round;
+        pointer-events: stroke;
+      }
+
+      .routes.has-focus .route {
+        opacity: 0.18;
+      }
+
+      .routes.has-focus .route.is-focus {
+        opacity: 1;
+      }
+
+      .route.is-focus .route__dash {
+        animation: march 1.1s linear infinite;
+      }
+
+      .route:focus-visible .route__glow {
+        opacity: 0.35;
+      }
+
+      .route__glow {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 9;
+        stroke-linecap: round;
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      @keyframes march {
+        to {
+          stroke-dashoffset: calc(var(--period) * -1);
+        }
+      }
+
+      /* Títol Projecte Pica en estil guix fet a mà (apareix d'esquerra a dreta sense tallar-se) */
+      .chalk-hero {
+        position: absolute;
+        top: clamp(0.8rem, 3.5vh, 2.2rem);
+        left: 0;
+        right: 0;
+        z-index: 15;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        padding: 0 1rem;
+        pointer-events: none;
+      }
+
+      .chalk-wipe {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.6rem 1.4rem;
+        transform: rotate(-1.5deg);
+        clip-path: inset(-20% 110% -20% -20%);
+        transition: clip-path 1.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .chalk-hero.is-visible .chalk-wipe {
+        clip-path: inset(-20% -20% -20% -20%);
+      }
+
+      .chalk-title {
+        margin: 0;
+        padding: 0.15em 0.3em;
+        font-family: var(--font-chalk);
+        font-size: clamp(3.3rem, 9.5vw, 6.2rem);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.05;
+        color: var(--chalk);
+        opacity: 0.94;
+        text-shadow:
+          0 0 3px rgba(236, 238, 246, 0.55),
+          1.5px 1.5px 0 rgba(236, 238, 246, 0.2);
+        filter: url(#chalk-text-filter);
+      }
+
+      .chalk-underline {
+        width: min(72vw, 21rem);
+        height: 18px;
+        margin-top: -0.35rem;
+        filter: url(#chalk-text-filter);
+      }
+
+      /* Botó a sota de les muntanyes */
+      .chalk-bottom {
+        position: absolute;
+        bottom: max(1.2rem, env(safe-area-inset-bottom, 1.2rem));
+        left: 0;
+        right: 0;
+        z-index: 16;
+        display: flex;
+        justify-content: center;
+        padding: 0 1rem;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.7s ease 0.9s, transform 0.7s ease 0.9s;
+      }
+
+      .chalk-bottom.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .chalk-cta {
+        pointer-events: auto;
+        border: 2px dashed rgba(236, 238, 246, 0.65);
+        background-color: rgba(32, 36, 72, 0.8);
+        color: var(--chalk);
+        font-family: var(--font-chalk);
+        font-size: clamp(1.45rem, 4vw, 1.85rem);
+        padding: 0.35rem 1.35rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      }
+
+      .chalk-cta:hover {
+        background-color: rgba(236, 238, 246, 0.14);
+        border-color: var(--yellow);
+        color: var(--yellow);
+        transform: translateY(-2px);
+      }
+
+      /* ========== FASE 3: LLIBRE TANCAT QUE PUJA A POC A POC I S'OBRE AL MIG ========== */
+      .guide-modal {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        width: min(95vw, 64rem);
+        height: 92svh;
+        max-height: 92svh;
+        overflow: visible;
+        box-shadow: none;
+      }
+
+      .guide-modal::backdrop {
+        background-color: rgba(16, 18, 38, 0.78);
+        backdrop-filter: blur(3px);
+      }
+
+      .rising-stage {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        perspective: 1600px;
+      }
+
+      .rising-book {
+        position: absolute;
+        width: min(84vw, 21rem);
+        height: min(112vw, 28rem);
+        transform-style: preserve-3d;
+        transform: translateY(80vh) scale(0.75);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.55s ease;
+      }
+
+      /* 1. Puja a poc a poc tancat fins al mig */
+      .guide-modal[data-phase='rising'] .rising-book {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      /* 2. Al mig: s'obre la tapa i passen fulls */
+      .guide-modal[data-phase='opening'] .rising-book {
+        transform: translateY(0) scale(0.95);
+        opacity: 1;
+      }
+
+      /* 3. Quan apareix el llibre obert, la carcassa 3D s'esvaeix suaument */
+      .guide-modal[data-phase='open'] .rising-book {
+        transform: translateY(0) scale(1.06);
+        opacity: 0;
+        transition:
+          transform 0.5s ease,
+          opacity 0.4s ease;
+      }
+
+      .rising-book__base {
+        position: absolute;
+        inset: 0.25rem 0.2rem 0.25rem 0.4rem;
+        background: var(--paper);
+        border-radius: 2px 10px 10px 2px;
+        box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      }
+
+      .rising-book__cover {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        transition: transform 0.95s cubic-bezier(0.32, 0.02, 0.2, 1);
+      }
+
+      .guide-modal[data-phase='opening'] .rising-book__cover,
+      .guide-modal[data-phase='open'] .rising-book__cover {
+        transform: rotateY(-178deg);
+      }
+
+      .rising-book__front,
+      .rising-book__back {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 4px 12px 12px 4px;
+      }
+
+      .rising-book__front {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem 1.3rem 1.5rem 1.9rem;
+        border: 1px solid rgba(236, 238, 246, 0.28);
+        background: linear-gradient(155deg, #252a54 0%, #202448 55%, #171a38 100%);
+        color: var(--chalk);
+        box-shadow:
+          -6px 8px 0 #ede7da,
+          -9px 11px 0 #d5ccb9,
+          0 28px 65px rgba(0, 0, 0, 0.55);
+      }
+
+      .rising-book__back {
+        transform: rotateY(180deg);
+        background: linear-gradient(145deg, #ede7da 0%, #dfd5c2 100%);
+        border: 1px solid rgba(30, 36, 32, 0.16);
+      }
+
+      .rising-book__spine {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 18px;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.07) 60%, rgba(0, 0, 0, 0.25));
+        border-right: 1px solid rgba(236, 238, 246, 0.16);
+        border-radius: 4px 0 0 4px;
+      }
+
+      .rising-book__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        width: 100%;
+        height: 100%;
+        border: 1px solid rgba(236, 238, 246, 0.22);
+        padding: 1rem 0.75rem;
+        text-align: center;
+      }
+
+      .rising-book__logo {
+        position: relative;
+        width: 100%;
+        height: 56%;
+      }
+
+      .rising-book__canvas,
+      .rising-book__routes {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .rising-book__title {
+        font-family: var(--font-chalk);
+        font-size: clamp(2.2rem, 6.2vw, 2.8rem);
+        font-weight: 500;
+        line-height: 1;
+        color: var(--chalk);
+        text-shadow: 0 0 3px rgba(236, 238, 246, 0.45);
+      }
+
+      .rising-book__flip {
+        position: absolute;
+        inset: 0.35rem 0.3rem 0.35rem 0.45rem;
+        background-color: var(--paper);
+        border: 1px solid rgba(30, 36, 32, 0.14);
+        border-radius: 2px 10px 10px 2px;
+        transform-origin: left center;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 6;
+      }
+
+      .guide-modal[data-phase='opening'] .rising-book__flip--1 {
+        animation: flipSheet 0.7s cubic-bezier(0.32, 0.02, 0.2, 1) 0.12s forwards;
+      }
+      .guide-modal[data-phase='opening'] .rising-book__flip--2 {
+        animation: flipSheet 0.7s cubic-bezier(0.32, 0.02, 0.2, 1) 0.26s forwards;
+      }
+      .guide-modal[data-phase='opening'] .rising-book__flip--3 {
+        animation: flipSheet 0.7s cubic-bezier(0.32, 0.02, 0.2, 1) 0.4s forwards;
+      }
+
+      @keyframes flipSheet {
+        0% {
+          transform: rotateY(0deg);
+          opacity: 1;
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          transform: rotateY(-175deg);
+          opacity: 0;
+        }
+      }
+
+      .open-book {
+        position: relative;
+        z-index: 20;
+        width: 100%;
+        background-color: var(--paper);
+        border: 1px solid rgba(198, 161, 91, 0.5);
+        border-radius: 6px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: 86svh;
+        opacity: 0;
+        transform: scale(0.84);
+        pointer-events: none;
+        transition:
+          opacity 0.55s ease,
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .guide-modal[data-phase='open'] .open-book {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      .open-book__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 1.4rem;
+        background-color: var(--paper-deep);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .open-book__kicker {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--earth);
+      }
+
+      .open-book__close {
+        border: 1px solid var(--rule);
+        background-color: var(--paper-card);
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        padding: 0.35rem 0.7rem;
+        cursor: pointer;
+      }
+
+      .open-book__pages {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      @media (min-width: 860px) {
+        .open-book__pages {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .book-page {
+        padding: 1.7rem 1.4rem;
+      }
+
+      @media (min-width: 860px) {
+        .book-page {
+          padding: 2.2rem 2.3rem;
+        }
+        .book-page--left {
+          border-right: 1px solid var(--rule);
+        }
+      }
+
+      .book-page__title {
+        margin: 0 0 0.85rem;
+        font-family: var(--font-serif);
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: var(--green);
+        line-height: 1.15;
+      }
+
+      .book-page__lead {
+        font-size: 1.02rem;
+        line-height: 1.62;
+        color: var(--ink);
+        margin: 0 0 1.4rem;
+      }
+
+      .book-page__sub {
+        margin: 0 0 1rem;
+        font-size: 0.92rem;
+        color: var(--ink-muted);
+      }
+
+      .book-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+
+      .book-step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.9rem;
+        align-items: start;
+        padding: 1rem;
+        background-color: var(--paper-card);
+        border: 1px solid var(--rule);
+      }
+
+      .book-step__num {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--earth);
+        padding-top: 0.15rem;
+      }
+
+      .book-step h3 {
+        margin: 0 0 0.25rem;
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        color: var(--green);
+      }
+
+      .book-step p {
+        margin: 0;
+        font-size: 0.91rem;
+        line-height: 1.52;
+        color: var(--ink-muted);
+      }
+
+      .peak-index {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .peak-index__item {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .peak-index__link {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.4rem;
+        text-decoration: none;
+        color: inherit;
+        transition: background-color 0.15s ease;
+      }
+
+      .peak-index__link:hover {
+        background-color: var(--paper-deep);
+      }
+
+      .peak-index__num {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--stone);
+      }
+
+      .peak-index__info {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .peak-index__name {
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--green);
+      }
+
+      .peak-index__meta {
+        font-size: 0.78rem;
+        color: var(--stone);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .peak-index__alt {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--earth);
+        white-space: nowrap;
+      }
+
+      .peak-final {
+        margin-top: 1.2rem;
+        padding: 0.95rem 1.05rem;
+        background-color: var(--green);
+        color: var(--paper);
+      }
+
+      .peak-final__kicker {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.25rem;
+      }
+
+      .peak-final__link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .peak-final__name {
+        font-family: var(--font-serif);
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+
+      .peak-final__meta {
+        font-size: 0.8rem;
+        opacity: 0.8;
+      }
+
+      .peak-final__alt {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--gold);
+        white-space: nowrap;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .route.is-focus .route__dash {
+          animation: none;
+        }
+        .route__head {
+          transition: none;
+        }
+      }
+    </style>
+
+    <script is:inline>
+      // ========== CHALK PEAKS ENGINE ==========
+      const STROKES = `
+59 156 534 6 3 -2 1 15 -19 1 15 -16 1 9 -16 -1 5 -6 1 4 -1 -1 12 1 -1 23 15 -1 23 4 0 8 3 0 23 14 0
+42 184 522 5 -14 12 0 -7 9 1 0 4 0
+43 163 583 5 15 -16 0 16 -14 1
+44 193 534 4 -23 26 0
+39 213 581 5 -16 15 0 -24 27 0
+52 175 697 5 9 -3 0 12 -8 1 13 -6 0 16 -9 1 17 -15 1 6 -10 1 16 -18 0 13 -9 0 42 -16 0 19 -9 0 16 -11 1 7 -3 0 19 -11 0 7 -3 -1 5 -1 0 12 -10 -1 14 -10 0 7 -10 -1 10 -5 -1 19 -15 -1 7 2 0 6 -2 0 5 2 1 17 12 -1 12 10 0 8 -2 -1 4 1 1 3 3 0 0 5 1 -1 4 -1 -5 8 1 -1 3 0 0 6 0 3 4 -1 8 4 0 16 5 0 12 8 1 10 2 0 14 5 0 7 6 0 8 -1 -1 2 1 1 8 4 -1 7 7 1 2 12 0 8 2 -1 16 12 0 12 7 -1
+40 210 507 5 -6 10 0 -7 7 0
+37 218 592 4 -21 21 0
+42 209 521 4 -8 10 0
+43 203 496 6 16 -14 -2
+39 248 619 5 -6 5 0 -10 13 0 -19 28 0
+30 223 633 4 -6 7 0
+40 227 498 4 -7 8 0
+39 241 527 4 -20 23 0
+40 257 540 5 -12 16 0 -9 15 1 -12 13 0
+38 248 635 5 -6 5 0 -15 18 0
+53 229 485 4 5 21 2
+44 235 487 4 -3 7 4
+48 269 536 7 -1 4 -2 -7 7 0 -8 14 0 -20 30 0
+64 240 489 7 -1 3 -1 0 18 0 7 11 1 7 7 2 4 7 0 9 7 -1 13 6 0 4 6 0
+38 272 553 4 -2 2 1 -13 20 0 -16 19 0
+60 244 506 4 0 4 0 -2 3 0
+35 250 533 4 -5 5 2
+62 250 502 8 -2 9 -4
+63 249 492 9 4 16 -2 4 7 -2 -1 10 0 -2 3 2
+52 249 679 6 11 -10 2 49 -34 0 51 -39 -2
+73 261 515 9 1 3 0 0 18 0
+50 269 522 5 0 7 2 2 8 0 0 6 -1 3 7 -2 3 3 3 9 4 0 14 10 1 14 7 -2 26 5 0 8 2 0 4 2 1
+39 299 573 4 -29 33 2
+53 276 542 4 -4 7 0
+40 308 575 5 -5 7 0 -24 25 1
+43 280 519 5 51 17 0 15 15 0 15 10 1 7 3 1
+36 280 687 4 18 -15 0
+53 283 635 6 5 -5 2 5 -2 2 8 -6 -1 16 -7 -2
+49 293 560 5 4 -2 0 16 6 0 5 0 0
+46 302 515 4 12 7 0 16 1 1 16 4 2 14 -3 0 16 -6 -1 12 -9 -1 16 -6 0
+38 304 539 4 12 4 0
+43 324 524 6 4 10 -2
+47 344 527 8 -2 5 -1 1 12 -2 -2 8 -1
+41 354 628 4 -7 7 2
+35 361 630 4 -7 7 2
+43 357 638 5 26 -24 0 46 -40 0
+36 358 624 4 47 -42 0
+47 361 578 4 -1 0 0 4 3 0
+35 364 612 4 38 -35 0 24 -19 0
+36 370 529 5 -2 4 0 0 24 0 1 6 -1
+50 369 599 5 5 -4 1 5 -7 1 19 -16 0 10 -10 -1 41 -34 1 6 -2 1
+43 378 633 6 6 -7 0 27 -24 0 17 -17 -1 8 -5 0 4 0 0
+40 381 520 4 -1 3 0 -1 18 1 1 11 0 2 5 0
+38 383 636 6 19 -18 -2
+45 443 603 9 -18 19 1 -17 20 0 -7 6 0 -4 6 -2 -5 3 -2
+48 400 627 7 5 -7 0 20 -16 0 7 -7 -1 4 -2 0
+36 407 588 4 7 -6 0
+30 409 578 4 7 -5 0
+35 413 653 4 4 -6 1 6 -5 2 9 -11 2 16 -16 -1 10 -5 -2
+45 415 502 5 19 11 0 11 3 0
+72 419 507 6 -4 7 2 0 14 2
+63 417 525 13 9 -4 -5
+38 420 601 4 13 -11 0 7 -2 0
+61 424 510 6 -1 10 0
+56 427 513 4 0 6 1 5 6 2
+50 431 529 8 6 -9 -1 3 -11 -1 2 -3 0 14 -8 1 26 -3 3 10 4 -1 8 5 0 3 4 -2 3 11 1 0 17 0
+53 440 549 8 -7 23 0 0 10 0 2 7 -1 6 10 -1 9 6 -1 13 2 0 7 0 -1 24 2 1 12 7 2 26 -1 1 5 2 0 11 8 0 3 3 0 6 12 0 3 13 -1 1 7 2 9 16 1
+55 452 501 7 4 3 0 2 6 0 0 9 0 -3 10 0 -1 6 0 -3 6 0 -11 7 -1
+44 447 506 4 -6 7 4
+52 441 552 9 6 2 -1 7 5 -1 15 8 -2 18 11 0 9 1 -1
+56 444 538 5 1 4 2 0 9 1
+54 445 670 7 5 -3 2 10 -12 1 9 -9 1 11 -8 0 11 -6 0 11 -10 -2 3 -5 -1
+42 448 591 4 10 4 0
+50 449 537 5 9 1 2 5 1 0 21 15 -1 8 7 -1
+48 449 544 8 41 21 -1 19 13 -1
+33 452 510 4 8 -4 0
+55 454 768 11 5 -3 2 30 -30 2 28 -25 -5 13 -6 -2 13 -9 -3 20 -11 3 5 -6 3 13 -4 1 10 -5 -1 7 -1 0
+51 461 589 5 20 3 0 10 4 0 16 3 2 3 2 0 4 7 -2
+44 464 580 4 16 4 0 4 3 0
+48 470 531 4 7 2 0 9 1 0
+32 471 509 4 7 4 0
+59 477 711 13 14 -15 1 10 -8 0 12 -13 0 27 -24 -1 7 -5 -2 9 -4 -3
+46 480 535 4 3 3 0 12 8 0
+44 501 615 5 -10 7 0 -8 9 4 -2 5 2
+56 485 495 9 5 -5 -1 8 -3 -1
+34 485 518 4 8 7 0
+39 493 714 8 6 -2 1 6 -4 -2 16 -17 -1 29 -25 -2
+59 495 490 8 -1 8 0
+34 506 699 4 -7 7 0
+48 529 442 5 0 4 1 -9 15 0 -7 10 0 -10 9 0
+44 505 621 5 8 0 0 4 -1 -1
+62 521 709 6 6 -9 1 21 -16 3 7 -4 -1 9 -1 2 3 0 1
+43 523 602 4 10 -2 0
+47 546 423 6 -3 -1 0 -4 3 0 -4 12 0
+50 601 450 5 -10 8 1 -3 5 0 -7 5 0 -11 11 -1 -12 14 2 -6 9 2 -8 6 -1 -9 10 -3
+58 588 409 5 -7 9 2 -13 9 1 -15 15 1 -11 17 -1
+56 544 555 7 15 -14 -1 24 -18 -1 17 -15 -1
+52 547 416 6 4 -3 0 3 1 0
+46 553 428 4 -5 5 0
+42 549 436 4 3 5 4
+40 552 626 4 9 -1 0 23 6 0
+54 565 440 4 -11 17 4
+63 556 499 10 7 -1 -1 4 -2 -2 14 -13 0 9 -11 -2 12 -11 0
+55 601 359 5 -11 17 2 -3 7 1 -1 7 0 -1 3 0 -22 22 -1 -5 3 -1
+45 569 394 7 -5 4 0 -6 7 0
+39 562 513 4 -1 6 2
+33 561 617 6 6 0 0 7 3 -1
+56 565 492 4 -2 3 0 0 6 0
+43 591 420 8 4 4 -2 8 4 0 0 2 -1 -1 4 2 -6 7 -1 -6 1 0 -6 5 -1 -19 21 -1 -1 5 0
+60 577 434 6 -7 10 0 -4 5 1
+42 586 453 4 -18 21 0 -2 4 0
+62 608 534 5 -3 11 2 -11 9 2 -3 5 1 -13 10 -2 -11 11 -2
+33 567 643 4 9 2 0 24 7 0
+44 573 431 4 11 -12 1 4 -2 0
+34 579 383 4 -4 5 2
+59 575 497 6 15 -14 0 14 -9 -1 3 -1 0
+61 576 537 7 9 -8 -2 10 -1 -1
+54 593 424 8 -11 13 -1 -5 8 -1
+48 586 468 4 -8 8 0
+66 578 523 9 13 -14 0 21 -19 -1
+40 591 413 5 -5 10 0 -5 7 -1
+48 581 509 6 1 -5 0 9 -9 1 14 -9 -1 4 -1 -1
+55 585 396 5 2 7 0 4 8 1
+59 585 674 7 3 1 -2 5 -1 2 9 -6 2 10 -4 3 33 -11 -2 43 -16 1 8 -1 0 21 -10 1 2 0 0 12 11 0 22 24 -2 17 21 -1 10 14 -1
+60 616 496 8 -3 8 -1 -6 7 0 -8 7 -2 -7 3 1 -6 13 1
+30 586 656 4 10 5 0
+38 586 693 8 0 8 -4
+41 587 667 5 3 7 0 15 24 0 4 12 -1
+43 587 692 7 3 3 -1 3 5 -1
+36 588 394 4 7 3 0
+53 590 380 4 6 1 0 4 -3 0
+43 616 547 4 -15 16 1 -8 11 0 -3 2 0
+53 591 462 6 12 4 1 3 -1 1
+53 594 373 5 8 2 0 6 3 -1
+56 614 515 7 -9 13 -1 -9 9 0
+59 628 528 6 3 2 0 1 3 0 1 7 3 -1 4 3 -5 4 -1 -7 4 -2 -16 16 -3 -4 7 0 -4 4 0
+43 597 442 7 7 10 0 4 14 0 1 1 1 5 2 0 9 6 -1 23 18 -1 17 13 -1 4 2 0
+60 639 547 8 -33 35 1 -3 7 -1 -3 2 -1 -3 0 0
+53 598 525 4 11 -10 2 9 -5 1
+41 599 392 6 7 5 -2
+40 600 669 11 21 25 -2 14 9 -3 1 -2 0 -2 -6 0 -16 -27 0 -1 -4 0
+42 602 437 6 21 14 -2
+48 603 589 7 4 3 0 3 4 0
+45 611 343 5 -4 3 0 -3 8 0
+38 604 449 7 4 1 -2 40 27 -1
+65 604 604 6 3 -2 1 11 -13 3 16 -13 0
+51 607 667 12 18 27 -4
+45 608 389 4 21 17 0
+49 609 468 9 0 6 0 5 15 -2 11 20 -1 2 6 -1 -2 14 -1 -8 9 0
+56 614 585 4 -5 7 4
+40 610 433 4 31 23 0 5 6 0
+61 613 524 4 9 -7 4
+41 614 485 8 8 2 -1 8 5 -2
+62 614 605 8 18 -17 -4
+56 615 533 6 4 -4 0 6 -3 1
+68 625 551 7 -2 4 -1 -7 7 -2
+65 616 582 4 30 -29 5
+33 627 535 4 -7 7 0
+55 621 612 4 13 -11 0
+58 624 651 6 3 7 7
+54 625 343 11 6 1 -5
+62 633 593 4 -7 7 0
+48 634 332 8 -6 10 3
+41 631 659 9 3 6 -1 14 19 -2 10 20 -1
+60 638 567 5 -3 10 0 -3 5 0
+56 640 599 5 -3 5 1 -4 3 1
+61 634 543 10 10 6 -2 6 7 -2 7 5 0 22 7 3 11 -2 2 12 -1 1 11 -3 -1 6 -1 -1 17 -7 -1 6 -2 -1 3 1 -2 3 1 0 7 8 1 44 11 1 15 1 0 13 -1 0 7 -3 -1 3 -5 -1
+45 662 559 6 -6 6 -1 -8 9 1 -4 7 0 -8 9 0
+46 638 329 6 3 -2 1 6 2 1 9 6 -1 6 2 -1 9 6 0 19 7 0 16 9 0
+53 638 572 8 13 -12 -2
+33 639 675 6 4 9 -2
+54 653 604 4 -12 12 4
+50 647 603 5 -5 5 1 1 4 1
+39 656 580 4 -11 13 2
+44 660 585 5 -5 7 0 -6 6 0
+46 652 613 6 12 -10 -2
+47 656 622 9 4 5 -1 4 1 -2 2 -1 0 21 -22 1 5 -3 1 7 -7 -1 5 -6 -1
+48 663 610 4 -7 12 7
+56 686 568 8 -3 6 -2 -21 24 -1
+49 677 572 8 -10 12 -4
+50 696 579 7 -2 7 3 -8 9 0 -6 4 -3 -13 21 -3
+57 668 610 4 5 -2 5
+41 695 574 4 -26 28 0
+38 669 647 9 3 9 -5
+39 673 375 4 4 6 0
+50 687 611 6 -6 9 1 -7 8 2
+34 674 650 4 10 19 0
+49 678 571 11 14 11 -2 15 3 -3 4 2 0 7 6 -1 9 3 0 7 9 0 24 15 0 8 7 -1
+43 679 642 9 11 19 -5
+43 684 640 8 3 5 -1 7 7 -2 11 15 0
+45 689 623 11 12 -10 -7
+52 741 554 7 -1 4 -1 -7 6 0 -11 13 1 -6 12 2 -19 19 -1 -5 10 -1
+29 693 665 4 3 7 0
+38 696 638 13 5 8 -3 9 10 0 2 7 -3 9 11 0
+57 726 601 9 -7 3 0 -7 7 0 -4 6 -1 -7 3 -1 -1 2 -2 1 2 0 4 4 0 16 22 0 3 8 0
+50 701 566 13 3 6 -3 5 5 -3 19 10 0 6 2 0 3 2 -1 8 9 -1 4 8 -1 1 4 0
+67 705 620 8 -1 5 3
+44 705 636 4 13 16 2 10 8 1 11 15 0
+49 706 655 9 2 4 0 2 0 0
+47 707 364 5 5 23 0 5 6 0 12 10 0 3 14 -1
+43 707 599 9 12 10 -5
+32 711 553 4 6 -4 0
+58 711 616 9 5 5 1 2 4 1
+30 718 568 4 -6 9 0
+51 714 541 6 5 -2 0 5 -5 0
+34 714 668 7 3 9 -2 -1 2 -1 -1 0 0
+46 716 618 8 6 -4 -2
+50 720 491 6 9 7 0 13 14 1
+61 721 527 6 9 0 0 22 -6 0
+50 727 602 7 -1 4 -1 -3 5 -2 0 9 2 -2 4 1
+48 724 615 6 3 2 0 2 5 -1
+43 746 560 4 -4 3 1 -8 20 2 -1 4 1
+59 734 516 5 3 3 1 8 -2 2 27 -12 -1 25 -22 -1
+36 744 567 6 6 -4 -2
+44 749 420 5 15 8 0 34 25 0 19 11 2 17 19 3
+46 753 619 7 1 5 0 4 9 0
+43 766 539 6 4 1 0 6 4 0 10 8 -1 5 7 0
+30 776 599 4 -5 9 0 -1 5 0
+42 797 573 7 -7 12 0 -1 6 0 -4 8 0 -4 6 -1 -5 5 -2 -3 6 0
+42 780 605 4 -2 11 0
+57 804 574 11 -4 8 -3 -4 11 -1 -8 15 0 -3 9 1
+38 787 503 4 10 -6 0
+29 788 533 6 4 3 -2
+51 797 486 8 10 4 0 4 0 -1 9 -4 1 16 -2 0 8 1 1 11 4 -2 5 -1 -2
+33 800 479 4 11 6 0
+40 810 588 5 -7 10 0 -2 9 0
+35 817 587 4 -6 14 0 1 2 0 1 1 0
+32 817 489 7 2 3 -1 7 6 -1
+51 830 574 6 -12 31 0 -1 9 -1
+31 818 521 4 7 6 0 9 10 0
+44 823 575 9 -5 8 -3
+46 848 559 4 -4 3 1 -4 9 0 -9 29 0 -1 9 -1
+64 957 310 7 -4 7 -1 -19 27 1 -7 13 2 -21 32 2 -6 11 -1 -6 6 0 -3 7 -1 -4 4 1 -12 17 2 -12 11 -1 -15 18 0 -9 12 -1 -4 7 0
+38 852 565 7 -7 28 0 -3 7 -1 -5 3 -1
+62 941 462 14 -14 20 -3 -16 17 -4 -5 9 0 -11 12 0 -6 10 0 -2 7 0 -2 4 1 -32 21 1 -9 4 0
+60 848 485 5 7 -2 0 25 0 -1 20 -5 1 11 -5 0 19 -15 1 6 0 3 7 3 4 3 0 2 5 -1 -2 13 0 -1 13 -3 -1 14 -7 -1 21 -13 0 10 -16 1 3 -2 0 24 -3 -1 29 -10 0
+39 858 580 4 -5 17 0
+39 858 596 4 -2 3 0 -1 8 1 0 15 0 -1 5 0 2 15 -1
+35 863 566 4 -4 8 0
+31 864 615 4 -1 4 0 0 14 0
+56 864 532 9 1 3 0 2 1 0 9 -1 -1 11 -3 0
+43 871 540 4 -6 7 1 6 10 0 -7 31 0
+51 865 531 9 22 -9 -5
+43 869 573 6 6 0 0
+45 876 518 7 0 -3 0 5 -7 -1 16 -4 0 8 -3 -1
+51 876 518 8 7 0 -1 3 -2 -2
+56 882 544 10 1 3 -1 -1 5 -2 1 4 0 -6 12 -2 -1 9 0 1 3 -1
+43 882 560 9 2 9 -2 -1 5 0 0 51 -2 -2 21 0
+35 892 504 5 3 -3 0 14 -6 -1
+36 901 539 4 -4 6 0 0 11 0 -2 13 0 1 3 0
+42 900 406 4 0 10 1 1 6 2 0 7 1 -1 5 0 0 13 -1 -2 13 -2
+33 903 405 4 0 6 1 -2 7 2
+45 910 524 4 -2 14 1 -1 17 0 1 4 0
+35 913 591 4 -5 24 0
+55 911 509 4 -1 8 4
+53 917 502 4 0 12 1 -5 35 0 0 7 1
+30 917 403 4 0 7 0 -1 4 0 1 5 0
+49 929 503 5 -2 4 0 -5 6 0 -3 27 -1 0 9 0
+57 923 489 9 0 17 -5
+29 926 369 4 -1 10 0 1 4 0 -1 10 0 1 3 0
+32 929 605 4 -4 27 0 0 6 0
+33 926 403 4 1 8 0
+52 935 481 4 -1 5 1 1 10 2 -2 15 2 -3 6 1 -1 15 -1 -2 7 -2 0 12 -1
+48 927 509 4 3 6 8
+34 929 372 4 0 8 0 2 12 0
+52 929 494 4 1 3 0 3 1 0
+32 938 708 5 9 -9 0 24 -18 -1 3 -1 0
+39 940 677 6 2 -4 1 24 -18 -1 45 -27 0
+40 941 678 7 11 -4 -1 28 -20 -1 6 -4 0 10 -4 0 12 -8 0
+39 943 713 6 9 -10 0 7 -6 -1 30 -23 0
+52 946 469 5 -1 4 0 -1 9 0
+42 993 647 4 -7 8 0 -36 26 1 -5 6 0 1 5 1 -2 4 0 0 3 0
+40 945 485 4 0 17 0
+46 947 691 4 41 -29 1 9 -6 1 5 -1 2
+47 954 466 4 -3 7 0 1 6 0 -2 15 1 1 15 0 1 3 0 2 -1 -1
+71 1115 534 8 -10 8 1 -12 14 0 -10 17 0 -3 9 0 -4 4 1 -3 6 -1 -8 7 0 -18 13 0 -14 7 0 -15 16 0 -13 18 0 -3 9 0 -9 18 1 -3 5 -2 -7 3 0 -16 14 -1 -14 10 1
+50 961 467 4 -3 2 0 -1 4 0 -3 38 0
+43 1014 202 5 -3 9 0 -12 20 0 -12 31 -1 -2 8 1 -24 36 0
+53 967 461 7 -4 26 -1 0 19 -2 2 5 0
+43 963 618 5 14 -9 0 44 -22 1 4 -4 2
+56 992 455 4 1 4 2 -3 9 1 -13 11 2 -4 6 -1
+34 982 495 4 -7 51 0 0 14 0
+73 988 688 11 -2 7 -2 -10 23 -2
+34 983 519 4 -2 12 0 0 8 0
+39 981 711 4 19 30 0
+35 982 707 9 4 4 -2 2 8 -2
+37 985 477 4 -2 9 0
+46 985 280 5 -1 10 2 5 30 1
+32 987 497 4 -3 19 0
+42 986 696 9 4 3 -2 12 22 -2 4 7 0 3 2 0
+38 991 500 4 -3 40 0
+41 988 634 4 55 -31 0
+33 992 473 4 -1 4 0 1 20 0
+36 992 622 6 11 -5 -1 11 -7 0 23 -11 -1
+37 1014 445 7 -2 5 0 0 31 -2 -1 9 1 -14 61 -1 -1 9 0
+36 999 466 5 2 5 2 0 7 0 -4 28 -2
+41 997 684 5 10 24 0 10 17 1
+58 1009 451 5 -8 5 0 -1 6 0
+38 1003 673 4 25 51 0
+62 1006 447 5 -1 2 0 1 5 -1
+45 1022 424 7 2 4 0 0 6 -2 -4 19 0 -5 41 -1 -5 27 0 -4 30 0 0 8 0
+56 1006 446 4 6 -2 0
+48 1009 658 4 14 23 2
+62 1012 437 9 2 5 -2 4 8 -2
+54 1013 651 4 3 6 1 4 6 1 4 0 1 1 -2 1
+57 1017 626 4 6 -4 2 5 0 3
+45 1033 163 5 -1 6 0 -13 28 1
+58 1019 582 6 8 0 1 9 -2 1 10 3 -1 13 -2 0 15 -6 0 7 -2 1
+51 1020 653 4 5 7 2
+36 1027 212 4 8 -6 0 3 -3 0
+32 1043 213 5 -6 5 0 -7 9 1 -1 4 1 1 3 1
+47 1029 625 7 4 7 0 6 18 0 4 6 0 7 19 -1 5 8 -1 6 6 0
+43 1032 427 4 -1 13 0 0 14 0 1 5 0
+57 1044 566 4 0 10 1 -5 7 1 -6 3 0
+59 1034 632 6 8 -7 0
+46 1057 142 5 -18 33 0 -2 10 0
+52 1058 131 10 -11 16 -3 -9 10 -2
+49 1044 418 10 -4 24 -2 -1 13 -3
+40 1039 458 4 0 5 1 2 3 0
+52 1040 617 5 10 16 0 18 39 1 4 6 -1 4 1 0
+48 1041 628 5 18 41 0 3 4 0 4 2 0
+42 1043 358 5 6 -6 0 7 1 -1
+48 1060 148 8 2 5 0 0 4 -1 -18 25 -1
+38 1044 233 4 8 -8 1 5 -2 0 8 -9 1 6 -4 -1 5 -6 0
+41 1049 191 4 -4 7 0
+49 1094 261 6 -3 2 0 -4 9 1 -1 12 3 -7 7 -1 -4 11 0 -7 13 -3 -11 15 0 -3 8 -1 -9 9 -1
+40 1060 361 5 -3 1 0 -3 4 -1 -8 13 0 -1 10 0 3 5 0
+54 1045 569 5 46 -28 0 17 -11 0 7 -2 2
+50 1050 417 9 0 7 -2 -3 16 -2 -1 25 0 2 3 0 3 1 0
+41 1060 368 5 -4 2 0 -5 8 0 -4 4 2
+29 1054 228 4 -6 10 0
+55 1067 334 7 -4 1 -1 -7 10 0 -3 4 2 -2 9 1 -3 6 0
+43 1061 379 8 -6 3 -1 -6 9 -1
+49 1049 572 4 15 -7 0 22 -14 0 10 -7 0
+55 1049 612 8 18 35 -1 3 9 0 6 10 -1
+45 1056 196 4 -6 11 0
+55 1050 576 5 11 -2 0 19 -13 1 8 0 1
+34 1061 169 4 -8 14 2
+37 1061 384 4 -6 15 0 -2 7 0
+41 1053 552 4 57 -41 0
+42 1057 334 4 6 -4 0
+47 1061 414 5 -3 26 0 0 28 0 2 4 -1
+58 1061 102 7 -2 4 2 0 20 2 2 9 -1 4 6 -3 6 4 -1 4 6 -2 10 18 0
+57 1091 398 4 -3 5 2 0 11 0 -7 18 2 -3 7 0 -5 20 1 -12 41 -2 -2 3 -2
+46 1060 109 10 7 2 0 10 8 -2 8 2 -2 13 9 0 6 7 0 8 2 0 26 15 -2 10 7 1 11 7 0 20 16 1 20 29 0 14 28 0 17 27 0 5 13 0 14 25 0 15 18 -1 17 23 0
+43 1060 115 9 8 3 -5
+42 1060 129 13 4 0 -4 3 2 -3 28 29 -1 3 6 0
+46 1080 206 5 -1 9 0 -8 8 0 -11 22 -1
+32 1067 218 4 -7 12 0
+36 1060 554 4 22 -13 0
+43 1081 221 7 -18 28 -2 -2 4 -1
+54 1094 236 7 -1 3 0 3 26 0 0 16 0 -10 20 -2 -10 13 0 -2 7 2 -5 10 1 -6 17 0 -2 10 0 0 19 -1 2 8 0 15 18 0
+46 1061 610 5 14 29 0 10 26 1 5 10 -1 4 5 0
+68 1062 158 10 6 6 1 1 0 1
+38 1084 223 7 0 4 -1 -2 6 -2 -19 30 0
+33 1070 194 4 -6 9 0
+39 1065 347 4 5 11 0 4 5 0
+49 1065 391 8 0 11 -1 2 4 -1
+42 1065 606 5 15 29 0 20 46 0 6 9 0 5 5 0
+41 1090 232 6 -4 4 0 -6 12 -1 -14 22 0
+52 1066 573 5 3 0 1 3 2 1
+55 1067 144 8 1 6 -1 9 8 -1
+43 1067 505 5 8 -7 1 3 -5 0 14 -14 2 9 -4 1 9 -6 0 4 -10 -3 9 -9 -1 15 -11 0 29 -26 1 5 -3 0
+51 1069 154 7 2 6 2 -1 8 0 4 12 4 2 11 -2 3 6 0 2 6 -4 3 6 -1 3 12 0 4 8 2 3 5 0 20 14 -2
+55 1069 337 9 6 10 -2 6 2 -2
+47 1069 343 4 3 8 0 7 6 0
+35 1072 424 4 -3 31 0
+37 1069 513 6 13 -10 0 10 -10 0
+42 1090 245 4 -10 14 1 -10 20 2
+46 1071 373 4 6 7 0 0 9 0
+39 1072 327 7 3 3 -1 6 10 -1 4 2 0
+52 1073 411 4 -1 9 0
+44 1074 323 8 7 9 -2 6 5 -1
+54 1074 392 4 7 5 4
+32 1076 526 4 15 -9 0
+58 1077 432 6 3 -31 1 2 -3 2 8 -7 0 21 -11 1 25 -22 0 15 -9 0 13 -5 0 17 -12 -1 20 -1 -2 6 2 -1 9 9 0 14 25 -1 7 10 0 13 30 0 8 11 1 8 18 0 8 11 0 4 12 -1 3 6 0
+49 1079 283 4 1 6 9
+48 1082 591 5 -2 4 0 -1 3 0 9 28 0 0 7 0 3 6 -1
+42 1080 121 8 1 3 -1 11 8 -1 9 12 0 9 8 -1 19 20 1 12 15 0 18 19 -1
+53 1080 583 9 3 10 -2 11 24 -2 9 14 0 4 5 0
+38 1081 315 4 1 5 1 3 7 0
+46 1083 308 4 3 10 0
+53 1084 395 7 -1 -3 -2 2 -4 -1 3 -1 3 3 2 2
+45 1084 198 5 12 12 2 5 4 2 24 27 -1 12 9 -2
+38 1086 212 6 7 6 0 12 15 0 26 35 -1 8 10 0 7 11 0 6 6 1
+54 1086 578 4 2 2 1 10 21 2 6 9 1
+46 1088 299 7 8 10 0 8 5 -1 17 19 0
+38 1089 323 4 6 3 0 2 3 1 12 17 0 3 6 1
+40 1089 536 4 7 -4 0
+56 1089 565 10 7 9 -2 2 7 -3 8 15 0
+42 1089 630 5 11 26 0 6 9 0 3 2 0
+44 1090 305 4 1 4 1 4 6 0
+43 1091 326 6 1 6 0 4 11 0 14 22 0
+42 1091 484 8 5 -2 0 2 -4 0
+37 1093 290 4 5 10 0 4 2 0
+55 1094 535 4 8 8 4
+33 1095 490 4 25 -18 0
+40 1096 284 6 5 3 0 12 21 0 28 39 -1
+41 1099 186 5 3 6 0 18 27 0
+41 1109 396 5 -3 1 0 -3 3 -1 -3 20 0 -1 17 0
+42 1102 184 5 38 36 0 12 13 0
+41 1102 318 4 19 26 0
+46 1111 380 9 2 4 -3 -9 45 -2 0 7 0
+42 1106 550 5 6 14 2 7 12 0 7 6 -1 7 13 -2
+32 1107 139 6 3 4 -2
+37 1107 173 4 42 46 0 21 21 0
+34 1109 283 4 7 8 0
+45 1109 524 4 6 -4 1 4 -1 0
+46 1111 544 5 20 34 0 8 8 0 10 17 -1
+46 1113 389 5 4 -1 2 8 -5 2
+42 1114 466 12 22 -14 -2 19 -8 -2 3 1 -1
+44 1115 280 4 33 42 2
+40 1115 509 4 0 -1 0 5 1 0
+58 1123 489 5 0 1 0 3 4 2 1 9 1 -3 9 1 -8 19 -1 0 3 -1 19 38 -1 2 7 -1 1 8 0 1 1 0
+43 1131 368 5 -2 8 0 -3 8 0 -7 32 0 1 3 -1 1 1 0
+42 1121 580 7 4 11 -1 7 11 0
+34 1122 276 4 23 28 0
+43 1127 522 5 8 13 0 16 34 0
+33 1128 249 4 7 10 0
+40 1129 222 6 3 5 0 6 4 0 28 27 -1
+33 1129 465 4 7 -4 0
+66 1147 475 4 -1 2 1 -9 4 2 -1 2 1 -2 4 1 -3 10 1 -2 2 1
+38 1132 436 5 29 -26 0 7 -6 0 3 -1 0
+68 1134 490 13 4 -2 -4 5 -4 -3
+53 1143 350 5 2 5 0 0 5 1 -8 32 1 -1 14 1 0 8 -1 2 3 -2
+34 1140 446 4 -2 1 1 -1 3 0
+41 1138 400 9 6 -4 -2 7 -7 0 9 -7 -2 11 -10 0
+35 1140 387 9 5 -3 -5
+65 1178 335 15 3 4 -1 0 4 -2 -4 35 0 1 8 0 -2 9 -1 -1 9 0 -6 23 0 -6 12 2 -15 27 -1 -6 9 -1 2 7 -2 15 28 -2 12 27 -1
+39 1142 380 6 7 -4 -2
+38 1146 397 6 1 15 -2
+44 1147 469 10 4 4 -3 10 19 -2 15 36 0 7 12 0 5 7 0
+44 1158 348 7 -1 7 0 -8 28 -2 -1 3 2 1 3 0
+35 1148 539 4 2 6 2
+38 1152 571 4 9 19 0
+46 1156 467 5 4 3 2 10 19 0 1 6 0 8 16 -2 12 32 0 6 10 -1
+40 1157 452 6 8 7 0 2 6 -1 5 6 0
+37 1165 363 4 9 -5 2 4 -1 1
+48 1165 444 7 22 26 1 3 6 0 18 28 -2 28 41 -1 19 21 0 11 7 0
+40 1168 539 4 6 0 0
+59 1171 424 14 5 -4 -10
+47 1173 457 7 1 4 -2 7 12 -1
+48 1177 403 5 4 4 0 21 35 0 13 27 0 13 31 0 4 8 -1 6 7 0
+36 1180 424 4 5 9 0
+44 1182 346 9 3 1 -3 2 3 -2 28 50 0 10 14 0
+45 1182 476 5 9 19 2 9 25 1 11 22 -1 11 15 -2 27 42 -1
+43 1182 495 4 2 6 1 6 13 1 8 22 0 6 14 -1
+48 1185 392 4 2 9 2 20 39 0 4 12 0 29 55 0 15 33 0 8 13 0
+35 1186 435 4 13 22 0
+39 1200 410 4 12 23 1 9 12 0 4 3 0
+39 1201 459 5 2 6 0 11 19 0
+37 1203 399 4 17 23 2
+46 1210 445 5 4 3 0 18 31 1 32 63 0 4 6 -1 3 2 0
+41 1244 417 5 0 6 0 12 35 0 8 16 0
+42 1268 453 5 1 6 0 7 22 1 2 7 -1 3 4 0
+`;
+
+      const SMUDGE = [
+        `
+556 682 -11 0 -6 9 12 2
+638 675 -3 3 14 26 7 3 0 -9 -10 -20
+334 646 -11 5 -20 19
+670 644 4 19 24 16 -4 -28 -18 -9
+782 527 1 6 15 12 -3 -11
+165 525 2 7 14 -6 2 14 9 2 6 8 28 5 1 7 13 -1 12 6 17 -3 2 5 -6 21 17 -12 4 5 21 0 21 -6 9 -7 8 5 12 0 -9 11 -65 44 -21 33 -16 16 2 6 106 -73 5 3 -7 8 0 14 7 2 15 -15 24 6 24 -11 12 -20 17 8 -4 6 -13 1 -5 6 1 6 8 0 9 -8 15 -4 8 4 -4 -9 4 -3 30 9 -2 6 -13 6 2 7 6 -2 7 -11 36 2 6 4 3 10 20 9 -25 22 -18 3 -16 8 -5 7 3 9 -11 10 -2 9 8 0 19 -11 38 -44 11 0 22 9 -2 -7 5 -1 -6 -10 3 -8 -5 -5 6 -12 -25 -14 -12 -2 -31 -19 -5 -11 -18 -11 0 -9 10 -4 2 -5 -6 -5 3 -17 -15 -12 11 0 5 -7 -13 -1 -7 -10 -37 7 -17 10 -18 -7 -16 7 -12 -6 -22 11 -37 4 -4 -4 2 -9 -11 8 -12 2 -34 -19 -13 2 -9 -16 -19 -6 1 -9 -5 -4 -14 10 -8 -1 0 12 -19 13
+433 545 5 -3 16 6 -13 4
+294 539 1 5 -9 7 -1 -8
+432 530 -1 4 -19 -2 14 -7
+453 521 -1 12 -17 1 11 -12
+855 524 -21 -25 -47 -42 -17 -8 -2 6 14 10 -1 9 9 10 -30 23 -18 2 -5 7 -17 8 -10 16 0 9 -13 8 -1 7 3 3 13 -6 5 15 11 -17 11 -4 -5 -5 26 -17 27 -24 11 -4 7 -11 12 12 -7 4 -11 -2 -1 7 25 23 15 4 1 -17 14 4
+872 443 -16 11 -13 23 20 -15
+928 363 -15 16 -6 16 -13 9 4 11 10 2 2 14 5 -2 13 -22
+620 332 -17 10 -10 23 -53 53 0 19 7 6 0 17 -4 5 -10 1 -19 18 -4 14 33 -29 3 1 15 31 -11 31 6 1 22 -19 4 4 -16 28 12 0 2 5 -17 20 -2 15 5 1 21 -14 2 15 6 4 2 10 19 -1 10 7 27 5 2 13 10 4 14 -16 7 6 8 -1 4 -12 -2 -4 -8 -1 -10 9 -6 -13 4 -25 -26 -4 7 -27 -5 -3 -6 8 -12 3 -3 -12 9 -11 -7 -6 -13 1 -6 -12 8 -6 19 11 8 -3 17 6 5 -5 -3 -4 -10 0 -28 -20 -26 -6 2 -16 -7 -12 -9 -4 8 -12 15 -2 -10 -32 13 -30 46 1 30 20 16 5 5 -6 -2 -31 -10 -10 -10 0 1 7 -4 2 -23 -25 -13 -6 -9 3 -8 -4
+1045 280 -11 8 -18 1 -19 21 -8 -12 -4 3 2 18 -19 31 -2 19 -10 8 1 6 9 7 0 9 -20 28 8 17 23 -10 46 -33 9 -19 13 -9 -8 -7 -8 4 -9 -2 -5 -6 3 -13 -8 -3 2 -10 6 -6 18 -3 -5 -10 15 -18
+993 263 -12 10 -1 8 5 5 11 -12
+1110 155 2 12 28 19 -1 -6 -21 -22
+1062 128 -6 1 -7 12 5 24 -4 2 -2 -8 -16 1 4 11 -9 12 -2 11 -13 9 -3 14 6 5 -2 11 17 5 13 -15 1 7 -7 7 6 13 12 -16 12 -5 5 16 8 -9 -12 -7 18 -7 4 -7 -11 -18 0 -6 4 -2 11 20 26 28 4 12 20 25 -2 2 -26 -23 -9 -17 -10 -1 -8 20 10 -5 2 7 -8 14 -11 5 3 -11 -4 -2 -9 4 -10 14 0 11 14 -9 1 13 -8 12 2 11 -9 5 -6 13 -10 9 13 10 -1 27 10 14 -4 16 -16 8 -4 -14 8 -4 -4 -7 -7 0 -4 10 -33 36 -33 16 -27 1 -23 24 -41 20 6 8 -10 11 9 8 -13 10 -5 17 -14 -3 -26 19 -19 2 -11 9 -9 0 -19 24 1 22 6 1 30 -25 8 1 9 -10 17 -9 2 3 -6 13 8 1 20 -15 38 -41 28 -21 9 -16 19 -17 23 -4 4 6 -2 17 8 -12 7 10 -3 -31 12 -14 10 6 4 -11 12 -5 7 -9 16 0 12 -12 12 -3 34 -30 6 3 14 -22 11 3 12 -10 9 -2 -1 21 -35 31 11 7 -4 18 -15 7 -5 -9 -5 3 0 14 -25 23 -4 13 -22 25 -4 9 3 9 -15 12 -13 26 -10 8 -19 31 -27 23 11 2 -3 10 -46 47 2 5 5 0 11 -11 9 2 -2 -4 4 -4 3 10 -11 13 1 4 12 -11 7 0 7 6 0 -17 6 -6 7 3 11 21 0 -32 13 6 3 -6 -3 -11 5 -4 1 -10 11 -2 8 9 8 1 3 -16 3 -3 7 2 6 -15 14 7 12 24 -12 -43 11 -9 14 10 -1 -23 21 -2 -2 -34 13 -2 -3 -16 11 2 4 -9 10 5 6 -2 0 -8 -11 -15 4 -15 5 -1 -2 9 4 7 13 -3 11 7 5 -12 15 -5 0 -13 13 -11 -5 -23 -17 -23 -5 2 -4 -4 -6 -17 10 -5 -3 -12 6 -2 10 9 7 1 3 12 13 8 -5 -21 -28 -41 0 -27 -3 -4 -20 4 -8 12 -14 6 -4 -1 -2 -10 -13 1 -3 8 -27 23 -14 6 -7 -3 0 -6 9 -7 -5 -19 9 -2 10 4 -11 -23 6 -8 4 1 3 13 10 10 4 -10 -6 -17 17 8 8 -7 10 0 -2 -15 8 -2 2 -7 -19 -28 12 0 -3 -10 9 -3 -13 -26 -15 -14 -4 -10 -10 -6 -4 -14 -10 -8 -1 -7 -34 -19 -7 -17
+1042 642 8 6 1 10 -10 -2 -2 -10
+1109 572 6 3 5 15 -12 -9
+1155 443 16 -4 6 18 -4 2 -10 -12 -8 0
+1169 420 -5 13 -18 0 16 -15
+1087 124 2 8 8 5 2 -7
+  `,
+        `
+519 678 -9 1 -5 10 6 -1
+673 646 3 12 9 4 5 -10
+582 628 -27 6 17 6
+691 604 -7 7 3 7 9 -6
+852 563 -26 15 -12 0 -11 9 -18 3 -13 16 2 19 24 -14 11 -17 4 8 8 -10 12 -3 17 -16
+436 571 -13 -3 -21 13 8 -18 -5 -6 -8 2 -7 9 -20 7 -81 52 -6 14 -14 12 -3 12 9 -1 67 -49 20 -7 3 9 6 4 32 4 23 -24 -5 -4 -12 5 -4 -5
+372 599 3 -17 4 3 11 -2 5 5 -14 15
+322 552 -10 3 -10 12 -1 10 15 -5 8 -12
+423 537 -7 0 -9 7 3 12 15 -9 2 -6
+318 526 -5 1 -2 8 -11 2 0 13 10 2 6 -7 -2 -9
+280 527 0 9 15 -3 -2 -6
+818 522 4 8 11 4 -10 -12
+411 523 5 3 10 -4 11 3 12 -13 -13 6 -22 -6
+393 514 -7 -1 -35 17 -16 -1 -2 13 7 11 -8 4 -9 15 12 -7 6 -11 18 -3 8 -7 8 3 7 -19 11 7 3 -4
+461 516 -5 23 11 9 -4 5 -11 1 3 13 -15 7 3 12 -4 6 5 5 56 13 6 4 1 6 9 -6 14 5 40 2 -3 -6 -14 -2 -18 -15 -20 -7 -2 -9 -18 -13 -2 -12 7 -8 3 -14 -3 -8 -11 -5 -13 2 -5 -6 3 -9
+477 565 10 -6 4 7 -11 3
+461 554 9 6 -5 10 -7 -3 -1 -9
+798 491 -12 1 -20 14 -47 21 -6 12 0 15 10 3 7 -11 28 -15 39 -31
+796 478 2 8 14 4 21 18 -2 -7 -26 -22
+177 516 1 4 11 -1 14 -12 5 1 0 5 -14 8 -8 13 3 4 11 1 5 9 18 1 6 -4 2 -19 -3 -6 6 -8 4 9 10 8 -7 10 -3 14 6 0 1 -9 7 -8 5 2 3 8 9 -2 3 -6 -3 -22 -15 -12 -7 -15 -13 -2 -9 9 -6 -1 7 -20 -15 9 -11 14 -12 6
+1132 463 -21 9 -4 8 -17 14 0 6 5 0 11 -15
+1040 419 -4 -3 -10 2 -18 25 -29 15 -34 3 -28 28 -24 10 -1 6 12 1 0 10 -4 4 -7 -6 -10 4 -1 4 7 8 -4 11 -10 8 6 12 -4 4 -16 0 -12 20 -1 10 5 -1 13 -16 7 -1 44 -46 14 -8 10 -22 6 0 23 -15 21 2 3 -13 17 -16 5 4 16 -10 4 -7 12 -5 2 -10 -11 2 -2 -3
+916 389 -4 15 2 18 7 -21
+994 384 -5 5 1 10 -4 2 -7 -4 -5 13 9 0 18 -14
+1057 429 22 1 37 -35 5 1 21 -33 -9 1 -14 16 -32 9 -8 -14 -1 -13 -14 -5 -4 8 0 17 13 19 -7 15 -9 7
+1200 343 -5 1 4 9 -4 9 -12 -12 -7 9 -19 5 -14 12 2 6 19 -13 10 7 -4 8 1 11 -8 8 0 8 9 7 -3 15 8 6 8 24 -8 4 -16 -15 -5 0 -9 15 4 9 8 5 0 7 -8 -3 -2 -8 -7 -1 -9 6 -1 11 -7 -7 -8 3 2 11 -19 15 -1 11 -15 12 9 15 -12 16 -13 7 -8 -8 10 -14 -2 -5 -19 9 -9 15 2 20 -11 6 1 7 -7 8 -33 22 1 3 12 -3 3 6 -41 42 20 -4 16 9 6 -13 10 5 -4 -16 20 -16 4 -10 20 -2 11 -28 5 -1 11 11 -2 -18 6 -11 11 -9 6 -14 16 3 -6 -14 3 -7 13 3 -8 -8 0 -6 9 -4 17 9 -8 -40 18 -2 8 -6 12 12 7 -1 7 15 4 -13 14 -4 -2 -14 7 -8 -10 -2 -8 6 -14 -19 5 -2 15 12 0 -15 -12 -15 -2 -21 -9 -16 2 -14 -3 -4 4 -12 21 -1 -9 -11
+620 334 -16 10 -17 39 -11 3 -7 11 -26 23 1 16 5 5 -1 11 4 5 -2 8 9 28 6 7 -8 23 11 -4 19 -21 7 -1 -7 15 -2 42 -8 13 7 -5 6 1 3 18 11 16 13 1 9 8 12 -1 17 6 2 14 8 3 10 -13 -7 -16 3 -13 -3 -5 -5 0 -10 10 -5 -2 4 -12 -7 -6 6 -16 -3 -4 -16 3 -5 -7 2 -19 -10 -3 -8 -10 1 -7 11 -11 -1 -6 -12 -2 -10 6 2 -31 -5 -6 -20 5 -7 -12 17 -11 3 -26 -3 -10 19 -9 5 -20 16 -25 5 5 0 11 32 6 32 22 6 -1 0 -8 6 -8 0 -15 -6 -5 -6 2 2 20 -38 -40 -27 1
+999 329 -7 1 -1 11 7 -2
+1064 326 -7 23 14 -5 9 17 15 6 -12 -15 -2 -9 -9 -8 0 -9
+1030 300 -13 2 -2 12 10 -1
+1085 282 -4 8 1 10 -10 7 0 5 10 5 10 -4 11 6 3 -5 -4 -12
+1098 267 -4 13 9 9 5 1 2 -8 16 -5 11 14 -13 9 10 16 6 2 4 -8 10 3 -11 -17 -2 -12 -13 -15 -20 -6
+1108 207 8 10 10 4 -6 -13
+1062 130 -6 1 -5 9 1 9 7 9 0 12 -26 10 -4 15 -15 14 0 5 8 6 18 -9 11 10 14 -13 4 11 12 2 5 -9 -11 -11 2 -13 12 -1 10 10 6 -4 -8 -24 -11 -3 -6 7 -7 -4 3 -14
+  `,
+        `
+329 617 -9 -4 -20 8 -12 10 -2 17 29 -14
+415 608 -14 0 -1 13
+392 603 -17 5 -1 7 5 1
+782 601 -7 5 4 11
+365 594 -8 0 -8 12 17 -3
+790 590 -5 8 5 3 -1 8 5 1 8 -14
+447 576 7 9 -5 6 3 4 36 11 32 5 19 -2 -10 -11 -23 -5 1 -12 -9 -7
+458 585 15 -6 10 12 -15 2
+1044 571 -2 9 3 4 13 -2 1 -5 -9 -8
+373 526 -26 13 -7 -1 0 7 6 5 6 -1 17 -12
+463 524 0 12 6 5 20 -1 9 -6 -2 -4 -21 -1
+210 520 -14 6 -2 6 9 -1
+793 496 -7 0 -64 31 -6 12 1 9 33 -15 25 -18
+1134 499 -10 -5 0 8 -8 6 4 13 -3 4 -12 -1 1 14 -9 8 0 13 -42 34 5 4 -1 4 -7 1 -3 -4 -1 11 -14 6 -9 18 -13 3 -2 8 -22 25 0 5 13 5 38 -44 16 -7 8 -15 7 -7 9 -2 9 -18 12 -10 0 -15 13 1 -1 -12 11 -17 17 -15 0 -10
+610 493 -14 11 -8 20 3 9 10 3 -8 7 5 4 0 7 17 -5 -6 9 -12 7 -2 14 12 17 11 -1 9 9 15 -1 17 7 -1 14 8 2 7 -12 -8 -12 3 -16 -4 -2 -16 11 -4 -14 -5 -4 10 -17 -2 -5 -9 2 -11 17 -11 4 10 -19 -7 -13 6 -15 -18 -14 10 -18 -2 -6
+212 510 1 6 20 -9 7 4 9 15 11 2 5 -4 -13 -19 -2 -11 -6 -4 -9 0
+1141 479 -5 8 13 11 3 -4
+601 466 -7 -3 -13 4 -17 15 -1 12 6 3 11 -10 14 5 8 -19
+1157 457 -5 11 6 3 8 -5 11 28 16 5 -6 -22
+1035 421 -6 -1 -3 10 -7 3 -9 13 -13 2 -18 14 -32 0 -7 11 -32 26 -1 18 -13 11 -4 9 10 5 12 -13 16 -6 0 -9 8 -14 26 -15 -2 -13 3 -1 3 7 16 4 27 -27 9 1 7 -4 -4 -14 13 -11
+1169 402 -1 6 7 4 1 9 9 7 -9 -18 2 -10
+1111 390 -7 -2 -17 5 -16 17 -2 12 10 3 8 -13 10 -1 12 -11
+675 373 19 14 -11 -13
+1066 361 -4 5 0 15 12 10 2 -23
+637 348 3 5 15 1 -9 -10
+625 337 -19 7 -6 23 -7 7 -4 13 -12 3 -29 31 -1 13 5 5 0 14 7 2 9 -10 15 -5 1 -28 -5 -8 13 -12 12 0 3 -27 20 -20
+1030 202 -11 6 3 8 10 -9
+1061 132 -7 4 -1 9 13 26 1 14 -8 7 -5 15 24 -24 12 -3 7 4 -3 -6 -16 0 -7 -5 -2 -6 4 -12
+  `,
+        `
+318 622 -6 -4 -7 2 -13 11 0 8 17 -5
+667 609 -6 15 9 -7
+518 601 -19 -6 -23 2 10 5 28 2
+664 589 -16 14 10 3
+1095 566 -18 13 -18 26 -22 13 -1 10 -8 8 -14 3 -12 17 0 7 16 -8 19 -24 10 -3 22 -25 12 -7 3 -10 14 -13
+646 559 -4 -1 -13 18 -21 11 0 6 12 -2 8 11 14 -4 -7 -23
+620 555 -21 15 -2 7 9 7 16 -24
+1118 531 -9 -3 0 10 -8 10 1 4 15 -12
+609 525 -3 14 5 4 7 -9
+778 505 -54 23 -4 14 4 1 11 -10 31 -14
+1133 503 -10 6 1 15 13 -10
+612 496 -13 9 -8 24 7 -2 6 -16 9 -10
+238 494 -2 7 9 19 12 4 2 -6 -9 -13 -1 -9 -6 -4
+599 468 -21 8 -13 15 5 1 11 -10 11 5
+962 465 -12 -2 -8 12 -10 4 -20 24 -1 12 16 -7 12 -20 13 -7
+580 435 -16 -2 -9 9 -1 7 4 1 8 -10 12 1
+572 410 -14 4 -3 10 12 -4 6 2
+603 374 -6 2 -3 11 7 0
+1067 366 -3 14 6 5 2 -16
+621 341 -10 2 -4 11 8 0
+1058 134 -3 11 13 18 2 -9 -7 -18
+  `,
+        `
+1020 640 -4 1 -9 17 13 -10
+617 560 -16 12 2 7 11 -8
+243 496 3 21 7 5 2 -6
+  `,
+      ];
+
+      const VIEWS = {
+        wide: [0, 0, 1458, 830],
+        tall: [140, 70, 1170, 730],
+      };
+
+      const INK = '#eceef6';
+      const COLORS = {
+        yellow: '#f6b109',
+        green: '#88ca70',
+        blue: '#3abfdf',
+        pink: '#e92e6f',
+      };
+      const DASHES = {
+        yellow: [10, 8, 2.2],
+        green: [12, 9.5, 2.4],
+        blue: [13, 10, 2.6],
+        pink: [12, 10, 2.4],
+      };
+      const ROUTES = [
+        {
+          color: 'pink',
+          label: 'Ruta rosa: cinc trams curts per la carena fins al cim mitjà',
+          d: [
+            'M222 471C273.4 449.3 289.7 475.5 301 513',
+            'M301 513C352.3 474.7 356.7 483 413 503',
+            'M413 503C418 460 497 456 500 487',
+            'M500 487C493 440 512 418 555 420',
+            'M555 420C551 383 561 352 593 355',
+          ],
+          tip: [625, 358],
+          half: 10,
+        },
+        {
+          color: 'green',
+          label: 'Ruta verda: arc directe fins al cim mitjà',
+          d: ['M222 471C290.3 309.9 449.9 267.6 601 336'],
+          tip: [628, 348],
+          half: 9,
+        },
+        {
+          color: 'yellow',
+          label: 'Ruta groga: ascensió alta fins al cim principal',
+          d: ['M630 352C679.5 154.6 818.4 65.1 1013 151'],
+          tip: [1044, 166],
+          half: 11,
+        },
+        {
+          color: 'blue',
+          label: 'Ruta blava: travessa llarga cap a la cara del cim',
+          d: ['M222 471C383.6 177.5 701.6 163.4 985 268'],
+          tip: [1019, 282],
+          half: 11,
+        },
+        {
+          color: 'green',
+          label: 'Ruta verda directa cap al cim',
+          d: ['M222 471L1083 177'],
+          tip: [1110, 168],
+          half: 8.5,
+        },
+        {
+          color: 'pink',
+          label: 'Ruta rosa directa per la cresta',
+          d: ['M222 471L1100 275.5'],
+          tip: [1131, 268],
+          half: 9.5,
+        },
+        {
+          color: 'yellow',
+          label: 'Ruta groga per la base del massís',
+          d: ['M222 471L1010.5 391'],
+          tip: [1035, 388],
+          half: 8,
+        },
+      ];
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const board = document.querySelector('.board');
+      const canvas = document.querySelector('.chalk');
+      const ctx = canvas.getContext('2d');
+      const svg = document.querySelector('.routes');
+      const defs = svg.querySelector('defs');
+      const group = svg.querySelector('.routes__all');
+      const chalkHero = document.getElementById('chalk-hero');
+      const chalkBottom = document.getElementById('chalk-bottom');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+      const CHALK_END = 2.7;
+      const ROUTES_START = 2.0;
+
+      let view = VIEWS.wide;
+      let map = { k: 1, ox: 0, oy: 0, dpr: 1 };
+      let smudgeLayer = null;
+      let lineLayer = null;
+      let maskLayer = null;
+      let fineGrain = null;
+      let heavyGrain = null;
+      let start = 0;
+      let raf = 0;
+      let finished = false;
+      let pinned = null;
+      let pointerKind = 'mouse';
+
+      function rng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s + 0x6d2b79f5) >>> 0;
+          let t = s;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function rows(text) {
+        return text
+          .trim()
+          .split('\n')
+          .map((line) => line.trim().split(' ').map(Number));
+      }
+
+      const smudge = SMUDGE.map((level) =>
+        rows(level).map((d) => {
+          const poly = [];
+          let x = 0;
+          let y = 0;
+          for (let j = 0; j < d.length; j += 2) {
+            x += d[j];
+            y += d[j + 1];
+            poly.push(x, y);
+          }
+          return poly;
+        })
+      );
+
+      const strokes = rows(STROKES).map((raw, i) => {
+        const pts = [];
+        let x = 0;
+        let y = 0;
+        let w = 0;
+        for (let j = 1; j < raw.length; j += 3) {
+          x += raw[j];
+          y += raw[j + 1];
+          w += raw[j + 2];
+          pts.push({ x, y, w: w / 2 });
+        }
+        const acc = [0];
+        for (let j = 1; j < pts.length; j++) {
+          acc.push(acc[j - 1] + Math.hypot(pts[j].x - pts[j - 1].x, pts[j].y - pts[j - 1].y));
+        }
+        const len = acc[acc.length - 1];
+        pts.forEach((p, j) => {
+          const edge = Math.min(acc[j], len - acc[j]);
+          p.w = Math.min(4.2, p.w * 1.1 + 0.45) * Math.min(1, 0.38 + edge / 18);
+        });
+        const minX = Math.min(...pts.map((p) => p.x));
+        const r = rng(i * 977 + 13);
+        return {
+          pts,
+          acc,
+          len,
+          alpha: Math.min(1, 0.25 + (raw[0] / 100) * 1.1),
+          t0: 0.1 + ((minX - 150) / 1150) * 1.75 + r() * 0.3,
+          dur: Math.min(0.7, Math.max(0.12, len / 650)),
+        };
+      });
+
+      function makeLayer() {
+        const c = document.createElement('canvas');
+        c.width = canvas.width;
+        c.height = canvas.height;
+        return c;
+      }
+
+      function makeGrain(seed, size, pick) {
+        const c = document.createElement('canvas');
+        c.width = c.height = size;
+        const g = c.getContext('2d');
+        const img = g.createImageData(size, size);
+        const r = rng(seed);
+        for (let i = 0; i < size * size; i++) {
+          img.data[i * 4 + 3] = Math.round(pick(r) * 255);
+        }
+        g.putImageData(img, 0, 0);
+        return c;
+      }
+
+      function setTransform(c) {
+        c.setTransform(map.k * map.dpr, 0, 0, map.k * map.dpr, map.ox * map.dpr, map.oy * map.dpr);
+      }
+
+      function buildSmudge() {
+        smudgeLayer = makeLayer();
+        const g = smudgeLayer.getContext('2d');
+        setTransform(g);
+        g.filter = `blur(${(1.8 * map.k * map.dpr).toFixed(2)}px)`;
+        g.fillStyle = INK;
+        smudge.forEach((level) => {
+          g.globalAlpha = 0.2;
+          g.beginPath();
+          level.forEach((poly) => {
+            g.moveTo(poly[0], poly[1]);
+            for (let i = 2; i < poly.length; i += 2) g.lineTo(poly[i], poly[i + 1]);
+            g.closePath();
+          });
+          g.fill('evenodd');
+        });
+        g.filter = 'none';
+        g.globalAlpha = 1;
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalCompositeOperation = 'destination-out';
+        g.fillStyle = g.createPattern(heavyGrain, 'repeat');
+        g.fillRect(0, 0, smudgeLayer.width, smudgeLayer.height);
+      }
+
+      function drawStroke(g, s, upto) {
+        const { pts, acc } = s;
+        g.globalAlpha = s.alpha;
+        for (let i = 1; i < pts.length; i++) {
+          if (acc[i - 1] >= upto) break;
+          const a = pts[i - 1];
+          const b = pts[i];
+          let bx = b.x;
+          let by = b.y;
+          if (acc[i] > upto) {
+            const f = (upto - acc[i - 1]) / (acc[i] - acc[i - 1]);
+            bx = a.x + (b.x - a.x) * f;
+            by = a.y + (b.y - a.y) * f;
+          }
+          g.lineWidth = (a.w + b.w) / 2;
+          g.beginPath();
+          g.moveTo(a.x, a.y);
+          g.lineTo(bx, by);
+          g.stroke();
+        }
+      }
+
+      function drawLines(t) {
+        const g = lineLayer.getContext('2d');
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = 1;
+        g.clearRect(0, 0, lineLayer.width, lineLayer.height);
+        setTransform(g);
+        g.strokeStyle = INK;
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        for (const s of strokes) {
+          const p = (t - s.t0) / s.dur;
+          if (p <= 0) continue;
+          const e = p >= 1 ? 1 : 1 - Math.pow(1 - p, 2);
+          drawStroke(g, s, s.len * e);
+        }
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalAlpha = 1;
+        g.globalCompositeOperation = 'destination-out';
+        g.fillStyle = g.createPattern(fineGrain, 'repeat');
+        g.fillRect(0, 0, lineLayer.width, lineLayer.height);
+      }
+
+      function compose(t) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const sweep = 60 + (t / 2.2) * 1400;
+        if (t >= CHALK_END) {
+          ctx.drawImage(smudgeLayer, 0, 0);
+        } else if (sweep > 0) {
+          const m = maskLayer.getContext('2d');
+          m.setTransform(1, 0, 0, 1, 0, 0);
+          m.globalCompositeOperation = 'source-over';
+          m.clearRect(0, 0, maskLayer.width, maskLayer.height);
+          m.drawImage(smudgeLayer, 0, 0);
+          m.globalCompositeOperation = 'destination-in';
+          setTransform(m);
+          const grad = m.createLinearGradient(sweep - 220, 0, sweep, 0);
+          grad.addColorStop(0, 'rgba(0,0,0,1)');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          m.fillStyle = grad;
+          m.fillRect(view[0] - 50, view[1] - 50, view[2] + 100, view[3] + 100);
+          ctx.drawImage(maskLayer, 0, 0);
+        }
+        ctx.drawImage(lineLayer, 0, 0);
+      }
+
+      function showChalkTitle() {
+        if (chalkHero) {
+          chalkHero.classList.add('is-visible');
+          chalkHero.setAttribute('aria-hidden', 'false');
+        }
+        if (chalkBottom) {
+          chalkBottom.classList.add('is-visible');
+          chalkBottom.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      function frame(now) {
+        const t = (now - start) / 1000;
+        drawLines(t);
+        compose(t);
+        updateRoutes(t);
+        if (t < CHALK_END + 0.1 || !routesDone()) {
+          raf = requestAnimationFrame(frame);
+        } else {
+          finished = true;
+          showChalkTitle();
+        }
+      }
+
+      function resize() {
+        const w = innerWidth;
+        const h = innerHeight;
+        view = w / h < 0.9 ? VIEWS.tall : VIEWS.wide;
+        const k = Math.min(w / view[2], h / view[3]);
+        map = {
+          k,
+          dpr: Math.min(devicePixelRatio || 1, 2),
+          ox: (w - view[2] * k) / 2 - view[0] * k,
+          oy: (h - view[3] * k) / 2 - view[1] * k,
+        };
+        canvas.width = Math.round(w * map.dpr);
+        canvas.height = Math.round(h * map.dpr);
+        svg.setAttribute('viewBox', view.join(' '));
+        fineGrain = makeGrain(7, 256, (r) => (r() < 0.3 ? 0.3 + r() * 0.55 : r() * 0.12));
+        heavyGrain = makeGrain(19, 256, (r) => (r() < 0.5 ? 0.5 + r() * 0.5 : r() * 0.2));
+        lineLayer = makeLayer();
+        maskLayer = makeLayer();
+        buildSmudge();
+        if (finished) {
+          drawLines(1e9);
+          compose(1e9);
+        }
+      }
+
+      function el(name, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, name);
+        for (const key in attrs) node.setAttribute(key, attrs[key]);
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function endOf(d) {
+        const nums = d.match(/-?\d+(\.\d+)?/g).map(Number);
+        return [nums[nums.length - 2], nums[nums.length - 1]];
+      }
+
+      const routes = ROUTES.map((r, i) => {
+        const d = r.d.join(' ');
+        const [dash, gap, width] = DASHES[r.color];
+        const color = COLORS[r.color];
+        const [bx, by] = endOf(r.d[r.d.length - 1]);
+        const [tx, ty] = r.tip;
+        const len = Math.hypot(tx - bx, ty - by);
+        const nx = -(ty - by) / len;
+        const ny = (tx - bx) / len;
+
+        const mask = el('mask', { id: `reveal-${i}`, maskUnits: 'userSpaceOnUse', x: -200, y: -200, width: 1900, height: 1300 }, defs);
+        const wipe = el(
+          'path',
+          { d, fill: 'none', stroke: '#fff', 'stroke-width': 16, 'stroke-linecap': 'butt', pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 },
+          mask
+        );
+
+        const node = el('g', { class: 'route', tabindex: 0, role: 'img', 'aria-label': r.label, mask: `url(#reveal-${i})` }, group);
+        node.style.setProperty('--period', `${dash + gap}px`);
+        el('path', { class: 'route__glow', d, fill: 'none' }, node);
+        const line = el(
+          'path',
+          { class: 'route__dash', d, fill: 'none', stroke: color, 'stroke-width': width, 'stroke-dasharray': `${dash} ${gap}` },
+          node
+        );
+        const head = el(
+          'polygon',
+          {
+            class: 'route__head',
+            fill: color,
+            points: [
+              [tx, ty],
+              [bx + nx * r.half, by + ny * r.half],
+              [bx - nx * r.half, by - ny * r.half],
+            ]
+              .map((p) => p.map((v) => v.toFixed(1)).join(','))
+              .join(' '),
+          },
+          node
+        );
+        head.style.transformOrigin = `${bx}px ${by}px`;
+        el('path', { class: 'route__hit', d, fill: 'none' }, node);
+
+        const pathLen = line.getTotalLength();
+        const dur = Math.min(1.25, Math.max(0.6, pathLen / 900)) * (r.d.length > 1 ? 1.6 : 1);
+        return { node, wipe, head, line, t0: ROUTES_START + i * 0.38, dur, drawn: false };
+      });
+
+      function ease(p) {
+        return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      }
+
+      function updateRoutes(t) {
+        for (const r of routes) {
+          const p = Math.min(1, Math.max(0, (t - r.t0) / r.dur));
+          r.wipe.setAttribute('stroke-dashoffset', (1 - ease(p)).toFixed(4));
+          if (p >= 1 && !r.drawn) {
+            r.drawn = true;
+            r.node.classList.add('is-drawn');
+            r.node.removeAttribute('mask');
+          }
+        }
+      }
+
+      function routesDone() {
+        return routes.every((r) => r.drawn);
+      }
+
+      function playChalk() {
+        cancelAnimationFrame(raf);
+        finished = false;
+        pinned = null;
+        clearFocus();
+        if (chalkHero) {
+          chalkHero.classList.remove('is-visible');
+          chalkHero.setAttribute('aria-hidden', 'true');
+        }
+        if (chalkBottom) {
+          chalkBottom.classList.remove('is-visible');
+          chalkBottom.setAttribute('aria-hidden', 'true');
+        }
+        routes.forEach((r) => {
+          r.drawn = false;
+          r.node.classList.remove('is-drawn');
+          r.node.setAttribute('mask', `url(#reveal-${routes.indexOf(r)})`);
+          r.wipe.setAttribute('stroke-dashoffset', 1);
+        });
+        if (reduced.matches) {
+          drawLines(1e9);
+          compose(1e9);
+          updateRoutes(1e9);
+          finished = true;
+          showChalkTitle();
+          return;
+        }
+        start = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+
+      function setFocus(r) {
+        routes.forEach((x) => x.node.classList.toggle('is-focus', x === r));
+        svg.classList.toggle('has-focus', Boolean(r));
+      }
+
+      function clearFocus() {
+        setFocus(pinned);
+      }
+
+      routes.forEach((r) => {
+        r.node.addEventListener('pointerover', (e) => {
+          if (e.pointerType === 'mouse' && r.drawn) setFocus(r);
+        });
+        r.node.addEventListener('pointerout', (e) => {
+          if (e.pointerType === 'mouse' && !r.node.contains(e.relatedTarget)) clearFocus();
+        });
+        r.node.addEventListener('focus', () => setFocus(r));
+        r.node.addEventListener('blur', () => clearFocus());
+        r.node.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!r.drawn) return;
+          pinned = pinned === r ? null : r;
+          setFocus(pinned || (pointerKind === 'mouse' ? r : null));
+        });
+      });
+
+      board.addEventListener('pointerdown', (e) => {
+        pointerKind = e.pointerType;
+      });
+
+      board.addEventListener('click', (e) => {
+        if (e.target.closest('#open-guide-btn')) return;
+        if (pinned) {
+          pinned = null;
+          clearFocus();
+          return;
+        }
+        playChalk();
+      });
+
+      let resizeTimer = 0;
+      addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 120);
+      });
+
+      resize();
+
+      // ========== PAPER NADALENC PER ESTRIPAR ==========
+      (function initChristmasRip() {
+        const wrapScreen = document.getElementById('wrap-screen');
+        const wrapOverlay = document.getElementById('wrap-overlay');
+        const ripCanvas = document.getElementById('rip-canvas');
+        const guideModal = document.getElementById('guide-modal');
+        const openGuideBtn = document.getElementById('open-guide-btn');
+        const closeGuideBtn = document.getElementById('close-guide-btn');
+
+        if (!wrapScreen || !ripCanvas) {
+          playChalk();
+          return;
+        }
+        const rctx = ripCanvas.getContext('2d');
+        if (!rctx) {
+          playChalk();
+          return;
+        }
+
+        let W = 0;
+        let H = 0;
+        let dpr = 1;
+        let dragging = false;
+        let startX = 0;
+        let ripProgress = 0;
+        let targetProgress = 0;
+        let peelOffset = 0;
+        let unwrapped = false;
+        let ripDirection = 1;
+
+        const SEGMENTS = 48;
+        const teeth = [];
+        for (let i = 0; i <= SEGMENTS; i++) {
+          teeth.push((Math.random() - 0.5) * 26);
+        }
+        const scraps = [];
+
+        function resizeRip() {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          ripCanvas.width = W * dpr;
+          ripCanvas.height = H * dpr;
+          rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawSnowflake(cx, cy, r) {
+          rctx.beginPath();
+          for (let a = 0; a < 6; a++) {
+            const ang = (a * Math.PI) / 3;
+            const x2 = cx + Math.cos(ang) * r;
+            const y2 = cy + Math.sin(ang) * r;
+            rctx.moveTo(cx, cy);
+            rctx.lineTo(x2, y2);
+            const mx = cx + Math.cos(ang) * (r * 0.58);
+            const my = cy + Math.sin(ang) * (r * 0.58);
+            rctx.moveTo(mx, my);
+            rctx.lineTo(mx + Math.cos(ang + 0.6) * (r * 0.28), my + Math.sin(ang + 0.6) * (r * 0.28));
+            rctx.moveTo(mx, my);
+            rctx.lineTo(mx + Math.cos(ang - 0.6) * (r * 0.28), my + Math.sin(ang - 0.6) * (r * 0.28));
+          }
+          rctx.stroke();
+        }
+
+        function drawStar(cx, cy, r) {
+          rctx.beginPath();
+          rctx.moveTo(cx, cy - r);
+          rctx.lineTo(cx + r * 0.25, cy - r * 0.25);
+          rctx.lineTo(cx + r, cy);
+          rctx.lineTo(cx + r * 0.25, cy + r * 0.25);
+          rctx.lineTo(cx, cy + r);
+          rctx.lineTo(cx - r * 0.25, cy + r * 0.25);
+          rctx.lineTo(cx - r, cy);
+          rctx.lineTo(cx - r * 0.25, cy - r * 0.25);
+          rctx.closePath();
+          rctx.fill();
+        }
+
+        function spawnScraps(x, y, n) {
+          for (let i = 0; i < n; i++) {
+            scraps.push({
+              x,
+              y,
+              vx: (Math.random() - 0.5) * 5,
+              vy: -1.5 - Math.random() * 4.5,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.25,
+              w: 5 + Math.random() * 9,
+              h: 3 + Math.random() * 7,
+              color: Math.random() > 0.4 ? '#721d23' : '#f2eadb',
+              life: 1,
+            });
+          }
+        }
+
+        function drawPaperHalf(isTop, shiftY) {
+          rctx.save();
+          rctx.translate(0, shiftY);
+
+          const midY = H * 0.5;
+          const ripX = ripDirection === 1 ? ripProgress * W : (1 - ripProgress) * W;
+
+          rctx.beginPath();
+          if (isTop) {
+            rctx.moveTo(0, -40);
+            rctx.lineTo(W, -40);
+            rctx.lineTo(W, midY);
+          } else {
+            rctx.moveTo(0, H + 40);
+            rctx.lineTo(W, H + 40);
+            rctx.lineTo(W, midY);
+          }
+
+          if (ripDirection === 1) {
+            for (let i = SEGMENTS; i >= 0; i--) {
+              const x = (i / SEGMENTS) * W;
+              let y = midY;
+              if (x <= ripX) {
+                const openAmount = Math.min(1, (ripX - x) / (W * 0.35));
+                const gap = (isTop ? -1 : 1) * (12 + openAmount * 75);
+                y = midY + teeth[i] + gap;
+              }
+              rctx.lineTo(x, y);
+            }
+          } else {
+            for (let i = SEGMENTS; i >= 0; i--) {
+              const x = (i / SEGMENTS) * W;
+              let y = midY;
+              if (x >= ripX) {
+                const openAmount = Math.min(1, (x - ripX) / (W * 0.35));
+                const gap = (isTop ? -1 : 1) * (12 + openAmount * 75);
+                y = midY + teeth[i] + gap;
+              }
+              rctx.lineTo(x, y);
+            }
+          }
+          rctx.closePath();
+
+          rctx.shadowColor = 'rgba(0,0,0,0.45)';
+          rctx.shadowBlur = 18;
+          rctx.shadowOffsetY = isTop ? 4 : -4;
+
+          const grad = rctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, '#7c2026');
+          grad.addColorStop(0.5, '#64171d');
+          grad.addColorStop(1, '#4b1014');
+          rctx.fillStyle = grad;
+          rctx.fill();
+
+          rctx.shadowColor = 'transparent';
+          rctx.clip();
+
+          rctx.strokeStyle = 'rgba(255, 244, 224, 0.045)';
+          rctx.lineWidth = 1;
+          for (let d = -H; d < W + H; d += 26) {
+            rctx.beginPath();
+            rctx.moveTo(d, -40);
+            rctx.lineTo(d + H, H + 40);
+            rctx.stroke();
+          }
+
+          rctx.strokeStyle = 'rgba(232, 200, 128, 0.28)';
+          rctx.fillStyle = 'rgba(232, 200, 128, 0.26)';
+          rctx.lineWidth = 1.25;
+          const step = 76;
+          for (let x = 28; x < W + step; x += step) {
+            for (let y = 24; y < H + step; y += step) {
+              const offsetX = ((Math.round(y / step) % 2) * step) / 2;
+              const px = x + offsetX;
+              if ((Math.round(x / step) + Math.round(y / step)) % 2 === 0) {
+                drawSnowflake(px, y, 11);
+              } else {
+                drawStar(px, y, 6);
+              }
+            }
+          }
+
+          const ribW = Math.max(38, Math.min(54, W * 0.085));
+          const vGrad = rctx.createLinearGradient(W / 2 - ribW / 2, 0, W / 2 + ribW / 2, 0);
+          vGrad.addColorStop(0, '#8f6c2e');
+          vGrad.addColorStop(0.5, '#dfc07c');
+          vGrad.addColorStop(1, '#8f6c2e');
+          rctx.fillStyle = vGrad;
+          rctx.fillRect(W / 2 - ribW / 2, -40, ribW, H + 80);
+
+          const hGrad = rctx.createLinearGradient(0, midY - ribW / 2, 0, midY + ribW / 2);
+          hGrad.addColorStop(0, '#8f6c2e');
+          hGrad.addColorStop(0.5, '#dfc07c');
+          hGrad.addColorStop(1, '#8f6c2e');
+          rctx.fillStyle = hGrad;
+          rctx.fillRect(0, midY - ribW / 2, W, ribW);
+
+          if (ripProgress > 0.01) {
+            rctx.strokeStyle = '#f4ecde';
+            rctx.lineWidth = 6.5;
+            rctx.lineJoin = 'round';
+            rctx.stroke();
+          }
+
+          rctx.restore();
+        }
+
+        function renderRip() {
+          rctx.clearRect(0, 0, W, H);
+          ripProgress += (targetProgress - ripProgress) * 0.25;
+
+          if (unwrapped) {
+            peelOffset += (H * 0.65 - peelOffset) * 0.14;
+          }
+
+          const baseShift = unwrapped ? peelOffset : 0;
+          drawPaperHalf(true, -baseShift);
+          drawPaperHalf(false, baseShift);
+
+          for (let i = scraps.length - 1; i >= 0; i--) {
+            const s = scraps[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.22;
+            s.rot += s.vrot;
+            s.life -= 0.025;
+            if (s.life <= 0 || s.y > H + 30) {
+              scraps.splice(i, 1);
+              continue;
+            }
+            rctx.save();
+            rctx.globalAlpha = Math.max(0, s.life);
+            rctx.translate(s.x, s.y);
+            rctx.rotate(s.rot);
+            rctx.fillStyle = s.color;
+            rctx.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+            rctx.restore();
+          }
+
+          if (!unwrapped || peelOffset < H * 0.6 || scraps.length > 0) {
+            requestAnimationFrame(renderRip);
+          } else {
+            wrapScreen.classList.add('is-unwrapped');
+          }
+        }
+
+        function triggerUnwrap() {
+          if (unwrapped) return;
+          unwrapped = true;
+          targetProgress = 1;
+          if (wrapOverlay) wrapOverlay.classList.add('is-hidden');
+          spawnScraps(W / 2, H / 2, 24);
+          playChalk();
+        }
+
+        wrapScreen.addEventListener('pointerdown', (e) => {
+          if (unwrapped) return;
+          dragging = true;
+          startX = e.clientX;
+          ripDirection = startX > W * 0.55 ? -1 : 1;
+          wrapScreen.setPointerCapture(e.pointerId);
+        });
+
+        wrapScreen.addEventListener('pointermove', (e) => {
+          if (!dragging || unwrapped) return;
+          const dx = (e.clientX - startX) * ripDirection;
+          const pct = Math.max(0, Math.min(1, dx / (W * 0.65)));
+          if (pct > targetProgress) {
+            targetProgress = pct;
+            if (pct > 0.08 && wrapOverlay) wrapOverlay.classList.add('is-hidden');
+            if (Math.random() > 0.55) {
+              const tipX = ripDirection === 1 ? pct * W : (1 - pct) * W;
+              spawnScraps(tipX, H * 0.5, 2);
+            }
+          }
+          if (targetProgress >= 0.72) {
+            dragging = false;
+            triggerUnwrap();
+          }
+        });
+
+        function onEnd() {
+          if (!dragging || unwrapped) return;
+          dragging = false;
+          if (targetProgress < 0.72) {
+            targetProgress = 0;
+            if (wrapOverlay) wrapOverlay.classList.remove('is-hidden');
+          }
+        }
+
+        wrapScreen.addEventListener('pointerup', onEnd);
+        wrapScreen.addEventListener('pointercancel', onEnd);
+
+        resizeRip();
+        window.addEventListener('resize', () => {
+          if (!unwrapped) resizeRip();
+        });
+        requestAnimationFrame(renderRip);
+
+        let guideTimers = [];
+
+        function clearGuideTimers() {
+          guideTimers.forEach((id) => clearTimeout(id));
+          guideTimers = [];
+        }
+
+        function closeGuideModal() {
+          if (!guideModal) return;
+          clearGuideTimers();
+          guideModal.dataset.phase = 'idle';
+          if (guideModal.open) guideModal.close();
+        }
+
+        const coverCanvas = document.getElementById('cover-chalk-canvas');
+        function drawCoverLogo() {
+          if (!coverCanvas) return;
+          const rect = coverCanvas.getBoundingClientRect();
+          const w = Math.max(220, rect.width || 240);
+          const h = Math.max(150, rect.height || 180);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          coverCanvas.width = Math.round(w * dpr);
+          coverCanvas.height = Math.round(h * dpr);
+          const c = coverCanvas.getContext('2d');
+          if (!c) return;
+          const vx = 120, vy = 80, vw = 1200, vh = 660;
+          const k = Math.min(w / vw, h / vh);
+          const ox = (w - vw * k) / 2 - vx * k;
+          const oy = (h - vh * k) / 2 - vy * k;
+          c.setTransform(k * dpr, 0, 0, k * dpr, ox * dpr, oy * dpr);
+          c.strokeStyle = INK;
+          c.lineCap = 'round';
+          c.lineJoin = 'round';
+          for (const s of strokes) {
+            drawStroke(c, s, s.len);
+          }
+        }
+
+        if (openGuideBtn && guideModal) {
+          openGuideBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clearGuideTimers();
+            guideModal.dataset.phase = 'idle';
+            if (!guideModal.open) guideModal.showModal();
+            drawCoverLogo();
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                // 1. Puja tancat a poc a poc fins al mig
+                guideModal.dataset.phase = 'rising';
+                // 2. Un cop al mig, s'obre la tapa i passen els fulls
+                guideTimers.push(
+                  setTimeout(() => {
+                    guideModal.dataset.phase = 'opening';
+                  }, 1150)
+                );
+                // 3. Zoom in fins a l'explicació oberta
+                guideTimers.push(
+                  setTimeout(() => {
+                    guideModal.dataset.phase = 'open';
+                  }, 2100)
+                );
+              });
+            });
+          });
+        }
+        if (closeGuideBtn && guideModal) {
+          closeGuideBtn.addEventListener('click', closeGuideModal);
+        }
+        if (guideModal) {
+          guideModal.addEventListener('click', (e) => {
+            if (e.target === guideModal) closeGuideModal();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
