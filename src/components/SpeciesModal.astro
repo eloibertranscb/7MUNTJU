@@ -16,7 +16,7 @@
     </div>
 
     <div class="species-modal__media" id="species-modal-media">
-      <img id="species-modal-img" alt="" loading="lazy" />
+      <img id="species-modal-img" alt="" referrerpolicy="no-referrer" />
       <div class="species-modal__placeholder" id="species-modal-placeholder">Carregant imatge…</div>
     </div>
 
@@ -165,7 +165,7 @@
       if (linkEl) linkEl.href = `https://ca.wikipedia.org/wiki/${encodeURIComponent(info.wiki)}`;
 
       if (imgEl) {
-        imgEl.style.display = 'none';
+        imgEl.style.opacity = '0';
         imgEl.removeAttribute('src');
         imgEl.alt = name;
       }
@@ -220,10 +220,11 @@
       if (data.thumb && imgEl && placeholderEl) {
         imgEl.onload = () => {
           placeholderEl.style.display = 'none';
-          imgEl.style.display = 'block';
+          imgEl.style.opacity = '1';
           if (mediaEl) mediaEl.classList.add('is-loaded');
         };
         imgEl.onerror = () => {
+          placeholderEl.style.display = 'flex';
           placeholderEl.textContent = 'Imatge no disponible';
         };
         imgEl.src = data.thumb;

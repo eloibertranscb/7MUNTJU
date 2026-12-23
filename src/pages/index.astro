@@ -179,19 +179,19 @@ const finalPeak = publishedMountains.find((m) => m.slug === 'pica-destats');
 
             <div class="book-page book-page--right">
               <h2 class="book-page__title">Els cims del projecte</h2>
-              <p class="book-page__sub">Toca qualsevol cim per obrir la seva fitxa completa:</p>
+              <p class="book-page__sub">La fitxa de cada cim s’obre només des de la seva base:</p>
 
               <ul class="peak-index">
                 {trainingPeaks.map((m, i) => (
                   <li class="peak-index__item">
-                    <a href={`${base}${m.slug}.html`} class="peak-index__link">
+                    <div class="peak-index__link">
                       <span class="peak-index__num">{String(i + 1).padStart(2, '0')}</span>
                       <span class="peak-index__info">
                         <span class="peak-index__name">{m.nom}</span>
                         <span class="peak-index__meta">{m.massis}</span>
                       </span>
                       <span class="peak-index__alt">{m.altitud}</span>
-                    </a>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -199,13 +199,13 @@ const finalPeak = publishedMountains.find((m) => m.slug === 'pica-destats');
               {finalPeak && (
                 <div class="peak-final">
                   <span class="peak-final__kicker">Cim final del projecte</span>
-                  <a href={`${base}${finalPeak.slug}.html`} class="peak-final__link">
+                  <div class="peak-final__link">
                     <div>
                       <div class="peak-final__name">{finalPeak.nom}</div>
                       <div class="peak-final__meta">{finalPeak.massis}</div>
                     </div>
-                    <span class="peak-final__alt">{finalPeak.altitud} →</span>
-                  </a>
+                    <span class="peak-final__alt">{finalPeak.altitud}</span>
+                  </div>
                 </div>
               )}
             </div>
@@ -854,13 +854,7 @@ const finalPeak = publishedMountains.find((m) => m.slug === 'pica-destats');
         align-items: center;
         gap: 0.75rem;
         padding: 0.65rem 0.4rem;
-        text-decoration: none;
         color: inherit;
-        transition: background-color 0.15s ease;
-      }
-
-      .peak-index__link:hover {
-        background-color: var(--paper-deep);
       }
 
       .peak-index__num {
