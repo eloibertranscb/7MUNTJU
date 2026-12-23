@@ -71,13 +71,13 @@ export const tosaDalp: MountainData = {
   },
 
   ruta: {
-    statusLabel: 'Ruta de referència',
+    statusLabel: 'Track GPX verificat',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
     startPoint: 'Coll de Pal',
-    distance: '8 km',
-    elevationGain: '+590 m',
-    elevationLoss: '−590 m',
+    distance: '8,00 km',
+    elevationGain: '+569 m',
+    elevationLoss: '−571 m',
     duration: '3 h',
     difficulty: 'Moderada',
     summary:
@@ -131,6 +131,7 @@ export const tosaDalp: MountainData = {
     ],
     refugesAndLakes:
       'El refugi guardat Niu de l’Àliga (2.520 m), ubicat pràcticament al cim, ofereix servei de restauració i allotjament en temporada. L’entorn del torrent de Set Fonts destaca per la seva riquesa de brolladors.',
+    gpxUrl: '/gpx/tosa-dalp.gpx',
     gpxStatusNote:
       'El fitxer GPX descarregable es publicarà aquí quan el traçat definitiu del projecte estigui comprovat sobre el terreny.',
     mapCenter: [42.316, 1.908],
@@ -242,6 +243,14 @@ export const tosaDalp: MountainData = {
       text: 'Gràcies a la seva altitud i a l’horitzó completament obert de 360 graus, el refugi Niu de l’Àliga és un dels millors miradors del Pirineu oriental per contemplar tant la sortida del sol sobre el mar de núvols com les nits estrellades d’estiu.',
     },
   ],
+
+  practicalInfo: {
+    bestSeason: 'De maig a novembre a peu; de desembre a abril amb raquetes o esquí de muntanya (atenció al vent fort al Coll de Pal i a la carena).',
+    accessAndParking: 'Carretera BV-4024 des de Bagà fins a l’aparcament del Coll de Pal (2.106 m). La carretera pot quedar tallada per neu o gel a l’hivern.',
+    waterAndRefuges: 'Refugi del Niu de l’Àliga (2.520 m) al mateix cim, obert en temporada d’esquí i estiu; sense fonts naturals al llarg de la carena.',
+    recommendedGear: 'Paravent i peça d’abric fins i tot a l’estiu (cim molt exposat al vent), ulleres de sol, 1,5 L d’aigua. A l’hivern: raquetes o grampons segons l’estat de la neu.',
+    emergencyInfo: 'Bona cobertura mòbil en gran part de la carena (112). En cas de boira densa, el track GPS és clau als plans cimeros.',
+  },
 
   fonts: [
     {

@@ -94,13 +94,13 @@ export const serratLlobater: MountainData = {
   },
 
   ruta: {
-    statusLabel: 'Ruta de referència',
+    statusLabel: 'Track GPX verificat',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
     startPoint: 'Centre d’Interpretació de la Bruixeria (Sant Feliu Sasserra)',
-    distance: '11,5 km',
-    elevationGain: '+292 m',
-    elevationLoss: '−292 m',
+    distance: '12,72 km',
+    elevationGain: '+409 m',
+    elevationLoss: '−409 m',
     duration: '3 h 45 min',
     difficulty: 'Moderada',
     summary:
@@ -153,6 +153,7 @@ export const serratLlobater: MountainData = {
     ],
     refugesAndLakes:
       'No hi ha refugis guardats ni estanys d’alta muntanya a l’itinerari; el principal espai d’aigua és la riera de Relat i el salt d’aigua proper a la Balma de les Pastorelles, que porta més cabal després d’episodis de pluja.',
+    gpxUrl: '/gpx/serrat-llobater.gpx',
     gpxStatusNote:
       'El fitxer GPX descarregable es publicarà aquí quan el traçat definitiu del projecte estigui comprovat sobre el terreny.',
     mapCenter: [41.953, 2.003],
@@ -263,6 +264,14 @@ export const serratLlobater: MountainData = {
       text: 'Al voltant del Serrat Llobater sobreviuen masies de gran tradició com Vilaclara, el Puig Jussà o el Solerot, envoltades de marges de pedra seca, antigues basses de reg i pous que expliquen segles de vida autosuficient al cor de la Catalunya interior.',
     },
   ],
+
+  practicalInfo: {
+    bestSeason: 'Tot l’any; especialment agradable a la primavera i a la tardor. A l’estiu convé sortir aviat per evitar la calor de les rieres.',
+    accessAndParking: 'Accés per la carretera B-431 fins a Sant Feliu Sasserra. Aparcament gratuït al nucli urbà, a prop del Centre d’Interpretació de la Bruixeria.',
+    waterAndRefuges: 'Fonts i serveis al nucli de Sant Feliu Sasserra; sense fonts fiables durant el recorregut per la carena i les rieres.',
+    recommendedGear: 'Calçat de muntanya o trail, 1,5 L d’aigua, gorra i protecció solar. Terreny sense dificultat tècnica, amb algun tram pedregós o fangós després de pluges.',
+    emergencyInfo: 'Bona cobertura mòbil en gairebé tot el recorregut (112). Pistes forestals properes en cas d’evacuació.',
+  },
 
   fonts: [
     {

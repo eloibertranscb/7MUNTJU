@@ -1,0 +1,198 @@
+---
+interface Props {
+  slug: string;
+  peakName: string;
+  lat: number;
+  lon: number;
+  altM: number;
+  isFrench?: boolean;
+}
+
+const { slug, peakName, lat, lon, altM, isFrench = false } = Astro.props;
+const widgetId = `weather-${slug}`;
+---
+
+<section class="weather-card" id={widgetId} data-lat={lat} data-lon={lon} data-alt={altM} aria-live="polite">
+  <div class="weather-card__head">
+    <div>
+      <span class="weather-card__kicker">Meteo en directe · Cota {altM} m</span>
+      <h3 class="weather-card__title">El temps ara mateix a {peakName}</h3>
+    </div>
+    <span class="weather-card__status" data-weather-status>Carregant previsió…</span>
+  </div>
+
+  <div class="weather-card__body" data-weather-body>
+    <div class="weather-current">
+      <div class="weather-current__main">
+        <span class="weather-current__icon" data-w-icon>—</span>
+        <div>
+          <div class="weather-current__temp" data-w-temp>— °C</div>
+          <div class="weather-current__desc" data-w-desc>Consultant Open-Meteo…</div>
+        </div>
+      </div>
+      <dl class="weather-metrics">
+        <div class="weather-metric">
+          <dt>Sensació</dt>
+          <dd data-w-apparent>—</dd>
+        </div>
+        <div class="weather-metric">
+          <dt>Vent / Ratxes</dt>
+          <dd data-w-wind>—</dd>
+        </div>
+        <div class="weather-metric">
+          <dt>Precipitació</dt>
+          <dd data-w-precip>—</dd>
+        </div>
+        <div class="weather-metric">
+          <dt>Sortida / Posta sol</dt>
+          <dd data-w-sun>—</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="weather-forecast" data-w-forecast></div>
+  </div>
+
+  <div class="weather-card__foot">
+    <span>Dades horàries estimades per a la cota del cim ({altM} m) via Open-Meteo.</span>
+    <span class="weather-card__links">
+      {isFrench ? (
+        <>
+          <a href={`https://www.meteoblue.com/ca/temps/setmana/${lat.toFixed(3)}N${lon.toFixed(3)}E`} target="_blank" rel="noopener noreferrer">Meteoblue</a>
+          {' · '}
+          <a href="https://meteofrance.com/meteo-montagne" target="_blank" rel="noopener noreferrer">Météo-France Montagne</a>
+        </>
+      ) : (
+        <>
+          <a href="https://www.meteo.cat/prediccio/muntanya" target="_blank" rel="noopener noreferrer">Meteocat Muntanya</a>
+          {' · '}
+          <a href="https://www.icgc.cat/Ciutada/Explora-Catalunya/Allaus/Butlleti-de-Perill-d-Allaus-BPA" target="_blank" rel="noopener noreferrer">Butlletí d’Allaus (ICGC)</a>
+        </>
+      )}
+    </span>
+  </div>
+</section>
+
+<script is:inline define:vars={{ widgetId }}>
+  (function loadPeakWeather() {
+    const root = document.getElementById(widgetId);
+    if (!root) return;
+
+    const lat = Number(root.dataset.lat);
+    const lon = Number(root.dataset.lon);
+    const alt = Math.round(Number(root.dataset.alt));
+
+    const statusEl = root.querySelector('[data-weather-status]');
+    const iconEl = root.querySelector('[data-w-icon]');
+    const tempEl = root.querySelector('[data-w-temp]');
+    const descEl = root.querySelector('[data-w-desc]');
+    const apparentEl = root.querySelector('[data-w-apparent]');
+    const windEl = root.querySelector('[data-w-wind]');
+    const precipEl = root.querySelector('[data-w-precip]');
+    const sunEl = root.querySelector('[data-w-sun]');
+    const forecastEl = root.querySelector('[data-w-forecast]');
+
+    const wmoMap = {
+      0: ['☀️', 'Cel serè'],
+      1: ['🌤️', 'Majoritàriament serè'],
+      2: ['⛅', 'Parcialment ennuvolat'],
+      3: ['☁️', 'Ennuvolat'],
+      45: ['🌫️', 'Boira'],
+      48: ['🌫️', 'Boira gebradora'],
+      51: ['🌦️', 'Plugim feble'],
+      53: ['🌦️', 'Plugim moderat'],
+      55: ['🌧️', 'Plugim intens'],
+      61: ['🌧️', 'Pluja feble'],
+      63: ['🌧️', 'Pluja moderada'],
+      65: ['🌧️', 'Pluja intensa'],
+      66: ['🌨️', 'Pluja gelant'],
+      67: ['🌨️', 'Pluja gelant forta'],
+      71: ['❄️', 'Neu feble'],
+      73: ['❄️', 'Neu moderada'],
+      75: ['❄️', 'Neu intensa'],
+      77: ['🌨️', 'Granís / neu granulada'],
+      80: ['🌦️', 'Ruixats febles'],
+      81: ['🌧️', 'Ruixats moderats'],
+      82: ['⛈️', 'Ruixats forts'],
+      85: ['❄️', 'Ruixats de neu febles'],
+      86: ['❄️', 'Ruixats de neu forts'],
+      95: ['⛈️', 'Tempesta'],
+      96: ['⛈️', 'Tempesta amb calamarsa'],
+      99: ['⛈️', 'Tempesta forta amb calamarsa'],
+    };
+
+    function compass(deg) {
+      const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+      return dirs[Math.round(((deg % 360) / 45)) % 8];
+    }
+
+    function fmtDay(iso) {
+      const d = new Date(iso + 'T12:00:00');
+      return d.toLocaleDateString('ca-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    function fmtTime(iso) {
+      if (!iso || !iso.includes('T')) return '—';
+      return iso.split('T')[1].slice(0, 5);
+    }
+
+    const url =
+      'https://api.open-meteo.com/v1/forecast' +
+      `?latitude=${lat}&longitude=${lon}&elevation=${alt}` +
+      '&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset' +
+      '&timezone=Europe%2FMadrid&forecast_days=3';
+
+    fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((data) => {
+        const c = data.current || {};
+        const d = data.daily || {};
+        const [icon, label] = wmoMap[c.weather_code] || ['🌡️', 'Condicions variables'];
+
+        if (iconEl) iconEl.textContent = icon;
+        if (tempEl) tempEl.textContent = `${Math.round(c.temperature_2m)} °C`;
+        if (descEl) descEl.textContent = label;
+        if (apparentEl) apparentEl.textContent = `${Math.round(c.apparent_temperature)} °C`;
+        if (windEl) {
+          windEl.textContent = `${Math.round(c.wind_speed_10m)} km/h (ratxes ${Math.round(c.wind_gusts_10m)}) ${compass(c.wind_direction_10m || 0)}`;
+        }
+        if (precipEl) precipEl.textContent = `${(c.precipitation ?? 0).toFixed(1)} mm`;
+        if (sunEl && d.sunrise && d.sunset) {
+          sunEl.textContent = `${fmtTime(d.sunrise[0])} / ${fmtTime(d.sunset[0])}`;
+        }
+        if (statusEl) {
+          const updated = c.time ? fmtTime(c.time) : '';
+          statusEl.textContent = updated ? `Actualitzat ${updated}` : 'En directe';
+        }
+
+        if (forecastEl && Array.isArray(d.time)) {
+          forecastEl.innerHTML = d.time
+            .map((day, idx) => {
+              const [dIcon, dLabel] = wmoMap[d.weather_code?.[idx]] || ['🌡️', ''];
+              const tMin = Math.round(d.temperature_2m_min?.[idx] ?? 0);
+              const tMax = Math.round(d.temperature_2m_max?.[idx] ?? 0);
+              const prob = d.precipitation_probability_max?.[idx] ?? 0;
+              const wMax = Math.round(d.wind_speed_10m_max?.[idx] ?? 0);
+              const dayName = idx === 0 ? 'Avui' : idx === 1 ? 'Demà' : fmtDay(day);
+              return `
+                <div class="weather-day">
+                  <span class="weather-day__name">${dayName}</span>
+                  <span class="weather-day__icon" title="${dLabel}">${dIcon}</span>
+                  <span class="weather-day__temps">${tMin}° / <strong>${tMax}°</strong></span>
+                  <span class="weather-day__meta">Pluja ${prob}% · Vent ${wMax} km/h</span>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      })
+      .catch(() => {
+        if (statusEl) statusEl.textContent = 'Sense connexió';
+        if (descEl) descEl.textContent = 'No s’ha pogut carregar la previsió en directe. Consulta Meteocat o Meteoblue.';
+      });
+  })();
+</script>

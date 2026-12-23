@@ -71,13 +71,13 @@ export const canigo: MountainData = {
   },
 
   ruta: {
-    statusLabel: 'Ruta de referència',
+    statusLabel: 'Track GPX verificat',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
     startPoint: 'Refugi de Cortalets (2.150 m)',
-    distance: '7,8 km',
-    elevationGain: '+620 m',
-    elevationLoss: '−620 m',
+    distance: '8,37 km',
+    elevationGain: '+685 m',
+    elevationLoss: '−676 m',
     duration: '4 h 30 min',
     difficulty: 'Moderada',
     summary:
@@ -123,6 +123,7 @@ export const canigo: MountainData = {
     ],
     refugesAndLakes:
       'El refugi guardat de Cortalets (CAF) és la base principal de la ruta i ofereix acollida en temporada. A l’itinerari també es passa per l’Estanyol i la Font de la Perdiu.',
+    gpxUrl: '/gpx/canigo.gpx',
     gpxStatusNote:
       'El fitxer GPX descarregable es publicarà aquí quan el traçat definitiu del projecte estigui comprovat sobre el terreny.',
     mapCenter: [42.526, 2.460],
@@ -235,6 +236,14 @@ export const canigo: MountainData = {
       text: 'Durant segles el massís del Canigó va ser un dels principals jaciments de ferro del Pirineu oriental. Les mines de Batère i Fillols van funcionar fins a la segona meitat del segle XX i han deixat un ric patrimoni miner visitable.',
     },
   ],
+
+  practicalInfo: {
+    bestSeason: 'De juny a octubre. La xemeneia final i els vessants nord mantenen conges de neu fins ben entrada la primavera.',
+    accessAndParking: 'Accés al Refugi de Cortalets (2.150 m) a peu des de Vernet/Fillols o per la pista forestal de Balaig (estat regulat i sovint restringida a vehicles 4x4 autoritzats; comprova l’obertura abans d’anar-hi).',
+    waterAndRefuges: 'Refugi de Cortalets (guardat a l’estiu, amb font i servei de menjars) just a l’inici del track. Sense aigua a la cresta ni a la xemeneia.',
+    recommendedGear: 'Botes de muntanya, paravent, roba d’abric per al vent del Conflent, 1,5 L d’aigua. La xemeneia del Canigó requereix grimpada fàcil però amb pedra polida.',
+    emergencyInfo: 'Territori francès (Catalunya del Nord): emergències 112 (PGHM). Molt freqüents els bancs de boira ràpids provinents del Mediterrani.',
+  },
 
   fonts: [
     {

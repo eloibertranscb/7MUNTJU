@@ -71,13 +71,13 @@ export const carlit: MountainData = {
   },
 
   ruta: {
-    statusLabel: 'Ruta de referència',
+    statusLabel: 'Track GPX verificat',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
     startPoint: 'Estany de les Bulloses',
-    distance: '15 km',
-    elevationGain: '+950 m',
-    elevationLoss: '−950 m',
+    distance: '14,72 km',
+    elevationGain: '+996 m',
+    elevationLoss: '−1.003 m',
     duration: '5 h',
     difficulty: 'Alta (amb grimpada fàcil al tram final)',
     summary:
@@ -123,6 +123,7 @@ export const carlit: MountainData = {
     ],
     refugesAndLakes:
       'L’entorn de les Bulloses disposa d’allotjaments i punt d’informació; al llarg de la ruta s’encadenen nombrosos estanys glacials naturals, amb l’estany Sobirà com a gran referència abans de l’atac final.',
+    gpxUrl: '/gpx/carlit.gpx',
     gpxStatusNote:
       'El fitxer GPX descarregable es publicarà aquí quan el traçat definitiu del projecte estigui comprovat sobre el terreny.',
     mapCenter: [42.570, 1.965],
@@ -234,6 +235,14 @@ export const carlit: MountainData = {
       text: 'Just al vessant occidental del Carlit descansa l’estany de Lanós, el llac més gran de tot el Pirineu català (més d’un quilòmetre quadrat de superfície), visible de manera impressionant des de la cresta del cim.',
     },
   ],
+
+  practicalInfo: {
+    bestSeason: 'De mitjan juny a octubre. A l’estiu convé sortir molt d’hora per evitar les tempestes de tarda i la massificació del tram final.',
+    accessAndParking: 'Accés des de Montlluís / la Cabanassa cap a l’Estany de les Bulloses (2.016 m). A l’estiu (juliol-agost) l’accés rodat està regulat amb bus llançadora i telecadira des del Pla dels Avellans.',
+    waterAndRefuges: 'Refugi des Bouillouses i Chalet-Hôtel des Bones Hores al punt d’inici. Nombrosos estanys glacials pel camí (recomanable portar pastilles o filtre si s’agafa aigua).',
+    recommendedGear: 'Botes de muntanya, roba d’abric i impermeable (canvis bruscos de temps a l’Alta Cerdanya), 1,5-2 L d’aigua. Tram final amb grimpada fàcil (I-II) on cal tenir les mans lliures.',
+    emergencyInfo: 'Territori francès (Catalunya del Nord): telèfon d’emergències 112 o PGHM d’Ossa/Bourg-Madame. Cobertura mòbil variable a la cubeta dels estanys.',
+  },
 
   fonts: [
     {

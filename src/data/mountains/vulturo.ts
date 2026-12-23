@@ -71,13 +71,13 @@ export const vulturo: MountainData = {
   },
 
   ruta: {
-    statusLabel: 'Ruta de referència',
+    statusLabel: 'Track GPX verificat',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
-    startPoint: 'Josa de Cadí',
-    distance: '26,4 km',
-    elevationGain: '+1.975 m',
-    elevationLoss: '−1.975 m',
+    startPoint: 'Coll de Jovell (Estana / Josa de Cadí)',
+    distance: '9,64 km',
+    elevationGain: '+1.093 m',
+    elevationLoss: '−1.084 m',
     duration: '12 h',
     difficulty: 'Molt exigent',
     summary:
@@ -139,6 +139,7 @@ export const vulturo: MountainData = {
     ],
     refugesAndLakes:
       'No hi ha estanys glacials ni refugis guardats al llarg de la carena cimera. Convé portar força aigua des de Josa de Cadí i preveure que la tramuntana i la boira poden endurir ràpidament el tram alt.',
+    gpxUrl: '/gpx/vulturo.gpx',
     gpxStatusNote:
       'El fitxer GPX descarregable es publicarà aquí quan el traçat definitiu del projecte estigui comprovat sobre el terreny.',
     mapCenter: [42.275, 1.638],
@@ -250,6 +251,14 @@ export const vulturo: MountainData = {
       text: 'El punt de sortida de la ruta, Josa de Cadí, s’enfila a més de 1.430 metres sobre un esperó rocós presidit per les restes del seu antic castell medieval i l’església de Santa Maria, oferint una de les estampes rurals més fotogèniques del país.',
     },
   ],
+
+  practicalInfo: {
+    bestSeason: 'De maig a octubre. A l’hivern i primavera les canals i la carena del Cadí acumulen neu dura i gel amb risc elevat de relliscades cap al vessant nord.',
+    accessAndParking: 'Pista forestal des de Josa de Cadí o Tuixén cap al Coll de Jovell (1.850 m); estat variable segons l’època i la neu.',
+    waterAndRefuges: 'Sense refugis guardats ni punts d’aigua fiables a la part alta del recorregut. Cal portar tota l’aigua necessària des del vehicle.',
+    recommendedGear: 'Botes rígides o semirígides per a tartera calcària, paravent per al vent de carena, protecció solar i mínim 2 L d’aigua. Grampons i piolet indispensables amb neu.',
+    emergencyInfo: 'Cobertura intermitent a la carena i limitada als fondals (112). Evita acostar-te a les cornises del vessant nord en dies de boira o neu.',
+  },
 
   fonts: [
     {

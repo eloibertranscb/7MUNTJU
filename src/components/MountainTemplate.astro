@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { MountainData } from '../types/mountain';
 import RouteMap from './RouteMap.astro';
+import WeatherWidget from './WeatherWidget.astro';
 
 interface Props {
   mountain: MountainData;
@@ -30,6 +31,33 @@ function readInlineSvg(relPath?: string): string | null {
 
 const profileSvg = readInlineSvg(mountain.perfilSvgFile);
 const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
+
+function readGpxTrackPoints(gpxUrl?: string): [number, number][] {
+  if (!gpxUrl) return [];
+  const cleanRel = gpxUrl.replace(/^\//, '');
+  const fullPath = path.resolve(process.cwd(), 'public', cleanRel);
+  if (!fs.existsSync(fullPath)) return [];
+  const xml = fs.readFileSync(fullPath, 'utf-8');
+  const raw: [number, number][] = [];
+  const re = /<trkpt[^>]*\blat=["']([^"']+)["'][^>]*\blon=["']([^"']+)["']|<trkpt[^>]*\blon=["']([^"']+)["'][^>]*\blat=["']([^"']+)["']/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(xml)) !== null) {
+    const lat = Number(m[1] ?? m[4]);
+    const lon = Number(m[2] ?? m[3]);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) {
+      raw.push([Number(lat.toFixed(5)), Number(lon.toFixed(5))]);
+    }
+  }
+  if (raw.length <= 450) return raw;
+  const step = Math.ceil(raw.length / 450);
+  const sampled = raw.filter((_, idx) => idx % step === 0);
+  const last = raw[raw.length - 1];
+  if (sampled[sampled.length - 1] !== last) sampled.push(last);
+  return sampled;
+}
+
+const gpxTrackPoints = readGpxTrackPoints(mountain.ruta.gpxUrl);
+const isFrenchPeak = mountain.ruta.mapDefaultLayer === 'opentopo';
 ---
 
 <article class="peak-article">
@@ -318,7 +346,9 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
           <div class="gpx-box">
             <span class="gpx-box__label">Track GPX</span>
             {mountain.ruta.gpxUrl ? (
-              <a href={mountain.ruta.gpxUrl} download>Descarrega el track verificat</a>
+              <a href={withBase(mountain.ruta.gpxUrl)} download={`${mountain.slug}.gpx`} class="gpx-box__link">
+                Descarrega el track GPX verificat ({mountain.slug}.gpx)
+              </a>
             ) : (
               <span class="gpx-box__text">{mountain.ruta.gpxStatusNote}</span>
             )}
@@ -349,8 +379,49 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
           waypoints={mountain.ruta.waypoints}
           peakName={mountain.nom}
           defaultLayer={mountain.ruta.mapDefaultLayer}
+          trackPoints={gpxTrackPoints}
         />
       </div>
+
+      <WeatherWidget
+        slug={mountain.slug}
+        peakName={mountain.nom}
+        lat={mountain.coordenades.lat}
+        lon={mountain.coordenades.lon}
+        altM={mountain.altitudNum}
+        isFrench={isFrenchPeak}
+      />
+
+      {mountain.practicalInfo && (
+        <div class="practical-panel">
+          <div class="practical-panel__head">
+            <span class="section-kicker">Preparació i seguretat</span>
+            <h3 class="practical-panel__title">Informació d’interès per fer la ruta</h3>
+          </div>
+          <dl class="practical-grid">
+            <div class="practical-item">
+              <dt>Millor època</dt>
+              <dd>{mountain.practicalInfo.bestSeason}</dd>
+            </div>
+            <div class="practical-item">
+              <dt>Accés i aparcament</dt>
+              <dd>{mountain.practicalInfo.accessAndParking}</dd>
+            </div>
+            <div class="practical-item">
+              <dt>Aigua i refugis</dt>
+              <dd>{mountain.practicalInfo.waterAndRefuges}</dd>
+            </div>
+            <div class="practical-item">
+              <dt>Material recomanat</dt>
+              <dd>{mountain.practicalInfo.recommendedGear}</dd>
+            </div>
+            <div class="practical-item practical-item--wide">
+              <dt>Emergències i cobertura</dt>
+              <dd>{mountain.practicalInfo.emergencyInfo}</dd>
+            </div>
+          </dl>
+        </div>
+      )}
     </div>
   </section>
 

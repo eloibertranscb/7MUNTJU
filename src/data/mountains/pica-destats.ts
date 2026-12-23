@@ -71,13 +71,13 @@ export const picaDestats: MountainData = {
   },
 
   ruta: {
-    statusLabel: 'Ruta de referència',
+    statusLabel: 'Track GPX verificat',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
     startPoint: 'Aparcament de la Molinassa (Vallferrera)',
-    distance: '20,4 km',
-    elevationGain: '+1.338 m',
-    elevationLoss: '−1.338 m',
+    distance: '18,33 km',
+    elevationGain: '+1.737 m',
+    elevationLoss: '−1.738 m',
     duration: '10 h 15 min',
     difficulty: 'Alta',
     summary:
@@ -147,6 +147,7 @@ export const picaDestats: MountainData = {
     ],
     refugesAndLakes:
       'El refugi guardat de Vallferrera (FEEC) és el punt de suport principal de la ruta. Al llarg de l’ascensió s’encadenen els estanys glacials de Sotllo i d’Estats, així com els estanys més discrets de la coma de Riufred al vessant nord.',
+    gpxUrl: '/gpx/pica-destats.gpx',
     gpxStatusNote:
       'El fitxer GPX descarregable es publicarà aquí quan el traçat definitiu del projecte estigui comprovat sobre el terreny.',
     mapCenter: [42.648, 1.390],
@@ -259,6 +260,14 @@ export const picaDestats: MountainData = {
       text: 'Durant dècades, al capdamunt de la Pica d’Estats hi ha hagut una emblemàtica creu metàl·lica i una caixa metàl·lica amb llibre de signatures on excursionistes d’arreu deixen constància del seu pas pel sostre de Catalunya.',
     },
   ],
+
+  practicalInfo: {
+    bestSeason: 'De finals de juny a octubre sense neu. De novembre a maig és alta muntanya hivernal amb risc d’allaus i neu dura al Port de Sotllo.',
+    accessAndParking: 'Pista forestal des d’Àreu fins a l’aparcament de la Molinassa (1.805 m). A l’estiu l’accés rodat pot requerir reserva prèvia o autobús llançadora del Parc Natural de l’Alt Pirineu.',
+    waterAndRefuges: 'Refugi de Vallferrera (1.902 m, guardat a l’estiu) a 15 minuts de l’inici. Rius i estanys (Estats, Sotllo) pel camí; recomanable tractar l’aigua en zones de ramaderia.',
+    recommendedGear: 'Botes d’alta muntanya, roba d’abric i paravent (fins i tot a l’estiu), pals, frontals i 2 L d’aigua. A l’hivern o primavera: grampons, piolet i DVA/pala/sonda.',
+    emergencyInfo: 'Cobertura mòbil molt irregular o nul·la entre els estanys i el Port de Sotllo (112). Porta el track offline carregat i avisa algú de l’horari previst.',
+  },
 
   fonts: [
     {

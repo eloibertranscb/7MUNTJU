@@ -26,6 +26,14 @@ export interface RouteWaypoint {
   altM?: number;
 }
 
+export interface PracticalRouteInfo {
+  bestSeason: string;
+  accessAndParking: string;
+  waterAndRefuges: string;
+  recommendedGear: string;
+  emergencyInfo: string;
+}
+
 export interface ReferenceRoute {
   statusLabel: string;
   statusNote: string;
@@ -114,5 +122,6 @@ export interface MountainData {
   };
   faunaIFlora: FaunaFloraData;
   curiositats: CuriosityItem[];
+  practicalInfo?: PracticalRouteInfo;
   fonts: SourceRef[];
 }

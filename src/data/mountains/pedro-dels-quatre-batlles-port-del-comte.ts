@@ -236,6 +236,14 @@ export const pedroQuatreBatlles: MountainData = {
     },
   ],
 
+  practicalInfo: {
+    bestSeason: 'De maig a novembre a peu; molt popular amb raquetes de neu de desembre a març.',
+    accessAndParking: 'Carretera LV-4241 des de Sant Llorenç de Morunys fins a l’estació d’esquí del Port del Comte (aparcament de l’Estivella / Sucre, ~1.800 m).',
+    waterAndRefuges: 'Serveis de bar/restaurant a l’estació d’esquí en temporada; sense fonts naturals a la part alta ni al cim.',
+    recommendedGear: 'Calçat còmode de muntanya, paravent (carena molt oberta al vent), protecció solar i 1,5 L d’aigua. Raquetes o grampons a l’hivern.',
+    emergencyInfo: 'Bona cobertura mòbil en gairebé tot el sector (112). En dies de boira, orientació delicada pels prats amplis i plans del Pedró.',
+  },
+
   fonts: [
     {
       title: 'Vissir i Geocodificador oficial — «Pedró dels Quatre Batlles» i MDE 2 m',

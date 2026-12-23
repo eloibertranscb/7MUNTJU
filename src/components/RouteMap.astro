@@ -8,9 +8,11 @@ interface Props {
   waypoints: RouteWaypoint[];
   peakName: string;
   defaultLayer?: 'icgc-topo' | 'opentopo';
+  trackPoints?: [number, number][];
 }
 
-const { mapId, center, zoom, waypoints, peakName, defaultLayer = 'icgc-topo' } = Astro.props;
+const { mapId, center, zoom, waypoints, peakName, defaultLayer = 'icgc-topo', trackPoints = [] } = Astro.props;
+const hasTrack = trackPoints.length > 1;
 const markersData = waypoints
   .filter((w) => typeof w.lat === 'number' && typeof w.lon === 'number')
   .map((w) => ({
@@ -32,15 +34,20 @@ const isFrench = defaultLayer === 'opentopo';
   data-center={JSON.stringify(center)}
   data-zoom={zoom}
   data-markers={JSON.stringify(markersData)}
+  data-track={JSON.stringify(trackPoints)}
   data-default-layer={defaultLayer}
   role="region"
   aria-label={`Mapa topogràfic de l'entorn i punts de pas de ${peakName}`}
 ></div>
 <div class="plate-caption">
   <span>
-    {isFrench
-      ? `Punts de referència verificats sobre cartografia topogràfica OpenTopoMap (amb capes alternatives de l’ICGC). No es mostra cap traçat GPX fictici fins a disposar del track definitiu.`
-      : `Punts de referència verificats sobre la cartografia oficial de l'Institut Cartogràfic i Geològic de Catalunya (ICGC). No es mostra cap traçat GPX fictici fins a disposar del track definitiu.`}
+    {hasTrack
+      ? isFrench
+        ? `Traçat GPX real verificat sobre cartografia topogràfica OpenTopoMap (amb capes alternatives de l’ICGC).`
+        : `Traçat GPX real verificat sobre la cartografia oficial de l'Institut Cartogràfic i Geològic de Catalunya (ICGC).`
+      : isFrench
+        ? `Punts de referència verificats sobre cartografia topogràfica OpenTopoMap (amb capes alternatives de l’ICGC). No es mostra cap traçat GPX fictici fins a disposar del track definitiu.`
+        : `Punts de referència verificats sobre la cartografia oficial de l'Institut Cartogràfic i Geològic de Catalunya (ICGC). No es mostra cap traçat GPX fictici fins a disposar del track definitiu.`}
   </span>
   <span class="plate-caption__credit">
     {isFrench ? 'Base: OpenTopoMap / OSM' : 'Base: ICGC Topo / Ortofoto'}
@@ -56,9 +63,10 @@ const isFrench = defaultLayer === 'opentopo';
     const center = JSON.parse(el.dataset.center || '[41.953, 2.005]');
     const zoom = Number(el.dataset.zoom || 13);
     const markers = JSON.parse(el.dataset.markers || '[]');
+    const track = JSON.parse(el.dataset.track || '[]');
     const defaultLayer = el.dataset.defaultLayer || 'icgc-topo';
 
-    const bounds = markers.map((m) => [m.lat, m.lon]);
+    const bounds = track.length > 1 ? track : markers.map((m) => [m.lat, m.lon]);
 
     const map = L.map(el, {
       center,
@@ -108,6 +116,22 @@ const isFrench = defaultLayer === 'opentopo';
         {},
         { position: 'topright', collapsed: true }
       ).addTo(map);
+    }
+
+    if (track.length > 1) {
+      L.polyline(track, {
+        color: '#f6f2ea',
+        weight: 5.5,
+        opacity: 0.85,
+        lineJoin: 'round',
+      }).addTo(map);
+
+      L.polyline(track, {
+        color: '#9e3b24',
+        weight: 3,
+        opacity: 0.95,
+        lineJoin: 'round',
+      }).addTo(map);
     }
 
     markers.forEach((m) => {

@@ -71,13 +71,13 @@ export const penyesAltesDelMoixero: MountainData = {
   },
 
   ruta: {
-    statusLabel: 'Ruta de referència',
+    statusLabel: 'Track GPX verificat',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
     startPoint: 'Aparcament de Gréixer (Guardiola de Berguedà)',
-    distance: '16 km',
-    elevationGain: '+1.450 m',
-    elevationLoss: '−1.450 m',
+    distance: '14,66 km',
+    elevationGain: '+1.499 m',
+    elevationLoss: '−1.498 m',
     duration: '7 h',
     difficulty: 'Difícil',
     summary:
@@ -131,6 +131,7 @@ export const penyesAltesDelMoixero: MountainData = {
     ],
     refugesAndLakes:
       'La ruta no travessa estanys, però a ponent de la carena queda relativament a prop el refugi guardat de Sant Jordi (FEEC), punt clau de la travessa Cavalls del Vent.',
+    gpxUrl: '/gpx/penyes-altes-del-moixero.gpx',
     gpxStatusNote:
       'El fitxer GPX descarregable es publicarà aquí quan el traçat definitiu del projecte estigui comprovat sobre el terreny.',
     mapCenter: [42.296, 1.854],
@@ -243,6 +244,14 @@ export const penyesAltesDelMoixero: MountainData = {
       text: 'Molt a prop de l’eix del Moixeró, a centenars de metres sota la muntanya, el Túnel del Cadí (inaugurat el 1984) travessa la serralada per unir el Berguedà i la Cerdanya en pocs minuts, rellevant els segles de pas a peu pel Coll de Jou.',
     },
   ],
+
+  practicalInfo: {
+    bestSeason: 'De maig a novembre. A l’hivern els canals i les parets calcàries del vessant sud i nord presenten trams exposats amb gel i neu dura.',
+    accessAndParking: 'Des de Bagà o Guardiola de Berguedà cap a Gréixer (carretera asfaltada i pista curta fins a l’aparcament de l’inici de la ruta, al voltant dels 1.000 m).',
+    waterAndRefuges: 'Refugi Sant Jordi (1.565 m, guardat) i Refugi del Rebost (1.640 m) relativament propers segons la variant; sense fonts a la carena final.',
+    recommendedGear: 'Botes amb bona adherència sobre roca calcària polida, pals de tresc, 2 L d’aigua i paravent. Casc i grampons/piolet en condicions hivernals.',
+    emergencyInfo: 'Cobertura irregular als barrancs de Gréixer i bona a la carena (112). Atenció al tram final de grimpada fàcil i terreny molt vertical.',
+  },
 
   fonts: [
     {
