@@ -28,6 +28,7 @@ export const serratLlobater: MountainData = {
     paragraphs: [
       'Punt culminant del terme de Sant Feliu Sasserra, aquest cim de 695,8 metres actua com un balcó inesperat sobre la Catalunya interior. Quan la tramuntana escombra el cel o l’aire s’aclareix després de la pluja, des del capdamunt es dibuixen amb nitidesa Montserrat, el Montseny, Sant Llorenç del Munt i la serralada pirinenca.',
       'El que el fa realment especial és la suma de paisatge i vida de poble. A pocs centenars de metres del seu vessant est s’obre el solc fresc i ombrívol de la riera de Relat, on s’amaga la Balma de les Pastorelles. I cada any, el cim es converteix en punt de trobada per a excursionistes i corredors del Bages gràcies al Club Excursionista Bandolers, el repte «7 de Serrat» i La Cursa del Serrat.',
+      'A diferència dels grans massissos pirinencs que sovint requereixen hores de carretera, el Serrat Llobater ofereix una immersió autèntica en la Catalunya rural i de pedra seca: masies centenàries, camins de carros, rieres encaixades i una connexió directa amb la memòria històrica de Sant Feliu Sasserra.',
     ],
   },
 
@@ -45,6 +46,8 @@ export const serratLlobater: MountainData = {
   perfilCaption: 'Secció real del relleu (ONO–ESE) · MDE 2 m ICGC',
 
   contornsSvgFile: 'public/topo/serrat-llobater-contours.svg',
+  contornsMajorM: 50,
+  contornsMinorM: 10,
   contornsCaption:
     'Fragment cartogràfic elaborat directament sobre el Model Digital d’Elevacions de 2 metres de l’Institut Cartogràfic i Geològic de Catalunya (ICGC), mostrant el descens des de la carena del Serrat Llobater fins al solc de la riera de Relat i la Balma de les Pastorelles.',
 
@@ -57,6 +60,7 @@ export const serratLlobater: MountainData = {
     relat: [
       'A pocs quilòmetres del cim, Sant Feliu Sasserra —municipi de la comarca del Bages— conserva un nucli antic marcat per segles d’història rural i administrativa. L’antiga Casa de la Vila (avui seu de l’Ajuntament), ubicada a la plaça del centre històric, recorda el paper que va tenir la població com a enclavament de pas, mercat i justícia entre el Bages i el Berguedà.',
       'Entre els anys 1618 i 1648, la vila va viure un dels episodis més foscos de la seva història: la persecució per bruixeria. A Sant Feliu Sasserra es van jutjar i processar 23 dones acusades de pactes malèfics o de causar danys a les collites i al bestiar. Almenys sis d’elles van ser condemnades i executades a la forca al Serrat de les Forques, molt a prop del nucli urbà.',
+      'Al llarg dels segles XVIII i XIX, els boscos i masies de l’entorn del Serrat Llobater van viure de l’agricultura de secà, la ramaderia i l’aprofitament forestal del pi i el carbó vegetal. Les feixes de pedra seca i els antics camins de bast que encara ressegueixen la carena són testimoni d’aquella economia rural austera i tenaç.',
     ],
     tradicions: [
       'Moltes d’aquelles dones processades eren llevadores, remeieres o «dones sàvies» que coneixien l’ús de les plantes del bosc i dels marges. Avui, el Centre d’Interpretació de la Bruixeria —precisament el punt d’inici de la ruta del Serrat Llobater— recupera aquella memòria històrica a partir de documents d’arxiu i creences populars.',
@@ -179,6 +183,44 @@ export const serratLlobater: MountainData = {
     },
   },
 
+  faunaIFlora: {
+    lead: 'El relleu discret del Serrat Llobater concentra un mosaic sorprenent d’ambients mediterranis i submediterranis: carenes seques de pineda, obagues de roure i alzinar, i el corredor fresc i humit de la riera de Relat.',
+    flora: {
+      title: 'Pinedes, rouredes i bosc de ribera',
+      paragraphs: [
+        'Els vessants assolellats i les carenes del Serrat Llobater estan dominats pel pi blanc i el pi roig, acompanyats d’un sotabosc aromàtic de romaní, farigola, boix, càdec i arç blanc. A les obagues i fondals apareixen claps d’alzina carrasca i roure martinenc que conserven més humitat a l’estiu.',
+        'Baixant cap a la riera de Relat i la Balma de les Pastorelles el paisatge canvia de cop: s’hi forma un bosc de ribera amb salzes, àlbers, pollancres, oms i falgueres que aprofiten l’aigua permanent dels gorgs i els degotalls de la roca.',
+      ],
+      species: [
+        'Pi roig (Pinus sylvestris)',
+        'Pi blanc (Pinus halepensis)',
+        'Roure martinenc',
+        'Alzina',
+        'Boix',
+        'Salze i àlber',
+        'Romaní i farigola',
+      ],
+    },
+    fauna: {
+      title: 'Fauna de bosc interior i de riera',
+      paragraphs: [
+        'La tranquil·litat dels camins rurals i la barreja de bosc i camps de secà afavoreixen una fauna diversa. És fàcil trobar rastres de senglar, guineu, teixó i cabirol, així com esquirols movent-se per les capçades dels pins.',
+        'Als cels oberts sobre el serrat planen rapinyaires com l’àguila marcenca, l’aligot comú i el xoriguer, mentre que als racons ombrívols i humits de la riera de Relat hi troben refugi amfibis com la salamandra comuna i la granota verda.',
+      ],
+      species: [
+        'Cabirol',
+        'Senglar',
+        'Guineu roja',
+        'Esquirol',
+        'Àguila marcenca',
+        'Aligot comú',
+        'Salamandra comuna',
+      ],
+    },
+    observacio:
+      'La primavera i la tardor són les millors èpoques per gaudir de la floració, les aromàtiques i el cabal de la riera de Relat. Eviteu sortir dels corriols marcats i respecteu els marges i cultius de les masies.',
+  },
+
   curiositats: [
     {
       label: 'Cursa de muntanya',
@@ -209,6 +251,16 @@ export const serratLlobater: MountainData = {
       label: 'Territori',
       title: 'Sant Feliu Sasserra, al Bages',
       text: 'En el procés de reordenació comarcal del 2023, Sant Feliu Sasserra va decidir mantenir la seva adscripció a la comarca del Bages, respectant la consulta ciutadana del 2015. Així, el Serrat Llobater queda situat just a la partió entre el Bages i el Berguedà.',
+    },
+    {
+      label: 'Patrimoni',
+      title: 'La Balma de les Pastorelles',
+      text: 'Aquesta balma natural excavada per l’erosió de la riera de Relat ha servit històricament de refugi improvisat per a pastors i ramats durant les tempestes d’estiu. El petit salt d’aigua que cau vora la roca crea un microclima fresc fins i tot els dies més calorosos.',
+    },
+    {
+      label: 'Arquitectura rural',
+      title: 'Masies històriques i pedra seca',
+      text: 'Al voltant del Serrat Llobater sobreviuen masies de gran tradició com Vilaclara, el Puig Jussà o el Solerot, envoltades de marges de pedra seca, antigues basses de reg i pous que expliquen segles de vida autosuficient al cor de la Catalunya interior.',
     },
   ],
 

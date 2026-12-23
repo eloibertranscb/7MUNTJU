@@ -46,6 +46,19 @@ export interface ReferenceRoute {
   mapDefaultLayer?: 'icgc-topo' | 'opentopo';
 }
 
+export interface NatureGroup {
+  title: string;
+  paragraphs: string[];
+  species: string[];
+}
+
+export interface FaunaFloraData {
+  lead: string;
+  flora: NatureGroup;
+  fauna: NatureGroup;
+  observacio?: string;
+}
+
 export interface CuriosityItem {
   label: string;
   title: string;
@@ -82,6 +95,8 @@ export interface MountainData {
   perfilCaption: string;
   contornsSvgFile?: string;
   contornsCaption: string;
+  contornsMajorM?: number;
+  contornsMinorM?: number;
   fitxaNota?: string;
   historia: {
     origenNom: string;
@@ -97,6 +112,7 @@ export interface MountainData {
     panoramica: string[];
     fotografia?: EditorialPhoto;
   };
+  faunaIFlora: FaunaFloraData;
   curiositats: CuriosityItem[];
   fonts: SourceRef[];
 }

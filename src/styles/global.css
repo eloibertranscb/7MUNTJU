@@ -296,7 +296,7 @@ a:hover {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: 50% 25%;
-  filter: contrast(1.04) saturate(0.93);
+  filter: contrast(1.04) saturate(1.06);
 }
 
 @media (min-width: 860px) {
@@ -509,6 +509,9 @@ a:hover {
   .history-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 4rem;
+  }
+  .history-grid--single {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -901,6 +904,9 @@ a:hover {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 3.5rem;
   }
+  .env-grid--single {
+    grid-template-columns: 1fr;
+  }
 }
 
 .env-photo {
@@ -915,7 +921,7 @@ a:hover {
   object-fit: cover;
   border: 1px solid var(--rule-strong);
   background-color: var(--paper-deep);
-  filter: contrast(1.03) saturate(0.92);
+  filter: contrast(1.04) saturate(1.06);
 }
 
 /* Index peak list responsive stacking */
@@ -1080,6 +1086,119 @@ a:hover {
   margin-top: 0.18rem;
   font-size: 0.82rem;
   color: var(--ink-muted);
+}
+
+/* Fauna i flora */
+.nature-lead p {
+  margin: 0 0 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.58rem);
+  line-height: 1.44;
+  color: var(--green);
+}
+
+.nature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .nature-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.nature-card {
+  border-top: 3px solid var(--green-mid);
+  background-color: var(--paper-card);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 1.5rem 1.55rem 1.45rem;
+}
+
+.nature-card:nth-child(2) {
+  border-top-color: var(--earth);
+}
+
+.nature-card__kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--earth);
+  margin-bottom: 0.35rem;
+}
+
+.nature-card__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--green);
+}
+
+.species-block {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.species-block__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.6rem;
+}
+
+.species-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.species-list li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: var(--green);
+  background-color: rgba(54, 80, 65, 0.09);
+  border: 1px solid rgba(54, 80, 65, 0.28);
+  padding: 0.24rem 0.6rem;
+}
+
+.nature-card:nth-child(2) .species-list li {
+  color: var(--earth);
+  background-color: rgba(123, 88, 61, 0.09);
+  border-color: rgba(123, 88, 61, 0.28);
+}
+
+.nature-note {
+  margin-top: 1.75rem;
+  border-left: 2px solid var(--green-mid);
+  background-color: var(--paper-deep);
+  padding: 0.85rem 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.nature-note strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-right: 0.5rem;
 }
 
 /* Footer */

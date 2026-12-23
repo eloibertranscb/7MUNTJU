@@ -8,6 +8,13 @@ interface Props {
 }
 
 const { title, description, ogImage } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const resolvedOgImage =
+  ogImage && ogImage.startsWith('/') && !ogImage.startsWith(base)
+    ? `${base}${ogImage.slice(1)}`
+    : ogImage;
 ---
 
 <!doctype html>
@@ -21,8 +28,13 @@ const { title, description, ogImage } = Astro.props;
     <meta property="og:type" content="article" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
     <meta name="theme-color" content="#1e3227" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231e3227'/%3E%3Cpath d='M5 24L13.5 9.5L18.5 17.5L21.5 13L27 24H5Z' fill='%23f6f2ea'/%3E%3C/svg%3E"
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +46,7 @@ const { title, description, ogImage } = Astro.props;
   <body>
     <header class="site-bar">
       <div class="container site-bar__inner">
-        <a href="/" class="site-wordmark">Projecte Pica d'Estats</a>
+        <span class="site-wordmark">Projecte Pica d'Estats</span>
         <span class="site-bar__sub">Guia digital de muntanyes</span>
       </div>
     </header>

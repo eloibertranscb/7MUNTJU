@@ -27,12 +27,13 @@ export const tosaDalp: MountainData = {
     paragraphs: [
       'A diferència d’altres cims més esmolats del Pirineu, el seu perfil suau i pelat a les cotes altes li dona exactament el nom de «tosa». Al seu capdamunt convergeixen quatre municipis —Alp, Urús, Das i Bagà— i s’alça el refugi Niu de l’Àliga, el refugi guardat més alt del Pirineu oriental.',
       'Aquesta guia correspon exclusivament a la Tosa d’Alp (2.536 m, serra del Moixeró, Cerdanya i Berguedà). No s’ha de confondre amb el Pedró dels Quatre Batlles (2.386 m), situat al massís del Port del Comte (Solsonès i Alt Urgell), malgrat que en algunes fonts antigues o mapes s’hi hagi produït una coincidència de nomenclatura.',
+      'Des del Coll de Pal, la seva ascensió circular permet tastar l’alta muntanya pirinenca en una jornada accessible però genuïna, travessant prats alpins ventilats, brolladors d’aigua fresca i miradors oberts sobre més de mitja Catalunya.',
     ],
   },
 
   fotografiaPrincipal: {
     src: '/images/tosa-dalp/hero.jpg',
-    alt: "La Tosa d'Alp nevada vistada des de la plana verda de la Cerdanya",
+    alt: "La Tosa d'Alp nevada vista des de la plana verda de la Cerdanya",
     caption:
       "La silueta ampla i nevada de la Tosa d’Alp (2.536 m) alçant-se sobre la plana de la Cerdanya, a la serra del Moixeró.",
     credit: 'Vriullop · Wikimedia Commons',
@@ -44,6 +45,8 @@ export const tosaDalp: MountainData = {
   perfilCaption: 'Secció real del relleu (ONO–ESE) · MDE 2 m ICGC',
 
   contornsSvgFile: 'public/topo/tosa-dalp-contours.svg',
+  contornsMajorM: 100,
+  contornsMinorM: 25,
   contornsCaption:
     "Fragment topogràfic elaborat sobre el MDE de 2 metres de l’ICGC, mostrant la carena ampla de la Tosa d’Alp, el sector de Comabella, el pas de Coll de Pal i el torrent de Set Fonts.",
 
@@ -56,10 +59,14 @@ export const tosaDalp: MountainData = {
     relat: [
       'A mitjans del segle XX, les pales amples de la Tosa d’Alp van esdevenir un dels bressols de l’esquí a Catalunya amb el desenvolupament de les estacions de la Molina (cara est) i Masella (cara nord). Històricament, però, aquests prats alpins ja eren freqüentats per ramats i també havien registrat antigues prospeccions mineres.',
       'El refugi Niu de l’Àliga va néixer com a mirador privilegiat damunt del buit: inaugurat el 10 de desembre de 1966 per iniciativa de la família Rigat en paral·lel al primer telecabina des de la Molina, va viure una etapa d’abandonament a finals dels setanta fins a ser recuperat i reinaugurat l’octubre de 1985.',
+      'Als volts de Coll de Pal encara s’hi conserven búnquers de formigó de la «Línia P» (o Línia Pirineus), construïts durant els anys quaranta del segle XX com a línia defensiva militar al llarg de tota la serralada pirinenca i mai utilitzats en combat.',
     ],
     tradicions: [
       'Avui la Tosa d’Alp és punt de pas obligat de la travessa Cavalls del Vent, que uneix vuit refugis guardats del Parc Natural del Cadí-Moixeró. El Niu de l’Àliga hi ofereix una de les postes de sol més recordades de tota la ruta.',
+      'A l’estiu, els rasos de Comabella i Coll de Pal mantenen viva la tradició ramadera de les pastures d’alçada, amb vaques i cavalls pasturant lliurement fins a l’arribada dels primers freds de tardor.',
     ],
+    ascensions:
+      'Accessible durant segles pels pastors i traginers que creuaven el Coll de Pal, la Tosa d’Alp es va popularitzar a partir dels anys cinquanta i seixanta amb l’esquí alpí i l’excursionisme de cap de setmana. A l’hivern és un cim clàssic d’esquí de muntanya i raquetes de neu, mentre que a l’estiu ofereix una de les ascensions a un dos-mil cinc-cents més agraïdes del país.',
     plaques: [],
   },
 
@@ -78,6 +85,7 @@ export const tosaDalp: MountainData = {
     paragraphs: [
       'L’excursió arrenca al pas elevat de Coll de Pal (accessible per la carretera BV-4024 des de Bagà), un mirador natural situat entre el Puigllançada i la Tosa d’Alp. Des d’aquí el camí s’enfila cap al sector de Comabella, entre prats alpins i afloraments antics de pissarra i roca calcària.',
       'A mesura que es guanya alçada, la plana de la Cerdanya s’obre espectacularment cap al nord fins a arribar al refugi Niu de l’Àliga i al cim de la Tosa d’Alp (2.536 m). El descens proposat ressegueix l’entorn fresc de Set Fonts abans de tornar de nou a l’aparcament de Coll de Pal.',
+      'Època recomanada: de juny a octubre per a senderisme (a l’hivern la carretera BV-4024 de Coll de Pal sol quedar tallada per neu). Malgrat ser un recorregut moderat, la carena és molt ventosa i oberta: convé portar paravent fins i tot en dies assolellats d’estiu.',
     ],
     waypoints: [
       {
@@ -144,6 +152,52 @@ export const tosaDalp: MountainData = {
       'Serra del Cadí',
       'Puigllançada',
     ],
+    fotografia: {
+      src: '/images/tosa-dalp/entorn.jpg',
+      alt: "Cim obert i panoràmic de la Tosa d'Alp sobre els rasos del Moixeró",
+      caption:
+        "El cim ample i lluminós de la Tosa d’Alp (2.536 m), talaia privilegiada entre la Cerdanya i el Berguedà.",
+      credit: 'Alan Mattingly · Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:La_Tosa_-_el_cim_2026.jpg',
+      license: 'CC0',
+    },
+  },
+
+  faunaIFlora: {
+    lead: 'Els rasos oberts de Comabella i les obagues de la Tosa d’Alp combinen extenses pastures alpines amb boscos subalpins de pi negre i brolladors d’aigua fresca com els de Set Fonts.',
+    flora: {
+      title: 'Prats alpins, nerets i boscos subalpins',
+      paragraphs: [
+        'Per sota dels 2.200 metres, el vessant nord i l’entorn de Set Fonts conserven boscos densos de pi negre amb sotabosc de neret, ginebró nan i nabius. A les zones més baixes cap a Bagà i Urús apareixen claps de faig, avet i pi roig.',
+        'Dalt dels rasos de Comabella i el cim de la Tosa, el vent i la neu hivernal impedeixen el creixement d’arbres i deixen pas a prats alpins rics en flora: gencianes, àrnica, regalèssia de muntanya (Trifolium alpinum), card blau i flors de neu als afloraments calcaris.',
+      ],
+      species: [
+        'Pi negre (Pinus uncinata)',
+        'Neret',
+        'Regalèssia de muntanya',
+        'Àrnica',
+        'Genciana groga i alpina',
+        'Ginebró nan',
+      ],
+    },
+    fauna: {
+      title: 'Marmotes, isards i ocells de prat alpí',
+      paragraphs: [
+        'Als prats assolellats de Comabella i el Coll de Pal és molt fàcil observar marmotes a l’estiu, així com petits ramats d’isards que es desplacen entre el Moixeró i el Puigllançada. Als boscos tranquils de les obagues hi viuen el cabirol, la guineu, el picot negre i el mussol pirinenc.',
+        'Sobre les carenes obertes volen sovint el xoriguer, l’àguila daurada, el voltor comú i el trencalòs, mentre que entre l’herba curta hi nidifiquen ocells alpins com el còlit gris, la merla de pit blanc i la titella.',
+      ],
+      species: [
+        'Marmota alpina',
+        'Isard pirinenc',
+        'Àguila daurada',
+        'Voltor comú',
+        'Còlit gris',
+        'Picot negre',
+        'Mussol pirinenc',
+      ],
+    },
+    observacio:
+      'Als rasos de Comabella conviuen ramats de vaques i cavalls amb la fauna salvatge: mantingueu distància amb el bestiar, tanqueu els filats si n’obriu cap i no deixeu menjar a l’abast de les marmotes.',
   },
 
   curiositats: [
@@ -166,6 +220,26 @@ export const tosaDalp: MountainData = {
       label: 'Refugi històric',
       title: 'El primer «teleou» cap al cel',
       text: 'El refugi Niu de l’Àliga va néixer lligat al primer telecabina de la Molina, conegut popularment com a «teleou». El seu nom descriu amb precisió la sensació d’estar suspès sobre les valls com el niu d’una àguila.',
+    },
+    {
+      label: 'Història minera',
+      title: 'Antigues mines de manganès al Moixeró',
+      text: 'Abans de l’arribada de l’esquí, als vessants del Moixeró i Coll de Pal s’hi van explotar modestes mines de manganès i carbó, testimoni d’una activitat industrial sorprenent en ple paisatge d’alta muntanya.',
+    },
+    {
+      label: 'Clima',
+      title: 'Frontera meteorològica natural',
+      text: 'La Tosa d’Alp actua de barrera entre les masses d’aire mediterrànies que pugen pel Berguedà i l’aire més sec i continental de la Cerdanya: és habitual veure un mar de núvols cobrint el vessant sud mentre el nord llueix radiant.',
+    },
+    {
+      label: 'Memòria del segle XX',
+      title: 'Els búnquers de la Línia P a Coll de Pal',
+      text: 'A pocs metres del punt d’inici de la ruta, amagats entre el prat alpí, encara es poden veure nius de metralladora de formigó de la Línia Pirineus, construïts als anys quaranta i avui integrats silenciosament en el paisatge.',
+    },
+    {
+      label: 'Astronomia',
+      title: 'Postes de sol i cels estrellats a 2.520 m',
+      text: 'Gràcies a la seva altitud i a l’horitzó completament obert de 360 graus, el refugi Niu de l’Àliga és un dels millors miradors del Pirineu oriental per contemplar tant la sortida del sol sobre el mar de núvols com les nits estrellades d’estiu.',
     },
   ],
 

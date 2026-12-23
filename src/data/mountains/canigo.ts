@@ -27,6 +27,7 @@ export const canigo: MountainData = {
     paragraphs: [
       'Aquesta prominència visual sobre les valls del Tet i del Tec va fer creure durant segles que era la muntanya més alta dels Pirineus. Avui sabem que els 2.784 metres de la Pica del Canigó queden per sota d’altres cims pirinencs, però pocs igualen el seu magnetisme cultural i paisatgístic.',
       'Des del refugi de Cortalets, al vessant nord, l’ascensió per l’Estanyol, la Font de la Perdiu i la Portella ofereix una jornada alpina clàssica entre pinedes de pi negre, prats d’alta muntanya i cresta granítica.',
+      'Reconeixible des de desenes de quilòmetres de distància, el Canigó és alhora una gran muntanya alpina i un símbol viu: els seus vessants acullen abadies mil·lenàries, camins històrics del ferro i la cerimònia anual de la Flama del Canigó.',
     ],
   },
 
@@ -44,6 +45,8 @@ export const canigo: MountainData = {
   perfilCaption: 'Secció real del relleu (O–E) · DEM Terrarium / SRTM',
 
   contornsSvgFile: 'public/topo/canigo-contours.svg',
+  contornsMajorM: 200,
+  contornsMinorM: 50,
   contornsCaption:
     'Fragment topogràfic elaborat sobre dades d’elevació DEM (SRTM/Terrarium), mostrant el relleu abrupte entre la Pica del Canigó (2.784 m) i el refugi de Cortalets al vessant del Conflent.',
 
@@ -56,10 +59,14 @@ export const canigo: MountainData = {
     relat: [
       'La primera ascensió històrica documentada es remunta al 1285, quan les cròniques —com la de fra Salimbene de Adam— atribueixen al rei Pere el Gran haver coronat el cim del Canigó després de la retirada de les tropes franceses al coll de Panissars. Durant segles, el massís va acollir també importants monestirs romànics als seus peus: Sant Martí del Canigó i Sant Miquel de Cuixà.',
       'A finals del segle XIX, Mossèn Jacint Verdaguer va recórrer el massís entre 1880 i 1883 per documentar-se i inspirar-se en el seu poema èpic Canigó (1886), obra cabdal de la Renaixença que va convertir la muntanya en un símbol literari i identitari de primer ordre.',
+      'Menys coneguda però igualment decisiva va ser la seva riquesa mineral: des de l’època romana fins al segle XX, les mines de ferro de Batère, Fillols, Vernet i Escaró van excavar el cor del massís, deixant galeries, telefèrics miners i antics camins que avui utilitzen els excursionistes.',
     ],
     tradicions: [
       'L’any 1955, inspirat pel poema de Verdaguer, Francesc Pujades va iniciar la tradició de pujar foc des del Canigó per encendre les fogueres de la revetlla de Sant Joan. Des del 1966, la Flama del Canigó es renova cada 22 de juny dalt la creu i la piràmide del cim i baixa en relleus cap a centenars de poblacions d’arreu dels Països Catalans.',
+      'El massís és considerat la muntanya sagrada dels catalans del nord i del sud: la seva silueta i el seu nom han inspirat cançons populars, himnes, poesies i romiatges excursionistes durant més d’un segle.',
     ],
+    ascensions:
+      'Després de la cèlebre ascensió medieval atribuïda al rei Pere el Gran (1285), el Canigó va ser visitat per científics i geògrafs dels segles XVIII i XIX —com Pierre Méchain en el mesurament del meridià— i pel pirineisme modern. La construcció del refugi de Cortalets el 1899 pel Club Alpin Français va convertir el vessant nord en la gran porta clàssica cap a la Pica del Canigó.',
     plaques: [],
   },
 
@@ -67,7 +74,7 @@ export const canigo: MountainData = {
     statusLabel: 'Ruta de referència',
     statusNote:
       'Les dades d’aquest itinerari corresponen a la proposta base del projecte i resten pendents de validació definitiva sobre el terreny abans de publicar el track GPX oficial.',
-    startPoint: 'Refugi de Cortalets (2.084 m)',
+    startPoint: 'Refugi de Cortalets (2.150 m)',
     distance: '7,8 km',
     elevationGain: '+620 m',
     elevationLoss: '−620 m',
@@ -78,6 +85,7 @@ export const canigo: MountainData = {
     paragraphs: [
       'Des del refugi de Cortalets, situat al vessant nord a més de dos mil metres d’altitud, el sender s’enfila suaument cap a l’Estanyol (o Pla dels Estanyols), una antiga cubeta glacial de prats alpins i aigua. Poc després s’arriba a la Font de la Perdiu, envoltada de nerets i pins negres.',
       'Superada la font, el camí pren un caràcter més rocós i alpí resseguint les faldes del Pic Jofre fins a la Portella, des d’on es guanyen els últims metres de cresta fins als 2.784 m de la Pica del Canigó, amb la taula d’orientació i la creu de ferro forjat al capdamunt.',
+      'Època recomanada: de juny a octubre. Cal tenir present que la pista forestal d’accés al refugi de Cortalets està regulada (sovint cal accedir-hi a peu des de Vernet/Fillols o amb transport autoritzat) i que les boires mediterrànies poden cobrir sobtadament la cresta a la tarda.',
     ],
     waypoints: [
       {
@@ -136,6 +144,53 @@ export const canigo: MountainData = {
       'Carlit',
       'Massís de les Alberes',
     ],
+    fotografia: {
+      src: '/images/canigo/entorn.jpg',
+      alt: 'Posta de sol acolorida sobre les crestes del massís del Canigó',
+      caption:
+        'Llums de capvespre retallant la silueta inconfusible del massís del Canigó sobre les valls del Pirineu oriental.',
+      credit: 'michco · Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Coucher_canigou.JPG',
+      license: 'CC BY-SA 3.0',
+    },
+  },
+
+  faunaIFlora: {
+    lead: 'Pocs massissos europeus ofereixen un relleu tan vertical a tocar del mar: del domini mediterrani d’alzines i oliveres a la base del Conflent es passa en pocs quilòmetres a prats alpins i crestes subnivals.',
+    flora: {
+      title: 'Un gradient botànic del Mediterrani a l’alta muntanya',
+      paragraphs: [
+        'Als peus del massís prosperen alzinars, suredes i castanyedes, que donen pas a fagedes, avetoses i boscos de pi roig a mitja muntanya. Al voltant del refugi de Cortalets i l’Estanyol domina el bosc subalpí de pi negre acompanyat de neret (Rhododendron ferrugineum), que a principis d’estiu tenyeix els vessants de rosa intens.',
+        'Per sobre dels 2.300 metres, entre la Portella i la Pica del Canigó, creixen prats alpins i espècies endèmiques del Pirineu oriental com el lliri dels Pirineus, gencianes, saxífragues i la rara xicoira alpina.',
+      ],
+      species: [
+        'Pi negre (Pinus uncinata)',
+        'Neret (Rhododendron ferrugineum)',
+        'Faig i avet',
+        'Lliri dels Pirineus',
+        'Genciana alpina',
+        'Saxífraga de roca',
+        'Alzina i castanyer (fondals)',
+      ],
+    },
+    fauna: {
+      title: 'Isards, àguiles reials i fauna del Grand Site',
+      paragraphs: [
+        'El massís del Canigó, reconegut com a Grand Site de France, manté una fauna salvatge notable. L’isard pirinenc i el mufló són freqüents als circs rocosos i prop de la Portella, mentre que les marmotes habiten les pastures assolellades de l’Estanyol i les planes altes.',
+        'Als boscos de pi negre i avet es refugien el gall fer i el mussol pirinenc, i els cels del cim són sobrevolats per l’àguila daurada, el trencalòs, el voltor comú i la perdiu blanca a les cotes més elevades.',
+      ],
+      species: [
+        'Isard pirinenc',
+        'Mufló',
+        'Marmota alpina',
+        'Àguila daurada',
+        'Trencalòs',
+        'Gall fer',
+        'Perdiu blanca',
+      ],
+    },
+    observacio:
+      'El massís del Canigó és un espai natural protegit (Grand Site de France) amb zones de reserva natural (Py, Mantet): respecteu els senders marcats, no feu foc i consulteu la normativa d’accés motoritzat abans de pujar a Cortalets.',
   },
 
   curiositats: [
@@ -158,6 +213,26 @@ export const canigo: MountainData = {
       label: 'Geologia',
       title: 'Un horst de gneis i granit',
       text: 'El nucli del massís és format per roques cristal·lines molt antigues (gneis i esquists) aixecades com un bloc aïllat per falles recents, fet que explica el seu desnivell espectacular respecte a la plana del Rosselló.',
+    },
+    {
+      label: 'Ciència',
+      title: 'El cim que es creia el més alt del Pirineu',
+      text: 'Fins al segle XVIII, molts mapes i viatgers consideraven el Canigó el sostre dels Pirineus pel seu immens desnivell visual sobre la plana del Rosselló —més de 2.500 metres gairebé d’una sola tirada.',
+    },
+    {
+      label: 'Refugi pioner',
+      title: 'Cortalets, un dels primers refugis pirinencs',
+      text: 'Inaugurat el 1899 pel Club Alpin Français, el refugi de Cortalets va ser un dels primers grans refugis de muntanya del Pirineu i encara avui manté l’esperit acollidor del pirineisme clàssic.',
+    },
+    {
+      label: 'Patrimoni',
+      title: 'Sant Martí del Canigó, penjada sobre l’abisme',
+      text: 'Fundada a principis del segle XI pel comte Guifré II de Cerdanya a gairebé 1.100 metres d’altitud, l’abadia romànica de Sant Martí del Canigó s’alça sobre un esperó rocós espectacular al vessant nord-oest del massís.',
+    },
+    {
+      label: 'Història industrial',
+      title: 'La muntanya del ferro del Conflent',
+      text: 'Durant segles el massís del Canigó va ser un dels principals jaciments de ferro del Pirineu oriental. Les mines de Batère i Fillols van funcionar fins a la segona meitat del segle XX i han deixat un ric patrimoni miner visitable.',
     },
   ],
 

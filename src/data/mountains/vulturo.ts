@@ -8,7 +8,7 @@ export const vulturo: MountainData = {
   altitudNote: 'ICGC · Cim més alt de la serra del Cadí',
   massis: 'Serra del Cadí · Parc Natural del Cadí-Moixeró',
   comarca: 'Alt Urgell (límit amb la Cerdanya i el Berguedà)',
-  municipis: 'Josa i Tuixén, Montellà i Martinet i el Puig de la Canal Baridana',
+  municipis: 'Josa i Tuixén i Cava (a tocar de Montellà i Martinet)',
   coordenades: {
     lat: 42.285805,
     lon: 1.636421,
@@ -27,6 +27,7 @@ export const vulturo: MountainData = {
     paragraphs: [
       'A la cara nord, la roca calcària s’esfondra en cingleres de cinc-cents metres i canals drets com la Canal Baridana —que també dona nom al cim—. Al vessant sud, en canvi, el relleu s’obre en pendents herbosos, tarteres i pastures d’alçada que baixen lentament cap al poble penjat de Josa de Cadí.',
       'La travessa circular des de Josa de Cadí, enllaçant el Vulturó amb la Costa Cabirolera, és una d’aquelles jornades llargues i memorables en què el silenci, el vent de carena i l’arquitectura de la pedra marquen el ritme.',
+      'Poc massificat en comparació amb altres cims veïns com el Pedraforca, el Vulturó conserva un caràcter feréstec i autèntic: aquí les distàncies són llargues, les aigües escassegen a l’alçada i cada metre guanyat regala una sensació d’immensitat difícil d’igualar.',
     ],
   },
 
@@ -44,6 +45,8 @@ export const vulturo: MountainData = {
   perfilCaption: 'Secció real del relleu (O–E) · MDE 2 m ICGC',
 
   contornsSvgFile: 'public/topo/vulturo-contours.svg',
+  contornsMajorM: 200,
+  contornsMinorM: 50,
   contornsCaption:
     'Fragment topogràfic elaborat sobre el MDE de 2 metres de l’ICGC, mostrant el contrast abrupte de la carena del Vulturó i la Canal Baridana respecte als pendents que davallen cap a Josa de Cadí i la cresta que enllaça amb la Costa Cabirolera.',
 
@@ -56,10 +59,14 @@ export const vulturo: MountainData = {
     relat: [
       'A la solana meridional de la serra, Josa de Cadí —documentat ja a l’edat mitjana i vinculat històricament a la baronia de Pinós— ha viscut sempre mirant el Cadinell i les parets del Cadí. Segons els estudis etimològics, «Josa» remet a una arrel preromana associada a vessant o pendent, descrivint exactament l’orografia encimbellada del poble.',
       'Durant segles, aquestes carenes altes van ser pastures d’estiu i passos discrets entre el Berguedà, l’Alt Urgell i la Cerdanya. El pas de les Gralleres i el Coll de Jovell formen part d’una xarxa de camins antics modelats pel bestiar i pels traginers de muntanya.',
+      'La creació del Parc Natural del Cadí-Moixeró l’any 1983 va protegir definitivament aquest gegant calcari, garantint la conservació tant dels seus boscos madurs d’obaga com de les pastures comunals que han modelat la fesomia de la vall de Josa i Tuixén.',
     ],
     tradicions: [
       'Els topònims veïns reflecteixen la fauna ancestral del massís: la Costa Cabirolera (2.603 m, sostre del Berguedà) evoca la presència del cabirol, i les Gralleres recorden les colònies de gralles que nien a les esquerdes i cingleres calcàries.',
+      'El veí Pas dels Gosolans i el Coll de Jovell formen part de la memòria oral dels antics segadors i traginers que travessaven el Cadí a peu entre el Berguedà i la Cerdanya.',
     ],
+    ascensions:
+      'Més enllà de les rutes normals pel vessant sud des de Josa de Cadí o Estana, la cara nord del Vulturó és un dels grans laboratoris de l’alpinisme hivernal català. La Canal Baridana, oberta pels pioners de mitjan segle XX, i les canals veïnes del Cadí atrauen alpinistes cada hivern quan el gel i la neu transformada cobreixen les parets calcàries.',
     plaques: [],
   },
 
@@ -78,6 +85,7 @@ export const vulturo: MountainData = {
     paragraphs: [
       'L’itinerari surt de Josa de Cadí i s’enfila cap al Coll de Jovell, deixant enrere els boscos i les pastures altes per anar a cercar el sector de Tres Canaletes i les Gralleres. És una pujada sostinguda i solitària, amb ambient d’alta muntanya ja molt abans d’assolir la carena principal.',
       'Un cop dalt de la cresta, el vent i la caiguda vertical de la cara nord acompanyen fins al Vulturó (2.649 m). La travessa continua carenejant cap a l’est en direcció a la Costa Cabirolera (2.603 m), un balcó impressionant sobre el Berguedà i la Cerdanya, i inicia el descens llarg per Prat Llong fins a tancar el bucle de nou a Josa de Cadí.',
+      'Època recomanada: de juny a octubre sense neu. A la carena no hi ha cap font i l’exposició al vent i a la boira és molt alta; convé sortir d’hora, portar aigua abundant (mínim 2,5 L) i evitar la travessa amb previsió de tempestes elèctriques.',
     ],
     waypoints: [
       {
@@ -152,6 +160,52 @@ export const vulturo: MountainData = {
       'Port del Comte',
       'Vall de la Cerdanya',
     ],
+    fotografia: {
+      src: '/images/vulturo/entorn.jpg',
+      alt: 'Panoràmica de la gran muralla calcària de la serra del Cadí sobre els boscos de l’Alt Urgell',
+      caption:
+        'La muralla llarga i abrupta de la serra del Cadí vista des de l’Alt Urgell, amb el Vulturó presidint la carena.',
+      credit: 'Pimlico27 · Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Serra_del_Cad%C3%AD_from_highway_to_Coll_del_Cant%C3%B3.jpg',
+      license: 'CC BY-SA 4.0',
+    },
+  },
+
+  faunaIFlora: {
+    lead: 'La muralla calcària del Cadí crea un dels contrastos ecològics més marcats de Catalunya: boscos humits d’obaga al nord, pinedes assolellades al sud i prats alpins calcaris batuts pel vent a la carena del Vulturó.',
+    flora: {
+      title: 'Flora calcícola, pi negre i prats alpins',
+      paragraphs: [
+        'Al vessant meridional que puja des de Josa de Cadí dominen els boscos de pi roig i, per sobre dels 1.700 metres, les extensíssimes pinedes de pi negre amb boix i ginebró. A la cara nord ombrívola prosperen avets, fagedes i espècies pròpies d’ambients freds.',
+        'A les carenes i tarteres calcàries del Vulturó i la Costa Cabirolera creix una flora rupícola extraordinàriament rica: la flor de neu o edelweiss (Leontopodium alpinum), la corona de rei (Saxifraga longifolia) arrelada a les fissures verticals, el julivert d’isard i catifes de gencianes.',
+      ],
+      species: [
+        'Pi negre (Pinus uncinata)',
+        'Flor de neu (Edelweiss)',
+        'Corona de rei (Saxifraga longifolia)',
+        'Genciana de primavera',
+        'Avet i faig (cara nord)',
+        'Boix i ginebró nan',
+      ],
+    },
+    fauna: {
+      title: 'Santuari de l’isard, el trencalòs i el picot negre',
+      paragraphs: [
+        'El Parc Natural del Cadí-Moixeró acull una de les poblacions més importants d’isard pirinenc del país, sovint visible en ramats nombrosos al llarg de la carena i les canals del Vulturó. Als boscos subalpins de pi negre hi viuen el cabirol, la marta, el picot negre i el discret gall fer.',
+        'Els cingles verticals de la cara nord són refugi ideal per a grans rapinyaires com el trencalòs, el voltor comú i l’àguila daurada, a més d’enormes estols acrobàtics de gralles de bec groc i de bec roig.',
+      ],
+      species: [
+        'Isard pirinenc',
+        'Trencalòs',
+        'Voltor comú',
+        'Àguila daurada',
+        'Gralla de bec groc i roig',
+        'Picot negre',
+        'Gall fer (boscos tranquils)',
+      ],
+    },
+    observacio:
+      'El Cadí és un refugi clau per a espècies amenaçades com el gall fer i el trencalòs. Mantingueu-vos als senders senyalitzats, no recolliu flors protegides com l’edelweiss i observeu els isards a distància.',
   },
 
   curiositats: [
@@ -161,9 +215,9 @@ export const vulturo: MountainData = {
       text: 'La serra del Cadí està formada per grans paquets de roques calcàries i margues dipositades al fons del mar durant el Mesozoic i l’Eocè. L’orogènia alpina les va plegar i elevar cap al cel, i el gel hivernal modela avui les seves tarteres i canals.',
     },
     {
-      label: 'Fauna',
-      title: 'Territori de trencalòs i isard',
-      text: 'Les parets de la cara nord són refugi de gralles de bec groc i roig, voltors comuns i el majestuós trencalòs. Als prats alpins de la carena i a les canals hi viuen grups nombrosos d’isards pirinencs.',
+      label: 'Doble nom',
+      title: 'Vulturó o Puig de la Canal Baridana',
+      text: 'Segons la comarca des d’on es miri, el cim rep dos noms: a l’Alt Urgell i al sud se l’anomena el Vulturó, mentre que des de la Cerdanya i la Baridà sovint se’l coneix com a Puig de la Canal Baridana per la gran canal que s’obre sota la seva cara nord.',
     },
     {
       label: 'Orografia',
@@ -174,6 +228,26 @@ export const vulturo: MountainData = {
       label: 'Exigència',
       title: 'Una jornada d’escala alpina',
       text: 'Encara que no superi els tres mil metres, la circular completa per Josa, el Vulturó i la Costa Cabirolera supera els 26 quilòmetres i gairebé dos mil metres de desnivell positiu: una prova de fons digne de les grans travesses pirinenques.',
+    },
+    {
+      label: 'Alpinisme',
+      title: 'La mítica Canal Baridana',
+      text: 'A l’hivern, la Canal Baridana es transforma en un corredor de neu i gel de més de 400 metres de desnivell que constitueix una de les ascensions clàssiques més estimades de l’alpinisme català.',
+    },
+    {
+      label: 'Sostre del Prepirineu',
+      title: 'El punt més alt fora del Pirineu Axial',
+      text: 'Amb 2.649 metres, el Vulturó no només és el sostre de la serra del Cadí, sinó també el cim culminant de tot el Prepirineu català, superant fins i tot el Pedraforca (2.506 m) i la Tosa d’Alp (2.536 m).',
+    },
+    {
+      label: 'Tradició rural',
+      title: 'Les trementinaires de la vall de la Vansa i Tuixén',
+      text: 'Als pobles situats als peus del vessant sud del Cadí va néixer l’ofici històric de les trementinaires: dones coneixedores de les plantes remeieres del massís que destil·laven trementina de pi negre i recorrien Catalunya a peu venent remeis naturals.',
+    },
+    {
+      label: 'Vèrtex veí',
+      title: 'Josa de Cadí, un poble penjat al cel',
+      text: 'El punt de sortida de la ruta, Josa de Cadí, s’enfila a més de 1.430 metres sobre un esperó rocós presidit per les restes del seu antic castell medieval i l’església de Santa Maria, oferint una de les estampes rurals més fotogèniques del país.',
     },
   ],
 

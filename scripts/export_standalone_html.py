@@ -61,10 +61,6 @@ def inline_assets(html, out_file):
 
     html = re.sub(r'src="([^"]+)"', repl_img, html)
 
-    html = re.sub(r'href="/"', 'href="index.html"', html)
-    for slug in SLUGS:
-        html = re.sub(rf'href="/{re.escape(slug)}/?"', f'href="{slug}.html"', html)
-
     html = re.sub(r'<meta property="og:image" content="/[^"]+">', '', html)
 
     with open(out_file, 'w', encoding='utf-8') as f:
@@ -74,7 +70,7 @@ def inline_assets(html, out_file):
 
 
 if __name__ == '__main__':
-    pages = [(os.path.join(DIST, 'index.html'), os.path.join(ROOT, 'index.html'))]
+    pages = []
     for slug in SLUGS:
         pages.append((os.path.join(DIST, slug, 'index.html'), os.path.join(ROOT, f'{slug}.html')))
 

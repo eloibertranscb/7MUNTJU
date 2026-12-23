@@ -27,6 +27,7 @@ export const penyesAltesDelMoixero: MountainData = {
     paragraphs: [
       'A la vessant sud, la muntanya es trenca en agulles, cingleres verticals i tarteres encaixades com la cèlebre Canal de la Serp. A la cara nord, en canvi, els pendents baixen més suavitzats cap als boscos de Riu de Cerdanya i Urús.',
       'A més, aquest cim guarda una curiositat geogràfica única: a la seva cresta convergeixen els límits històrics i administratius de Barcelona, Girona i Lleida, tot dins del Parc Natural del Cadí-Moixeró.',
+      'Pujar-hi des de Gréixer permet viure en una sola jornada el contrast total del Prepirineu: boscos ombrívols de faig, antigues pedres de traginers al Coll de Jou, una cresta rocosa aèria i el descens vertiginós entre les parets de la Canal de la Serp.',
     ],
   },
 
@@ -44,6 +45,8 @@ export const penyesAltesDelMoixero: MountainData = {
   perfilCaption: 'Secció real del relleu (O–E) · MDE 2 m ICGC',
 
   contornsSvgFile: 'public/topo/penyes-altes-del-moixero-contours.svg',
+  contornsMajorM: 100,
+  contornsMinorM: 25,
   contornsCaption:
     'Fragment topogràfic elaborat sobre el MDE de 2 metres de l’ICGC, mostrant el relleu abrupte de la Canal de la Serp i la carena que enllaça les Penyes Altes del Moixeró amb el pas històric del Coll de Jou i Roca-sança.',
 
@@ -56,10 +59,14 @@ export const penyesAltesDelMoixero: MountainData = {
     relat: [
       'Aquesta muntanya ha estat durant segles una autèntica porta entre comarques. L’antic camí ral que travessava el Coll de Jou connectava el Berguedà amb la Cerdanya, i era recorregut per traginers, mercaders i ramats transhumants molt abans de l’obertura dels túnels i carreteres modernes.',
       'A tocar del camí sobreviuen vestigis carregats de memòria: l’antic Hospitalet de Roca-sança (que donava aixopluc als caminants sorpresos pel temporal), les creus gravades directament a la roca i les restes de la Casa del Claper, parcialment destruïda al segle XX per un despreniment de les cingleres superiors.',
+      'També els boscos de Gréixer van tenir una forta activitat forestal i carbonera fins ben entrat el segle XX: encara avui s’hi reconeixen antigues places carboneres —petites esplanades circulars enmig del bosc— on els carboners coïen lentament llenya de faig i alzina per obtenir carbó vegetal.',
     ],
     tradicions: [
       'Al peu del massís, el petit veïnat de Gréixer conserva l’església romànica de Sant Andreu de Gréixer, amb orígens preromànics documentats al segle IX, testimoni de l’antiga vida rural al resguard del Moixeró.',
+      'Durant segles, els pastors i traginers del Berguedà coneixien cada canal i pas de la serra; la travessa del Coll de Jou era una ruta vital per intercanviar sal, llana, gra i fusta amb la Cerdanya.',
     ],
+    ascensions:
+      'Més enllà del seu interès històric com a pas de muntanya, les Penyes Altes del Moixeró són molt estimades pels excursionistes pel seu caràcter vertical i alpí. L’enllaç circular per Roca-sança, Coll de Jou i la Canal de la Serp —i les aproximacions des del refugi de Sant Jordi o des d’Urús pel vessant nord— la situen entre les ascensions més completes del Parc Natural del Cadí-Moixeró.',
     plaques: [],
   },
 
@@ -78,6 +85,7 @@ export const penyesAltesDelMoixero: MountainData = {
     paragraphs: [
       'Sortint des de l’entorn de Gréixer (Guardiola de Berguedà), la ruta s’endinsa en un bosc frondós que remunta el pas històric cap a Roca-sança i el Coll de Jou, on el camí guanya ambient d’alta muntanya. Des del coll, un traçat costerut segueix la carena oberta cap a ponent fins a assolir els 2.276 m de les Penyes Altes.',
       'El descens per la Canal de la Serp és un dels trams més recordats de la serra: estret, dret i sinuós entre parets de roca calcària i tarteres, requereix fermesa de peu i prudència amb roca humida o solta abans de recuperar els boscos i tornar a Gréixer.',
+      'Època recomanada: de maig a novembre sense neu ni gel a la Canal de la Serp. Cal calçat amb bona sola, aigua suficient (a la part alta no hi ha fonts permanents) i evitar la baixada per la canal en dies de pluja intensa o boira espessa.',
     ],
     waypoints: [
       {
@@ -144,6 +152,53 @@ export const penyesAltesDelMoixero: MountainData = {
       'Rasos de Peguera',
       'Vall del Llobregat',
     ],
+    fotografia: {
+      src: '/images/penyes-altes-del-moixero/entorn.jpg',
+      alt: 'Vessant nord i boscos de la serra de Moixeró sota les Penyes Altes',
+      caption:
+        'El vessant septentrional de les Penyes Altes de Moixeró i els boscos que davallen cap a la Cerdanya.',
+      credit: 'Alan Mattingly · Wikimedia Commons',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Penyes_Altes_de_Moixer%C3%B3,_north_side.jpg',
+      license: 'CC0',
+    },
+  },
+
+  faunaIFlora: {
+    lead: 'El relleu escarpat de les Penyes Altes i el contrast entre la solana de Gréixer i les obagues de Riu de Cerdanya donen lloc a una transició vegetal espectacular en menys de mil metres de desnivell.',
+    flora: {
+      title: 'Fagedes, pi roig, pi negre i flora de cinglera',
+      paragraphs: [
+        'Sortint de Gréixer, el camí travessa boscos mixtos de pi roig, roure martinenc i fagedes frondoses que a la tardor encenen de coure i ocre els peus de la muralla calcària. A l’obaga nord s’hi sumen avetoses humides i boscos densos de pi negre.',
+        'A les parets verticals, les tarteres de la Canal de la Serp i la carena cimera hi arrelen plantes rupícoles especialitzades en la pedra calcària: corona de rei (Saxifraga longifolia), te de roca, orella d’ós, boix i prats alpins amb gencianes i clavells de muntanya.',
+      ],
+      species: [
+        'Faig (Fagus sylvatica)',
+        'Pi roig i pi negre',
+        'Avet (vessant nord)',
+        'Corona de rei',
+        'Te de roca',
+        'Boix',
+        'Genciana alpina',
+      ],
+    },
+    fauna: {
+      title: 'Isards de cinglera, rapinyaires i ocells forestals',
+      paragraphs: [
+        'Les agulles i tarteres de les Penyes Altes són territori habitual d’isards, que sovint es deixen veure al capvespre prop del Coll de Jou i les canals meridionals. Als boscos espessos de Gréixer i Roca-sança hi habiten cabirols, senglars, marts, esquirols i el picot negre.',
+        'Les parets calcàries ofereixen posadors i nius ideals per al voltor comú, el trencalòs, l’àguila daurada, el falcó pelegrí i l’esmunyedís pela-roques, que recorre les fissures buscant insectes.',
+      ],
+      species: [
+        'Isard pirinenc',
+        'Cabirol',
+        'Voltor comú',
+        'Trencalòs',
+        'Falcó pelegrí',
+        'Pela-roques',
+        'Picot negre',
+      ],
+    },
+    observacio:
+      'La fageda de Gréixer és especialment espectacular a l’octubre i novembre. A les canals i tarteres, eviteu fer rodolar pedres cap avall, tant per seguretat d’altres excursionistes com per no pertorbar la fauna de cinglera.',
   },
 
   curiositats: [
@@ -166,6 +221,26 @@ export const penyesAltesDelMoixero: MountainData = {
       label: 'Topònim',
       title: 'La forma de la Canal de la Serp',
       text: 'Aquesta canal deu el nom al seu traçat sinuós i encaixat entre parets calcàries, modelat per l’erosió de l’aigua i el cicle de gel i desgel al llarg dels segles.',
+    },
+    {
+      label: 'Història',
+      title: 'L’Hospitalet de Roca-sança',
+      text: 'Documentat ja a l’edat mitjana, aquest antic hospital de muntanya servia de refugi i punt d’auxili per als viatgers que creuaven el Moixeró a peu cap a la Cerdanya, quan les tempestes podien deixar el coll incomunicat durant dies.',
+    },
+    {
+      label: 'Arquitectura',
+      title: 'La Casa del Claper i les esllavissades',
+      text: 'A prop del camí de pujada encara es poden veure les restes de l’antiga Casa del Claper, una masia de muntanya que va patir l’impacte directe de grans blocs despresos de les cingleres superiors del Moixeró.',
+    },
+    {
+      label: 'Oficis antics',
+      title: 'Places carboneres al bosc de Gréixer',
+      text: 'Entre les fagedes del vessant sud encara s’hi distingeixen antigues places carboneres, on fins a mitjan segle XX s’hi elaborava carbó vegetal que després baixaven a lloms de matxos cap a Bagà i Guardiola de Berguedà.',
+    },
+    {
+      label: 'Infrastructura',
+      title: 'El Túnel del Cadí passa sota els nostres peus',
+      text: 'Molt a prop de l’eix del Moixeró, a centenars de metres sota la muntanya, el Túnel del Cadí (inaugurat el 1984) travessa la serralada per unir el Berguedà i la Cerdanya en pocs minuts, rellevant els segles de pas a peu pel Coll de Jou.',
     },
   ],
 

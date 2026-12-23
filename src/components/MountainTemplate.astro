@@ -9,6 +9,17 @@ interface Props {
 }
 
 const { mountain } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+function withBase(url: string): string {
+  if (!url.startsWith('/') || url.startsWith(base)) return url;
+  return `${base}${url.slice(1)}`;
+}
+
+const contornsMajorM = mountain.contornsMajorM ?? 50;
+const contornsMinorM = mountain.contornsMinorM ?? 10;
 
 function readInlineSvg(relPath?: string): string | null {
   if (!relPath) return null;
@@ -50,7 +61,7 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
       <figure class="hero-plate">
         <div class="hero-plate__frame">
           <img
-            src={mountain.fotografiaPrincipal.src}
+            src={withBase(mountain.fotografiaPrincipal.src)}
             alt={mountain.fotografiaPrincipal.alt}
             loading="eager"
             fetchpriority="high"
@@ -83,6 +94,7 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
         <li><a href="#cartografia">Topografia</a></li>
         <li><a href="#ruta">Ruta</a></li>
         <li><a href="#entorn">Entorn</a></li>
+        <li><a href="#fauna-flora">Fauna i flora</a></li>
         <li><a href="#curiositats">Curiositats</a></li>
         <li><a href="#fonts">Fonts</a></li>
       </ul>
@@ -152,7 +164,7 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
         <h2 class="section-title">Història</h2>
       </div>
 
-      <div class="history-grid">
+      <div class={`history-grid${mountain.historia.plaques.length === 0 ? ' history-grid--single' : ''}`}>
         <div class="body-copy reading-col">
           <h3 class="subhead">Origen del nom</h3>
           <p>{mountain.historia.origenNom}</p>
@@ -184,7 +196,7 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
             {mountain.historia.plaques.map((plaque) => (
               <figure class="archive-plate">
                 <div class="archive-plate__imgwrap">
-                  <img src={plaque.src} alt={plaque.alt} loading="lazy" decoding="async" />
+                  <img src={withBase(plaque.src)} alt={plaque.alt} loading="lazy" decoding="async" />
                 </div>
                 <figcaption>
                   {plaque.caption}
@@ -227,11 +239,11 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
             <div class="topo-legend" aria-label="Llegenda del fragment topogràfic">
               <div class="topo-legend__item">
                 <span class="topo-swatch-major" aria-hidden="true"></span>
-                <span>Corba mestra (cada 50 m)</span>
+                <span>Corba mestra (cada {contornsMajorM} m)</span>
               </div>
               <div class="topo-legend__item">
                 <span class="topo-swatch-minor" aria-hidden="true"></span>
-                <span>Corba auxiliar (cada 10 m)</span>
+                <span>Corba auxiliar (cada {contornsMinorM} m)</span>
               </div>
               <div class="topo-legend__item">
                 <span class="topo-swatch-peak" aria-hidden="true"></span>
@@ -350,7 +362,7 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
         <h2 class="section-title">Entorn</h2>
       </div>
 
-      <div class="env-grid">
+      <div class={`env-grid${!mountain.entorn.fotografia ? ' env-grid--single' : ''}`}>
         <div class="body-copy reading-col">
           <p style="font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.44; color: var(--green);">
             {mountain.entorn.lead}
@@ -372,7 +384,7 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
         {mountain.entorn.fotografia && (
           <figure class="env-photo">
             <img
-              src={mountain.entorn.fotografia.src}
+              src={withBase(mountain.entorn.fotografia.src)}
               alt={mountain.entorn.fotografia.alt}
               loading="lazy"
               decoding="async"
@@ -393,6 +405,65 @@ const contoursSvg = readInlineSvg(mountain.contornsSvgFile);
           </figure>
         )}
       </div>
+    </div>
+  </section>
+
+  <!-- Fauna i flora -->
+  <section id="fauna-flora" class="editorial-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Biodiversitat i ecosistemes</span>
+        <h2 class="section-title">Fauna i flora</h2>
+      </div>
+
+      <div class="reading-col nature-lead">
+        <p>{mountain.faunaIFlora.lead}</p>
+      </div>
+
+      <div class="nature-grid">
+        <article class="nature-card">
+          <span class="nature-card__kicker">Vegetació i hàbitats</span>
+          <h3 class="nature-card__title">{mountain.faunaIFlora.flora.title}</h3>
+          <div class="body-copy">
+            {mountain.faunaIFlora.flora.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+          <div class="species-block">
+            <span class="species-block__label">Espècies característiques</span>
+            <ul class="species-list">
+              {mountain.faunaIFlora.flora.species.map((sp) => (
+                <li>{sp}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+
+        <article class="nature-card">
+          <span class="nature-card__kicker">Vida salvatge</span>
+          <h3 class="nature-card__title">{mountain.faunaIFlora.fauna.title}</h3>
+          <div class="body-copy">
+            {mountain.faunaIFlora.fauna.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+          <div class="species-block">
+            <span class="species-block__label">Espècies característiques</span>
+            <ul class="species-list">
+              {mountain.faunaIFlora.fauna.species.map((sp) => (
+                <li>{sp}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      {mountain.faunaIFlora.observacio && (
+        <div class="nature-note">
+          <strong>Observació i respecte</strong>
+          <span>{mountain.faunaIFlora.observacio}</span>
+        </div>
+      )}
     </div>
   </section>
 
