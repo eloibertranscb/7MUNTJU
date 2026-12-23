@@ -29,11 +29,11 @@ const resolvedOgImage =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
-    <meta name="theme-color" content="#1e3227" />
+    <meta name="theme-color" content="#202448" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231e3227'/%3E%3Cpath d='M5 24L13.5 9.5L18.5 17.5L21.5 13L27 24H5Z' fill='%23f6f2ea'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23202448'/%3E%3Cpath d='M3 24L9 16L13 20L18 11L22 17L26 8L29 24' fill='none' stroke='%23eceef6' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M9 16C14 10 20 8 26 8' fill='none' stroke='%23f6b109' stroke-width='1.5' stroke-dasharray='2.5 2'/%3E%3C/svg%3E"
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,7 +46,17 @@ const resolvedOgImage =
   <body>
     <header class="site-bar">
       <div class="container site-bar__inner">
-        <span class="site-wordmark">Projecte Pica d'Estats</span>
+        <a href={`${base}index.html`} class="site-brand" aria-label="Torna a l'inici de Projecte Pica">
+          <svg class="site-brand__logo" viewBox="0 0 56 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="56" height="34" rx="4" fill="#202448" />
+            <path d="M5 26L14 17L19 21L26 13L31 19L41 7L51 26" stroke="#eceef6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 17C19 11 23 11 26 13" stroke="#88ca70" stroke-width="1.3" stroke-dasharray="2.5 2" />
+            <path d="M26 13C30 7 35 5 41 7" stroke="#f6b109" stroke-width="1.3" stroke-dasharray="2.5 2" />
+            <path d="M14 17C22 10 31 10 40 13" stroke="#3abfdf" stroke-width="1.2" stroke-dasharray="2.5 2" />
+            <path d="M14 17L42 15" stroke="#e92e6f" stroke-width="1.2" stroke-dasharray="2.5 2" />
+          </svg>
+          <span class="site-wordmark">Projecte Pica</span>
+        </a>
         <span class="site-bar__sub">Guia digital de muntanyes</span>
       </div>
     </header>
@@ -57,7 +67,7 @@ const resolvedOgImage =
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <div class="site-footer__title">Projecte Pica d'Estats</div>
+        <div class="site-footer__title">Projecte Pica</div>
         <div class="site-footer__meta">Cartografia base · ICGC ETRS89 · Guia en català</div>
       </div>
     </footer>
